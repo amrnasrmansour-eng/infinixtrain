@@ -1337,35 +1337,39 @@ html.nosub{--hd:60px}html.nosub .subnav{display:none}
 .tabs{position:fixed;inset:auto 0 0;z-index:49;display:grid;grid-template-columns:repeat(4,1fr);background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 4px;font-size:12px;line-height:1.2;text-align:center;-webkit-tap-highlight-color:transparent}
 .tabs a[aria-current]{color:var(--accent)}
-.tabs a:focus-visible,.tabs2 a:focus-visible,.wc-b:focus-visible,.tl-i:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:16px}
+.tabs a:focus-visible,.tabs2 a:focus-visible,.tl-i:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:16px}
 @media (max-width:819px){:root{--tb:58px}html.nosub{--hd:54px}:root:not(.nosub){--hd:100px}body{padding-bottom:calc(var(--tb) + env(safe-area-inset-bottom))}footer{padding-bottom:36px}
   html.typing .tabs,html.ingame .tabs{display:none}html.ingame{--tb:0px}}
 @media (min-width:820px){.tabs{display:none}.tabs2{display:flex}}
 #net p{margin:0;padding:8px 20px;text-align:center;font-size:15px;font-weight:600;line-height:1.4;background:var(--text);color:var(--bg)}
 #net .lnk{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 10px;min-height:32px}
 
-/* with the customer */
-.wc{padding:22px 0 0}.wc .display{font-size:clamp(32px,8.6vw,64px);margin-bottom:18px;text-align:start}
-.wc-g{display:grid;gap:12px}
-.wc-b{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:134px;padding:0 24px;border-radius:26px;background:var(--surface);box-shadow:var(--shadow);color:var(--text);overflow:hidden;position:relative;transition:transform .2s;-webkit-tap-highlight-color:transparent}
-.wc-b:active{transform:scale(.98)}
-.wc-t b{display:block;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.01em}[dir=rtl] .wc-t b{letter-spacing:0}
-:lang(ar) .wc-t b{font-size:29px}.wc-t small{display:block;margin-top:4px;font-size:16px;color:var(--text2)}
-.wc-a{flex:0 0 auto;display:flex;align-items:center;align-self:stretch;justify-content:center;width:132px;position:relative}
-.wc-a .render{height:148px;width:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.22))}
-.a1 .render{position:absolute;top:24px}.a1 .render:first-child{left:4px;transform:rotate(-9deg)}.a1 .render:last-child{right:2px;top:14px;transform:rotate(6deg)}
-.a2{gap:9px}.a2 .render{height:92px}.a2 i{font-style:normal;font-size:13px;font-weight:600;color:var(--text2)}
-.wc-r{width:44px;height:92px;border-radius:10px;border:2px dashed color-mix(in srgb,var(--text) 32%,transparent)}
-.a3 q{quotes:none;background:var(--accent);color:#fff;font-size:18px;font-weight:700;padding:10px 14px;border-radius:22px;border-end-end-radius:6px;max-width:132px;text-align:center;line-height:1.3}:lang(ar) .a3 q{font-size:24px;padding:12px 22px}
-.wc-2{padding:28px 0 10px}.dy-c p b,.cu-c p b{color:var(--text);white-space:nowrap}
-@media (min-width:820px){.wc{padding-top:56px}.wc .display{text-align:center;margin-bottom:34px}.wc-g{grid-template-columns:repeat(3,1fr);gap:18px}.wc-b{flex-direction:column;align-items:stretch;padding:28px 26px 0;min-height:300px}.wc-a{width:auto;height:170px;flex:0 0 170px}.a1 .render:first-child{left:calc(50% - 90px)}.a1 .render:last-child{right:calc(50% - 90px)}.a3{align-items:flex-start;padding-top:20px}}
-@media (max-width:374px){.wc-b{padding:0 18px}.wc-t b{font-size:23px}.wc-a{width:116px}.wc-a .render{height:128px}.a2 .render,.wc-r{height:80px}.wc-r{width:38px}.a2{gap:6px}.tabs a{padding:6px 1px;font-size:11.5px}}
+/* home and devices: find it, pick it */
+.wc{padding:18px 0 0}.wc h1.title{font-size:27px;margin:0 0 12px}
+.fd{position:relative}.fd svg{position:absolute;inset-inline-start:15px;top:14px;color:var(--text2);pointer-events:none}.fd .inp{min-height:52px;border-radius:16px;padding-inline-start:48px}
+.fd-no{margin:12px 2px 0;color:var(--text2)}
+.fd-l.card{padding:4px 0}.fd-l a{display:flex;align-items:center;gap:14px;min-height:68px;padding:8px 18px;color:var(--text);-webkit-tap-highlight-color:transparent}.fd-l a+a{border-top:1px solid var(--line)}.fd-l a:active{background:var(--surface2)}.fd-l a>svg{flex:none;color:var(--text3)}[dir=rtl] .fd-l a>svg{transform:scaleX(-1)}
+.fd-l a:focus-visible,.gr a:focus-visible,.dv-c:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:16px}
+.fd-a{flex:0 0 54px;height:54px;display:grid;place-items:center;overflow:hidden}.fd-a .render{height:52px;width:auto;max-width:54px;object-fit:contain}.fd-a .accimg{margin:0;border-radius:10px;width:54px;height:44px;aspect-ratio:auto;background:none}.fd-a.ic{flex-basis:44px;height:44px;border-radius:13px;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent)}
+.fd-t{flex:1}.fd-t b{display:block;font-size:18px;line-height:1.3;font-weight:600}.fd-t small{display:block;font-size:14px;color:var(--text2);line-height:1.35;margin-top:1px}#fres .fd-l{margin-top:12px}
+.gr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:16px 0 12px}.gr a{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text);text-align:center;-webkit-tap-highlight-color:transparent}.gr span{width:56px;height:56px;border-radius:18px;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);display:grid;place-items:center;transition:transform .2s}.gr svg{width:28px;height:28px}.gr a:active span{transform:scale(.94)}.gr b{font-size:13px;line-height:1.25;font-weight:600}[lang=en] .gr b{font-size:12px;letter-spacing:-.2px}
+.wc-h{font-size:21px;margin:26px 0 12px}.wc-h a{display:inline-flex;align-items:center;gap:6px;min-height:36px;color:var(--text)}.wc-h svg{color:var(--accent)}[dir=rtl] .wc-h svg{transform:scaleX(-1)}
+.ac-c{display:flex;flex-wrap:wrap;gap:8px}.hero .ac-c{justify-content:center;margin-top:18px}.ac-c .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-size:15px;font-weight:600;color:var(--text)}
+.dv-c{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px}.dv-c .render{height:74px;width:auto}
+.hero .tl{margin:22px auto 0;max-width:640px}
+.sp-n{display:flex;align-items:center;gap:12px;margin:34px 0 10px;font-size:23px}.sp-n .render{height:44px;width:auto;max-width:60px;object-fit:contain;margin:0;flex:none}.sp-n .render.tile,.fd-a .render.tile{padding:0;height:44px;width:44px;border-radius:10px;object-fit:cover}.phero~.wrap .seg,.sp-n+.seg{margin-top:0}
+.found{animation:found 2.2s ease-out .3s}@keyframes found{0%,55%{box-shadow:0 0 0 3px var(--accent)}}
+.qk-f{width:100%;margin-bottom:16px}
+.wc-2{padding:24px 0 10px}.dy-c p b,.cu-c p b{color:var(--text);white-space:nowrap}
+@media (min-width:820px){.wc{padding-top:34px}.wc>.wrap,.wc-2>.wrap{max-width:860px}.wc h1.title{font-size:36px;text-align:center;margin-bottom:18px}.gr{margin:26px 0 22px}.gr span{width:72px;height:72px;border-radius:22px}.gr svg{width:36px;height:36px}.gr b,[lang=en] .gr b{font-size:15px;letter-spacing:0}}
+@media (max-width:374px){.gr span{width:50px;height:50px}.gr b{font-size:12px}[lang=en] .gr b{font-size:11.5px;letter-spacing:-.3px}.tabs a{padding:6px 1px;font-size:11.5px}}
 .wq{padding-top:14px;padding-bottom:20px;max-width:760px}.wq>.title{margin:10px 0 16px}.wq .sk-back{min-height:44px}
 .wq-m{margin:20px 0 0;text-align:center;color:var(--text2)}.wq-m a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .tl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(30%,150px),1fr))}
 .tl-i{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:14px 6px 12px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);color:var(--text);text-align:center;-webkit-tap-highlight-color:transparent}
 .tl-i:active{transform:scale(.97)}.tl-i b{font-size:14px;line-height:1.3;font-weight:600;min-height:2.6em;display:grid;place-items:center}.tl-i .render,.tl-i .rvimg,.tl-i .rv-ghost{height:92px;width:auto;max-width:100%;object-fit:contain}.tl-i .rv-ghost{width:46px;display:grid;place-items:center}
-.dv-all{margin-top:18px}
+.t4{grid-template-columns:repeat(4,1fr);gap:8px}.t4 .tl-i{padding:10px 2px 8px;gap:6px;border-radius:16px}.t4 .tl-i .render{height:70px}.t4 .tl-i b{font-size:12.5px;line-height:1.25;min-height:2.5em}
+@media (min-width:820px){.t4 .tl-i{padding:16px 6px 12px}.t4 .tl-i .render{height:104px}.t4 .tl-i b{font-size:15px;min-height:0}}
 .qk-h{display:flex;gap:18px;align-items:center}.qk-h .render{height:118px;width:auto;flex:0 0 auto}.qk-h p{margin:6px 0 0;color:var(--text2);line-height:1.4}
 .qk-s{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.qk-s div{padding:12px 6px;border-radius:16px;background:var(--surface2);text-align:center}.qk-s b{display:block;font-size:19px;line-height:1.2}.qk-s span{display:block;margin-top:4px;font-size:12px;line-height:1.3;color:var(--text2)}
 @media (max-width:519px){.qk-s{grid-template-columns:repeat(2,1fr)}.qk-s div{padding:10px 8px}.qk-s b{font-size:21px}.qk-s span{font-size:13px}}
@@ -1393,7 +1397,7 @@ html.nosub{--hd:60px}html.nosub .subnav{display:none}
 .cu-e{margin-top:26px;text-align:center;outline:none}.cu-e .gm-st{font-size:34px;display:block;margin:8px 0 4px}.cu-hid{font-size:18px;color:var(--text);margin:8px 0 0}.cu-e h3{text-align:start;font-size:20px;margin:26px 0 10px}
 .cu-f{list-style:none;margin:0;padding:0;display:grid;gap:10px;text-align:start}.cu-f li{padding:14px 18px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);border-inline-start:5px solid var(--good)}.cu-f li.n{border-color:var(--bad)}.cu-f p{margin:6px 0 0;color:var(--text2);line-height:1.5}.cu-f .cu-b{color:var(--text)}.cu-b span{font-weight:700;color:var(--good)}
 .cu-e .tryit{text-align:start;margin-top:18px}.cu-e .tryit ol{margin:8px 0 0;padding-inline-start:22px}.cu-e .tryit li{margin:6px 0}
-@media (prefers-reduced-motion:reduce){.bb.new{animation:none}}
+@media (prefers-reduced-motion:reduce){.bb.new{animation:none}.found{animation:none;box-shadow:0 0 0 3px var(--accent)}}
 </style>
 </head>
 <body>
@@ -2673,12 +2677,13 @@ function phonePage(p){
     <p class="series">${B(p.series)}</p><h1>${B(p.name)}</h1><p class="tag">${L(p.tag)}</p>
     ${stage3d(p)}
     ${swatches(p)}
-    <div class="row" style="justify-content:center;margin-top:20px"><button class="btn" type="button" data-show="${p.id}">${T("showMode")}</button><a class="btn quiet" href="#compare" data-cmpa="${p.id}">${T("cmp")}</a></div>
+    <div class="row" style="justify-content:center;margin-top:20px"><a class="btn" href="#${p.id}/specs">${T("specs")}</a><button class="btn quiet" type="button" data-show="${p.id}">${T("showMode")}</button><a class="btn quiet" href="#compare" data-cmpa="${p.id}">${T("cmp")}</a></div>
   </div></section>
   <div class="wrap"><div class="bigstats rv">${p.stats.map(statBox).join("")}</div>
   ${motion(p)}
   ${vids(p.id)}
-  <div class="seg" role="tablist" aria-label="${B(p.name)}" style="margin-top:34px">${TABS.map(t=>`<button role="tab" type="button" data-tab="${t}" aria-selected="${S.tab===t}">${T(t)}</button>`).join("")}</div>
+  <h2 class="sp-n" id="sp">${thumb(p)}<span>${B(p.name)}</span></h2>
+  <div class="seg" role="tablist" aria-label="${B(p.name)}">${TABS.map(t=>`<button role="tab" type="button" data-tab="${t}" aria-selected="${S.tab===t}">${T(t)}</button>`).join("")}</div>
   <div id="panel" role="tabpanel">${panel(p)}</div></div></div>`;
 }
 function panel(p){
@@ -2713,14 +2718,14 @@ function chapters(list,kind){
       <div class="row openfull"><a class="btn" href="#${d.id}">${F(["Open the full {0} page","افتح صفحة {0} الكاملة"],d.name)}</a></div>
     </div></div></section>`).join("");
 }
-function xpad(){return `<section class="hero"><div class="wrap"><h1 class="display">XPAD</h1><p class="lede">${L(["A tablet for every need: study, work and play.","تابلت لكل احتياج: الدراسة، والشغل، والألعاب."])}</p><div class="row">${XPAD.map(d=>`<a class="btn quiet" href="#xpad" data-jump="m-${d.id}">${B(d.name)}</a>`).join("")}</div></div></section>${chapters(XPAD,"tablet")}`}
-function laptops(){return `<section class="hero"><div class="wrap"><h1 class="display">${T("laptops")}</h1><p class="lede">${L(["Light, capable and ready for work and study.","خفيفة، قوية، وجاهزة للشغل والدراسة."])}</p><div class="row">${LAPTOPS.map(d=>`<a class="btn quiet" href="#laptops" data-jump="m-${d.id}">${B(d.name)}</a>`).join("")}</div></div></section>${chapters(LAPTOPS,"laptop")}`}
+function xpad(){return `<section class="hero"><div class="wrap"><h1 class="display">XPAD</h1><p class="lede">${L(["A tablet for every need: study, work and play.","تابلت لكل احتياج: الدراسة، والشغل، والألعاب."])}</p>${tiles(toSpecs,XPAD)}</div></section>${chapters(XPAD,"tablet")}`}
+function laptops(){return `<section class="hero"><div class="wrap"><h1 class="display">${T("laptops")}</h1><p class="lede">${L(["Light, capable and ready for work and study.","خفيفة، قوية، وجاهزة للشغل والدراسة."])}</p>${tiles(toSpecs,LAPTOPS)}</div></section>${chapters(LAPTOPS,"laptop")}`}
 
 /* ---------- accessories ---------- */
 function accCtl(it){return `<a class="card rv acc-ctl" href="#controller" aria-label="${L(["Open the full GT NX Controller page","افتح صفحة GT NX Controller الكاملة"])}"><div class="acc-ctl-img">${pad(260)}</div><div class="acc-ctl-tx"><span class="acc-ctl-tag">${L(["Full page · 8 how-to videos","صفحة كاملة · 8 فيديوهات شرح"])}</span><h3>${B(it[0])}</h3><p>${L(it[1])}</p><div class="kv"><span>${T("whoFor")}: ${L(it[2])}</span></div><span class="acc-ctl-go">${L(["Open the full page","افتح الصفحة الكاملة"])} ${ICON.arrow}</span></div></a>`}
 function accessories(){
-  return `<section class="hero"><div class="wrap"><h1 class="display">${T("accessories")}</h1><p class="lede">${L(["The easiest add-on: offer one accessory that fits the device.","أسهل إضافة للبيعة: اعرض إكسسوار واحد يناسب الجهاز."])}</p></div></section>
-  <div class="wrap">${ACC.map(g=>`<h2 class="grouptitle rv">${L(g.g)}</h2><div class="acc">${g.items.map(it=>it[0]==="GT NX Controller"?accCtl(it):`<article class="card rv">${accImg(it[0])}<h3>${B(it[0])}</h3><p>${L(it[1])}</p>${it[3]&&it[3].length?`<ul class="feats">${it[3].map(f=>`<li>${BX(L(f))}</li>`).join("")}</ul>`:""}${it[0]==="ZCLIP 2 (XE05)"?vids("zclip"):""}<div class="kv"><span>${T("whoFor")}: ${L(it[2])}</span></div></article>`).join("")}</div>`).join("")}
+  return `<section class="hero"><div class="wrap"><h1 class="display">${T("accessories")}</h1><p class="lede">${L(["The easiest add-on: offer one accessory that fits the device.","أسهل إضافة للبيعة: اعرض إكسسوار واحد يناسب الجهاز."])}</p>${accCats()}</div></section>
+  <div class="wrap">${ACC.map(g=>`<h2 class="grouptitle rv" id="ac-g${ACC.indexOf(g)}">${L(g.g)}</h2><div class="acc">${g.items.map(it=>it[0]==="GT NX Controller"?accCtl(it):`<article class="card rv" id="ac-${slug(it[0])}">${accImg(it[0])}<h3>${B(it[0])}</h3><p>${L(it[1])}</p>${it[3]&&it[3].length?`<ul class="feats">${it[3].map(f=>`<li>${BX(L(f))}</li>`).join("")}</ul>`:""}${it[0]==="ZCLIP 2 (XE05)"?vids("zclip"):""}<div class="kv"><span>${T("whoFor")}: ${L(it[2])}</span></div></article>`).join("")}</div>`).join("")}
   <div class="quote rv" style="margin-top:34px"><span class="k">${T("sayThis")}</span><p>${L(["«Since you're taking the GT 50 Pro, try the GT NX Controller with it. Real sticks and triggers make a big difference in shooters.»","«بما إنك أخذت GT 50 Pro، جرّب يد GT NX معه. العصي والأزرار تفرق كثير في ألعاب التصويب.»"])}</p></div></div>`;
 }
 
@@ -2729,11 +2734,11 @@ const CTLTUT=[["install",["Installation and connection","التركيب والت
 function ctlTut(){return `<div class="section"><div class="section-head rv" style="text-align:center"><h2 class="title">${L(["How-to videos","دروس الاستخدام"])}</h2><p>${L(["8 short videos that walk through every mode, step by step. Each one loads only when you play it.","8 فيديوهات قصيرة تشرح كل وضع خطوة بخطوة. الفيديو يتحمّل لما تشغّله بس."])}</p></div><div class="vids tut">${CTLTUT.map((x,i)=>`<figure class="vid wide rv"><video src="vid/vid-ctl-${x[0]}.mp4" poster="vid/vp-ctl-${x[0]}.jpg" width="1280" height="720" playsinline preload="none" controls></video><figcaption><b>${B(i+1)}.</b> ${L(x[1])} <span class="dur">${B(x[2])}</span>${vlTag("en-text")}</figcaption></figure>`).join("")}</div></div>`}
 function controller(){
   const C=CONTROLLER;
-  return `<div style="--c1:#3a3d44;--c2:#0d0e10"><section class="phero darkhero"><div class="wrap"><p class="crumbs" style="margin:0 0 6px"><a href="#accessories" style="color:#9ec9ff">${ICON.arrow.replace('M9 6l6 6-6 6','M15 6l-6 6 6 6')}${T("accessories")}</a></p><p class="series">GT</p><h1>${B("GT NX Controller")}</h1><p class="tag">${L(C.tag)}</p><div class="float" style="margin-top:30px">${pad(300)}</div></div></section>
+  return `<div style="--c1:#3a3d44;--c2:#0d0e10"><section class="phero darkhero"><div class="wrap"><p class="crumbs" style="margin:0 0 6px"><a href="#accessories" style="color:#9ec9ff">${ICON.arrow.replace('M9 6l6 6-6 6','M15 6l-6 6 6 6')}${T("accessories")}</a></p><p class="series">GT</p><h1>${B("GT NX Controller")}</h1><p class="tag">${L(C.tag)}</p><div class="row" style="margin-top:20px"><a class="btn" href="#controller/specs">${T("specs")}</a></div><div class="float" style="margin-top:30px">${pad(300)}</div></div></section>
   <div class="wrap"><div class="bigstats rv">${C.stats.map(statBox).join("")}</div>
   ${vids("controller")}
   ${ctlTut()}
-  <div class="section"><h2 class="title rv" style="margin-bottom:16px">${T("specs")}</h2><dl class="specs rv">${C.specs.map(s=>`<div class="spec"><dt>${L(s[0])}</dt><dd>${BX(L(s[1]))}</dd></div>`).join("")}</dl></div>
+  <div class="section" id="sp"><h2 class="title rv" style="margin-bottom:16px">${T("specs")}</h2><dl class="specs rv">${C.specs.map(s=>`<div class="spec"><dt>${L(s[0])}</dt><dd>${BX(L(s[1]))}</dd></div>`).join("")}</dl></div>
   <div class="section"><h2 class="title rv" style="margin-bottom:16px">${T("scripts")}</h2><div class="grid two">${C.scripts.map(s=>`<article class="card rv"><div class="who"><span class="dot">${ICON.user}</span><h3>${L(s.who)}</h3></div><p class="say">${L(s.say)}</p></article>`).join("")}${C.objections.map(o=>`<article class="card rv"><span class="small">${T("customerSays")}</span><p class="q">«${L(o.q)}»</p>${o.a.map(a=>`<p class="ans">${L(a)}</p>`).join("")}</article>`).join("")}</div></div></div></div>`;
 }
 
@@ -2867,14 +2872,16 @@ async function g3start(){
 /* ---------- router ---------- */
 let curRoute=null,lastKey=null;
 function route(){
-  let h=(location.hash||"#home").slice(1);S.skv=null;S.pg=null;S.wv=null;S.cv=null;S.dn=dayN();
+  let h=(location.hash||"#home").slice(1);S.skv=null;S.pg=null;S.wv=null;S.cv=null;S.jp=0;S.ac=null;S.dn=dayN();
   if(h.startsWith("skills/")){S.skv=h.slice(7);h="skills"}
   if(h.startsWith("play/")){S.pg=h.slice(5);h="play"}
   if(h.startsWith("customer/")){S.cv=h.slice(9);h="customer"}
+  {const m=/^([a-z0-9]+)\/(specs|scripts|objections|fabe|compare|quiz|pitch)$/.exec(h);if(m&&(anyDev(m[1])||(m[1]==="controller"&&m[2]==="specs"))){S.tab=m[2];S.jp=1;h=m[1]}}
+  if(/^accessories\/[a-z0-9-]+$/.test(h)){S.ac=h.slice(12);h="accessories"}
   if(/^with\/(phone|compare)(\/|$)/.test(h)){S.wv=h.slice(5).split("/");h="with"}
   const p=PHONES.find(x=>x.id===h),dv=p?null:DEVS().find(x=>x.id===h);
   const r=(p||dv||S.wv)?h:(ROUTES.includes(h)?h:"home");
-  const prevR=curRoute;const key=r+"/"+(S.skv||S.pg||S.cv||(S.wv||[]).join("/"));const changed=key!==lastKey;lastKey=key;curRoute=r;
+  const prevR=curRoute;const key=r+"/"+(S.skv||S.pg||S.cv||S.ac||(S.jp?S.tab:"")||(S.wv||[]).join("/"));const changed=key!==lastKey;lastKey=key;curRoute=r;
   nav(p?"phones":dv?(dv.kind==="tablet"?"xpad":"laptops"):r);
   let html="";eager=4;S.tl=S.lang;S.fb=false;missN=0;
   const render=()=>p?phonePage(p):dv?devPage(dv):({home,devices,train,today,customer,with:withCus,challenge,phones,say,compare:comparePage,xpad,laptops,accessories,controller,skills,play})[r]();
@@ -2884,6 +2891,7 @@ function route(){
   g3stop();g3mute();gmStop();
   app.innerHTML=`<div class="view"${S.fb?' lang="en" dir="ltr"':''}>${note}${html}</div>`;
   if(changed){window.scrollTo(0,0);const cc=r==="accessories"&&prevR==="controller"&&app.querySelector(".acc-ctl");if(cc){cc.classList.add("in");cc.scrollIntoView({block:"center"})}}
+  if(changed&&(S.jp||S.ac))landOn();
   reveal();
   if(r==="play"){if($("#game"))g3sound();g3start();gmStart()}
   if(changed)hit(r);if(r==="challenge")loadBoard();
@@ -3220,11 +3228,13 @@ function devPage(d){
     <p class="series">${B(d.series)}</p><h1>${B(d.name)}</h1><p class="tag">${L(d.tag)}</p>
     <div class="devstage">${hero(d,d.kind,w)}</div>
     ${swatches(d)}
+    <div class="row" style="margin-top:20px"><a class="btn" href="#${d.id}/specs">${T("specs")}</a></div>
   </div></section>
   <div class="wrap"><div class="bigstats rv">${d.stats.map(statBox).join("")}</div>
   ${devMotion(d)}
   ${vids(d.id)}
-  <div class="seg" role="tablist" aria-label="${B(d.name)}" style="margin-top:34px">${DTABS.map(t=>`<button role="tab" type="button" data-tab="${t}" aria-selected="${S.tab===t}">${T(t)}</button>`).join("")}</div>
+  <h2 class="sp-n" id="sp">${thumb(d)}<span>${B(d.name)}</span></h2>
+  <div class="seg" role="tablist" aria-label="${B(d.name)}">${DTABS.map(t=>`<button role="tab" type="button" data-tab="${t}" aria-selected="${S.tab===t}">${T(t)}</button>`).join("")}</div>
   <div id="panel" role="tabpanel">${panel(d)}</div></div></div>`;
 }
 
@@ -3502,13 +3512,13 @@ app.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-gm
    Four parts, in this order: menu, with the customer, practice (daily question and conversation), offline. */
 Object.assign(UI,{
   tCus:["With customer","مع العميل"], tDev:["Devices","الأجهزة"], tPra:["Practice","تدرّب"],
-  day:["Today's question","سؤال اليوم"], cus:["The customer says «expensive»","العميل يقول «غالي»"], onePh:["A phone","جوال"], oneCmp:["Comparison","مقارنة"], cusS:["«Expensive»","«غالي»"]
+  day:["Today's question","سؤال اليوم"], cus:["The customer says «expensive»","العميل يقول «غالي»"], onePh:["Sales lines","جمل البيع"], tabs:["Tablets","التابلت"], ctlS:["Controller","يد التحكم"], oneCmp:["Comparison","مقارنة"], cusS:["«Expensive»","«غالي»"]
 });
 
 /* ---------- menu: 4 sections; a section's own pages show as pills ---------- */
 const TI=d=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const SECS=[
- {r:"home",k:"tCus",i:TI('<path d="M20.5 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.2-4.4A7.5 7.5 0 1 1 20.5 11.5z"/><path d="M9.5 10h7M9.5 13.2h4.5"/>'),in:["home","with","compare","say"],
+ {r:"home",k:"home",i:TI('<path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/>'),in:["home","with","compare","say"],
   sub:[["with/phone","onePh"],["with/compare","oneCmp"],["say","sayn"]]},
  {r:"devices",k:"tDev",i:TI('<rect x="3.5" y="4" width="11" height="16" rx="2.2"/><rect x="13" y="8.5" width="7.5" height="12" rx="1.8" fill="var(--bg)"/><path d="M7.5 17h3"/>'),in:["devices","phones","xpad","laptops","accessories","controller"],
   sub:[["phones","phones"],["xpad","xpad"],["laptops","laptops"],["accessories","accessories"],["controller","controller"]]},
@@ -3532,32 +3542,6 @@ function nav(cur){
   const cp=$("#subnav [aria-current]"); if(cp) cp.scrollIntoView({block:"nearest",inline:"center"});
 }
 
-/* ---------- home: three ways to an answer, then today's practice ---------- */
-const PH1=id=>PHONES.find(p=>p.id===id);
-function home(){
-  return `<section class="wc"><div class="wrap">
-    <h1 class="display">${L(["Customer in front of you?","العميل قدامك؟"])}</h1>
-    <div class="wc-g">
-      <a class="wc-b" href="#with/phone"><span class="wc-t"><b>${T("onePh")}</b><small>${L(["What to say about it","وش تقول عنه"])}</small></span><span class="wc-a a1" aria-hidden="true">${phone(PH1("note60ultra"),60,1)}${phone(PH1("gt50pro"),60,1)}</span></a>
-      <a class="wc-b" href="#with/compare"><span class="wc-t"><b>${T("oneCmp")}</b><small>${L(["Where ours wins","وين جوالنا يتفوق"])}</small></span><span class="wc-a a2" aria-hidden="true">${phone(PH1("noteedge"),52,1)}<i>${T("vs")}</i><span class="wc-r"></span></span></a>
-      <a class="wc-b" href="#say"><span class="wc-t"><b>${L(["What they said","وش قال؟"])}</b><small>${L(["Get a ready answer","ويطلع لك الرد"])}</small></span><span class="wc-a a3" aria-hidden="true"><q>${L(["It's expensive.","غالي."]).replace(/\.$|।$|。$|۔$/,"")}</q></span></a>
-    </div></div></section>
-  <section class="section wc-2"><div class="wrap"><div class="h2g">${dayCard()}${cusCard()}</div><div id="a2">${a2Card()}</div></div></section>`;
-}
-
-/* ---------- devices ---------- */
-function devices(){
-  const n=x=>B(x.length);
-  return `<section class="hero"><div class="wrap"><h1 class="display">${T("tDev")}</h1><p class="lede">${L(["Pick a phone and start training.","اختر جوال وابدأ التدريب."])}</p></div></section>
-  <div class="wrap">${tiles(p=>"#"+p.id)}<div class="row dv-all"><a class="btn quiet" href="#phones">${L(["All phones by series","كل الجوالات حسب السلسلة"])}</a></div></div>
-  <section class="section"><div class="wrap"><div class="bento">
-    <a class="bt rv" href="#xpad"><div><h3>XPAD</h3><p>${L(["Five tablets, from study to gaming.","خمس تابلتات، من الدراسة للألعاب."])}</p></div><div class="art">${tablet(XPAD[1],180)}</div>${goTxt(T("learnMore"))}</a>
-    <a class="bt rv" href="#laptops"><div><h3>${T("laptops")}</h3><p>${L(["INBOOK and XBOOK for work and study.","INBOOK وXBOOK للشغل والدراسة."])}</p></div><div class="art">${laptop(LAPTOPS[0],190)}</div>${goTxt(T("learnMore"))}</a>
-    <a class="bt rv" href="#controller"><div><h3>${T("controller")}</h3><p>${L(["Console feel on your phone.","إحساس يد التحكم على جوالك."])}</p></div><div class="art">${pad(170)}</div>${goTxt(T("learnMore"))}</a>
-    <a class="bt rv" href="#accessories"><div><h3>${T("accessories")}</h3><p>${L(["Watches, earbuds, power banks and chargers.","ساعات وسماعات وباور بانك وشواحن."])}</p></div>${goTxt(T("learnMore"))}</a>
-  </div></div></section>${whatsNew()}`;
-}
-
 /* ---------- practice ---------- */
 function train(){const n=weekN(),g=chLog()[n],l=gmLog(),gp=GMS.filter(x=>x.id==="gt50pro"?+(store.get("ia-best")||0)>0:l[x.id]).length;
   return `<section class="hero"><div class="wrap"><h1 class="display">${T("tPra")}</h1><p class="lede">${L(["A minute now makes the next customer easier.","دقيقة الحين تسهّل عليك العميل الجاي."])}</p></div></section>
@@ -3569,7 +3553,7 @@ function train(){const n=weekN(),g=chLog()[n],l=gmLog(),gp=GMS.filter(x=>x.id===
    <div class="loop">${[[["Fact.","المعلومة."],["Learn one spec you can say without looking.","احفظ مواصفة وحدة تقولها بدون ما تشوف."]],[["Benefit.","الفائدة."],["Turn it into what the customer gets.","حوّلها لشيء يكسبه العميل."]],[["Close.","الإغلاق."],["End with a choice: which color, which memory.","اختم بخيار: أي لون، أي ذاكرة."]]].map(x=>`<div class="rv"><b>${L(x[0])}</b><span>${L(x[1])}</span></div>`).join("")}</div></div></section>`}
 
 /* ---------- with the customer: one phone, one comparison ---------- */
-const tiles=(href,cur)=>`<div class="tl">${PHONES.map(p=>`<a class="tl-i" href="${href(p)}" ${cur===p.id?'aria-current="true"':""}>${phone(p,46,1)}<b>${B(p.name)}</b></a>`).join("")}</div>`;
+const tiles=(href,list=PHONES,c="")=>`<div class="tl ${c}">${list.map(p=>`<a class="tl-i" href="${href(p)}">${thumb(p)}<b>${B(p.name)}</b></a>`).join("")}</div>`;
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const back1=(h,t)=>`<a class="sk-back" href="${h}">${ICON.arrow} ${t}</a>`;
 function withCus(){const [v,id,rs]=S.wv,p=PH1(id);
@@ -3582,6 +3566,7 @@ function quickPhone(p){if(S.qp!==p.id){S.qp=p.id;S.qs=0}
   return `<div class="wrap wq qk" style="--c1:${p.c1};--c2:${p.c2}">${back1("#with/phone",L(["All phones","كل الجوالات"]))}
   <div class="qk-h">${phone(p,64)}<div><h1 class="title">${B(p.name)}</h1><p>${L(p.tag)}</p></div></div>
   <div class="qk-s">${p.stats.map(s=>`<div><b>${B(s[0])}</b><span>${L(s[1])}</span></div>`).join("")}</div>
+  <a class="btn qk-f" href="#${p.id}/specs">${L(["Full specs","كل المواصفات"])}</a>
   <section class="card qk-c"><h2>${L(["Who is the customer?","مين العميل؟"])}</h2><div class="qk-w" role="group">${p.scripts.map((s,i)=>`<button type="button" class="chip" data-qs="${i}" aria-pressed="${S.qs===i}">${L(s.who)}</button>`).join("")}</div><span class="small">${T("sayThis")}</span><div id="qsay" aria-live="polite">${sayBox(p)}</div></section>
   <section class="qk-o"><h2>${T("ifTheyAsk")}</h2>${p.objections.map(o=>`<details class="card"><summary><span>«${L(o.q).replace(/^«|»$/g,"")}»</span><span class="plus">${ICON.plus}</span></summary><div class="body">${o.a.map(a=>`<p class="ans">${L(a)}</p>`).join("")}</div></details>`).join("")}</section>
   <div class="row qk-r"><a class="btn" href="#with/compare/${p.id}">${L(["Compare it","قارنه"])}</a><button class="btn quiet" type="button" data-show="${p.id}">${T("showMode")}</button><a class="btn quiet" href="#${p.id}">${L(["Full page","الصفحة كاملة"])}</a></div></div>`}
@@ -3623,6 +3608,78 @@ function dayBox(){const n=dayN(),d=dayQ(n),g=dayLog()[n],q=d.q,nm=devName(d.id);
 function today(){const n=dayN();let dt;try{dt=new Intl.DateTimeFormat(DLOC[S.tl]||"en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(Date.UTC(2026,11,20)+n*DAY))}catch(e){dt=""}
   return `<section class="hero ch-hero"><div class="wrap"><p class="eyebrow">${dt}</p><h1 class="display">${T("day")}</h1></div></section><div class="wrap" id="dy">${dayBox()}</div>`}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&S.dn!==undefined&&S.dn!==dayN()&&["home","train","today"].includes(curRoute)){S.dy=null;route()}});
+/* ---------- find: any device or accessory by name, in any of the six languages; it opens on the specs ---------- */
+const PH1=id=>PHONES.find(p=>p.id===id);
+const thumb=p=>p.kind==="tablet"?tablet(p,60):p.kind==="laptop"?laptop(p,60):phone(p,46,1);
+const toSpecs=p=>`#${p.id}/specs`;
+/* each line: one word and the ways people write it */
+const WAYS=["note نوت نوته نوٹ नोट নোট","pro برو پرو प्रो প্রো","ultra الترا اولترا التيرا الٹرا अल्ट्रा আলট্রা আল্ট্রা","edge ايدج ادج ايج ايدچ एज এজ","hot هوت هات ہاٹ हॉट हॉट হট","smart سمارت اسمارت سمارٹ اسمارٹ स्मार्ट স্মার্ট","e اي ई ই","gt جيتي जीटी জিটি","hd اتشدي एचडी এইচডি","xpad اكسباد ايكسباد ایکسپیڈ एक्सपैड এক্সপ্যাড","inbook انبوك इनबुक ইনবুক","xbook اكسبوك एक्सबुक এক্সবুক","air اير اير ایئر एयर এয়ার","neo نيو نیو नियो নিও","nx انكس",
+ "phone phones mobile جوال جوالات موبايل تلفون هاتف فون فونز موبائل फ़ोन फोन मोबाइल ফোন মোবাইল 手机","tablet tablets tab pad تابلت تاب ايباد لوحي ٹیبلیٹ टैबलेट टैब ট্যাবলেট ট্যাব 平板","laptop laptops notebook computer لابتوب لاب كمبيوتر لیپٹاپ लैपटॉप ল্যাপটপ 笔记本 电脑","controller gamepad joystick يد ذراع دراع تحكم كنترولر جويستيك کنٹرولر कंट्रोलर कन्ट्रोलर কন্ট্রোলার 手柄",
+ "watch watches xwatch smartwatch ساعه ساعات ساعة واتش گھڑی واچ घड़ी घड़ी वॉच ঘড়ি ওয়াচ 手表","earbuds earphones headphones buds xbuds earbud headset سماعه سماعات سماعة ايربودز بودز بدز هيدفون ایئربڈز ہیڈفون ईयरबड्स ईयरफ़ोन हेडफ़ोन ইয়ারবাড ইয়ারফোন হেডফোন 耳机","powerbank xpower magpower باوربانك بوربانك باور پاوربینک पावरबैंक পাওয়ারব্যাংক 充电宝 移动电源","charger charging adapter شاحن شواحن چارجر चार्जर চার্জার 充电器 充电头","cable wire كيبل كيابل كابل سلك وصله کیبل केबल কেবল 数据线 充电线","speaker سبيكر مكبر صوت اسپیکر स्पीकर স্পিকার 音箱 音响","accessory accessories اكسسوار اكسسوارات ملحقات ایکسیسری एक्सेसरी অ্যাক্সেসরি 配件",
+ "clip zclip كليب مشبك कलिप क्लिप ক্লিপ","magnetic مغناطيسي مغناطيس مقناطیسی मैग्नेटिक চৌম্বক 磁吸","wired سلكيه سلكي وائرڈ वायर्ड তারযুক্ত 有线","pods بودس","gan جان","turbo تيربو"].map(l=>l.split(" ").map(w=>nrm(w)));
+/* spellings of two words become one */
+const PAIRS=[["جي تي","gt"],["جی ٹی","gt"],["जी टी","gt"],["জি টি","gt"],["اتش دي","hd"],["ایچ ڈی","hd"],["एच डी","hd"],["اكس باد","xpad"],["ایکس پیڈ","xpad"],["एक्स पैड","xpad"],["এক্স প্যাড","xpad"],["x pad","xpad"],["اكس بوك","xbook"],["x book","xbook"],["ان بوك","inbook"],["in book","inbook"],["باور بانك","powerbank"],["بور بانك","powerbank"],["پاور بینک","powerbank"],["पावर बैंक","powerbank"],["পাওয়ার ব্যাংক","powerbank"],["power bank","powerbank"],["لاب توب","laptop"],["لیپ ٹاپ","laptop"],["लैप टॉप","laptop"],["ল্যাপ টপ","laptop"],["ear buds","earbuds"],["ear phones","earbuds"],["ہیڈ فون","headphones"],["ان اكس","nx"]].map(([a,b])=>[nrm(a),b]);
+const SKIPW=new Set("infinix انفينكس انفينيكس انفنكس انفینکس इनफिनिक्स ইনফিনিক্স مواصفات specs spec عن the of من في و".split(" ").map(w=>nrm(w)));
+const known=w=>WAYS.some(g=>g.includes(w));
+const fTok=t=>{let s=" "+nrm(t).replace(/[০-৯]/g,d=>d.charCodeAt(0)-2534).replace(/[०-९]/g,d=>d.charCodeAt(0)-2406).replace(/[^\p{L}\p{M}\p{N}]+/gu," ").replace(/(\p{N})(?=[\p{L}\p{M}])/gu,"$1 ").replace(/([\p{L}\p{M}])(?=\p{N})/gu,"$1 ")+" ";
+  PAIRS.forEach(([a,b])=>{s=s.split(" "+a+" ").join(" "+b+" ")});return s.split(" ").filter(w=>w&&!SKIPW.has(w)).map(w=>/^ال[\u0600-\u06ff]{3,}$/.test(w)&&!known(w)?w.slice(2):w).flatMap(w=>{if(!known(w))for(let i=3;i<w.length-2;i++)if(known(w.slice(0,i))&&known(w.slice(i)))return [w.slice(0,i),w.slice(i)];return [w]})};
+let FI=null;
+function findIx(){if(!FI){const al=w=>WAYS.find(g=>g.includes(w))||[w],mk=(name,href,sub,art,extra="")=>({name,href,sub,art,n:fTok(name).map(al),x:fTok(extra).map(al)});
+  FI=[...PHONES.map(p=>mk(p.name,toSpecs(p),()=>T("phones"),()=>thumb(p),"phone")),...XPAD.map(p=>mk(p.name,toSpecs(p),()=>T("tabs"),()=>thumb(p),"tablet")),...LAPTOPS.map(p=>mk(p.name,toSpecs(p),()=>T("laptops"),()=>thumb(p),"laptop")),
+   mk("GT NX Controller","#controller/specs",()=>T("ctlS"),()=>pad(60),"gamepad accessory gt 50 pro"),
+   ...ACC.flatMap((g,i)=>g.items.filter(it=>it[0]!=="GT NX Controller").map(it=>mk(it[0],"#accessories/"+slug(it[0]),()=>L(g.g),()=>accImg(it[0]),["watch","earbuds","earbuds wired","powerbank","charger cable","speaker"][i]+" accessory "+it[1][0].split(/[.,:]/)[0])))]}return FI}
+/* letters that differ between two words, up to a limit */
+function off1(a,b,m){if(Math.abs(a.length-b.length)>m)return 9;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+const hitW=(q,ws)=>{let best=0;for(const w of ws){const s=q===w?4:/^\d/.test(q)?(w.startsWith(q)&&q.length<w.length&&/^\d/.test(w)?1:0):w.startsWith(q)?(q.length>1?3:1.5):/[\u4e00-\u9fff]/.test(q)?(q.includes(w)||w.includes(q)?3:0):q.length>3&&w.length>3&&!/^\d/.test(w)&&!known(q)&&off1(q,w,q.length>6?2:1)<=(q.length>6?2:1)?2:0;if(s>best)best=s}return best};
+function findDev(t){const q=fTok(t);if(!q.length)return [];
+  const r=findIx().map((o,i)=>{let s=0,m=0;const used=new Set();q.forEach(w=>{let b=0,k=-1;o.n.forEach((g,j)=>{const v=hitW(w,g)*(used.has(j)?.4:1);if(v>b){b=v;k=j}});if(k>=0)used.add(k);const e=Math.max(0,...o.x.map(g=>hitW(w,g)))*.6;if(Math.max(b,e)>0)m++;s+=Math.max(b,e)});return {o,m,i,s:s+used.size/o.n.length+(used.has(0)?.3:0)}});
+  const all=r.filter(x=>x.m===q.length),l=all.length?all:q.length>1?r.filter(x=>x.m>=Math.ceil(q.length/2)&&x.s>=3):[];
+  return l.sort((a,b)=>b.m-a.m||b.s-a.s||a.i-b.i).map(x=>x.o)}
+function findRes(){const q=(S.fq||"").trim();if(!q)return "";const l=findDev(q);
+  if(!l.length)return `<p class="fd-no" role="status">${L(["Nothing with this name. Try fewer letters, or pick a group below.","ما فيه شيء بهذا الاسم. جرّب حروف أقل، أو اختر من الأقسام تحت."])}</p>`;
+  return `<p class="sr" role="status">${F(["Results: {0}","النتائج: {0}"],l.length)}</p><div class="card fd-l">${l.slice(0,12).map(o=>`<a href="${o.href}" data-fgo><span class="fd-a">${o.art()}</span><span class="fd-t"><b>${B(o.name)}</b><small>${o.sub()}</small></span>${ICON.arrow}</a>`).join("")}</div>`}
+const findBox=()=>`<form class="fd" data-find role="search"><label class="sr" for="fq">${L(["Find a device or accessory","دوّر على جهاز أو إكسسوار"])}</label>${TI('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500 20 20"/>'.replace(/500/g,"5"))}<input id="fq" class="inp" type="search" enterkeyhint="go" autocomplete="off" autocorrect="off" spellcheck="false" dir="auto" maxlength="60" value="${esc(S.fq||"")}" placeholder="${L(["NOTE EDGE, earbuds…","نوت ايدج، سماعة…"])}"></form><div id="fres">${findRes()}</div>`;
+function findDraw(){const r=$("#fres");if(!r)return;r.innerHTML=findRes();const e=$("#frest");if(e)e.hidden=!!r.querySelector(".fd-l")}
+/* the five product groups */
+const GRP=[["phones","phones",'<rect x="7" y="3" width="10" height="18" rx="2.4"/><path d="M10.800 18h2.400"/>'],["xpad","tabs",'<rect x="3.500" y="4.500" width="17" height="15" rx="2.200"/><path d="M10.800 16.800h2.400"/>'],["laptops","laptops",'<rect x="5" y="5" width="14" height="10" rx="1.600"/><path d="M2.500 19h19"/>'],["accessories","accessories",'<path d="M4.500 14v-2a7.500 7.500 0 0 1 15 0v2"/><rect x="3" y="13.500" width="4.200" height="7" rx="2"/><rect x="16.800" y="13.500" width="4.200" height="7" rx="2"/>'],["controller","ctlS",'<path d="M7.500 7h9a5 5 0 0 1 4.900 4.100l.8 4.400a2.400 2.400 0 0 1-4.200 1.900L16 15H8l-2 2.400a2.400 2.400 0 0 1-4.200-1.900l.8-4.400A5 5 0 0 1 7.500 7z"/><path d="M8.500 9.500v3M7 11h3M15.500 11h.01"/>']].map(g=>[g[0],g[1],TI(g[2].replace(/(\.\d)00/g,"$1"))]);
+const groups=()=>`<div class="gr">${GRP.map(([r,k,i])=>`<a href="#${r}"><span>${i}</span><b>${T(k)}</b></a>`).join("")}</div>`;
+
+/* ---------- home: find it, pick it, then the tools for the customer ---------- */
+const hRow=(h,i,t,s)=>`<a href="${h}"><span class="fd-a ic">${i}</span><span class="fd-t"><b>${t}</b><small>${s}</small></span>${ICON.arrow}</a>`;
+function home(){
+  return `<section class="wc"><div class="wrap"><h1 class="title">${L(["Find a device or accessory","دوّر على جهاز أو إكسسوار"])}</h1>${findBox()}
+    <div id="frest">${groups()}${tiles(toSpecs,PHONES,"t4")}
+    <h2 class="wc-h">${T("tCus")}</h2><div class="card fd-l">
+     ${hRow("#with/compare",TI('<rect x="3.5" y="5" width="6.5" height="14" rx="1.6"/><rect x="14" y="5" width="6.5" height="14" rx="1.6" stroke-dasharray="2.4 2.4"/>'),T("oneCmp"),L(["Where ours wins","وين جوالنا يتفوق"]))}
+     ${hRow("#say",TI('<path d="M20.5 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.2-4.4A7.5 7.5 0 1 1 20.5 11.5z"/><path d="M9.5 10h7M9.5 13.2h4.5"/>'),L(["What they said","وش قال؟"]),L(["Get a ready answer","ويطلع لك الرد"]))}
+     ${hRow("#with/phone",TI('<path d="M4 6h16M4 11h16M4 16h9"/>'),T("onePh"),L(["A ready line for each kind of customer","جملة جاهزة لكل نوع عميل"]))}</div></div></div></section>
+  <section class="section wc-2"><div class="wrap"><div class="h2g">${dayCard()}${cusCard()}</div><div id="a2">${a2Card()}</div></div></section>`;
+}
+
+/* ---------- devices: everything by group, each one a tap from its specs ---------- */
+const dvH=(t,h)=>`<h2 class="wc-h"><a href="${h}">${t} ${ICON.arrow}</a></h2>`;
+const accCats=()=>`<div class="ac-c">${ACC.map((g,i)=>`<a class="chip" href="#accessories/g${i}">${L(g.g)}</a>`).join("")}</div>`;
+function devices(){
+  return `<section class="wc"><div class="wrap"><h1 class="title">${T("tDev")}</h1>${findBox()}<div id="frest">
+  ${dvH(T("phones"),"#phones")}${tiles(toSpecs,PHONES,"t4")}
+  ${dvH(T("tabs"),"#xpad")}${tiles(toSpecs,XPAD)}
+  ${dvH(T("laptops"),"#laptops")}${tiles(toSpecs,LAPTOPS)}
+  ${dvH(T("accessories"),"#accessories")}${accCats()}
+  ${dvH(T("controller"),"#controller")}<a class="card dv-c" href="#controller/specs"><span>${L(["Console feel on your phone.","إحساس يد التحكم على جوالك."])}</span>${pad(130)}</a>
+  </div></div></section>${whatsNew()}`;
+}
+
+app.addEventListener("input",e=>{if(e.target.id==="fq"){S.fq=e.target.value;findDraw()}});
+app.addEventListener("submit",e=>{if(!e.target.closest("[data-find]"))return;e.preventDefault();const l=findDev(S.fq||"");$("#fq").blur();if(l.length===1||(l.length&&fTok(S.fq).length>1)){S.fq="";location.hash=l[0].href}});
+app.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;if(a.matches("[data-fgo]"))S.fq="";if((S.jp||S.ac)&&a.getAttribute("href")===location.hash)landOn()});
+/* lands on the specs, the accessory or the group that the address names */
+function landOn(){const e=S.jp?$("#sp"):S.ac?document.getElementById("ac-"+S.ac):null;if(!e)return;
+  const go=()=>scrollTo({top:Math.max(0,Math.round(e.getBoundingClientRect().top+scrollY-document.querySelector(".top").offsetHeight-12)),behavior:"instant"});
+  e.classList.add("in");go();if(S.ac&&!/^g\d$/.test(S.ac))e.classList.add("found");
+  /* pictures above may still be arriving: hold the place until they settle or the reader moves */
+  clearInterval(landT);let n=0;const end=()=>{clearInterval(landT);["touchstart","wheel","keydown","mousedown"].forEach(k=>removeEventListener(k,end))};
+  ["touchstart","wheel","keydown","mousedown"].forEach(k=>addEventListener(k,end,{passive:true}));landT=setInterval(()=>{if(++n>20||!e.isConnected)end();else go()},100)}
+let landT=0;
 
 /* ---------- the customer who says "expensive": a scripted conversation, no AI behind it. The method is the trainer's own (23 Dec 2026): expensive compared to what? understand, then show the value.
    Three customers use the same word and mean three different things. o = [line, next step, change in trust, why]; the first option of each step is the best one. ---------- */
@@ -3748,7 +3805,7 @@ app.addEventListener("focusout",()=>document.documentElement.classList.remove("t
 const OFF={name:"ia-off-1",ok:"serviceWorker" in navigator&&"caches" in window&&/^(www\.)?infinixtrain\.lol$|^localhost$|\.github\.io$/.test(location.hostname),mine:document.currentScript?document.currentScript.textContent:"",t:Date.now(),busy:false};
 const codeUrls=()=>["games/games.js?v=3",...(["en","ar"].includes(S.lang)?[]:[`lang/${S.lang}.js?v=${LV}`]),"manifest.json","icons/icon.svg?v=2","icons/icon-192.png?v=1"];
 function picUrls(){const o=new Set(),im=h=>{for(const m of h.matchAll(/src="(img\/[^"]+)"/g))o.add(m[1])};
-  PHONES.forEach(p=>{im(phone(p,60));im(phone(p,60,1))});const first=[...o];
+  PHONES.forEach(p=>{im(phone(p,60));im(phone(p,60,1))});[...XPAD,...LAPTOPS].forEach(d=>im(thumb(d)));const first=[...o];
   PHONES.forEach(p=>p.rivals.forEach(r=>im(rvImg(r.n,60))));DEVS().forEach(d=>im(hero(d,d.kind,60)));Object.keys(ACCIMG).forEach(n=>im(accImg(n)||""));im(pad(60));
   return {first,rest:[...o].filter(x=>!first.includes(x))}}
 /* a family this phone already used on one page is saved in all its weights; phones that have their own Arabic font download none */
