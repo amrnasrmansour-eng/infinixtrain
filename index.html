@@ -1325,95 +1325,19 @@ html:lang(hi) h1,html:lang(hi) h2,html:lang(hi) h3,html:lang(bn) h1,html:lang(bn
 @media (prefers-reduced-motion:reduce){.gm-tile.call,.gm-tile.drop{animation:none}.gm-rain{display:none}}
 /* eSIM picture on the spec card */
 .v-es{position:relative;width:64px;height:78px;border-radius:8px 20px 8px 8px;background:var(--accent);display:grid;place-items:center;color:#fff}.v-es i{position:absolute;inset:auto 12px 12px;height:26px;border-radius:6px;border:2.5px solid rgba(255,255,255,.75)}.v-es b{position:absolute;top:13px;font-size:15px;font-weight:800}.v-es u{position:absolute;inset:-7px;border-radius:12px 25px 12px 12px;border:2px solid var(--accent);opacity:.35;animation:v-es 2.4s ease-in-out infinite}@keyframes v-es{50%{opacity:0;transform:scale(1.1)}}@media (prefers-reduced-motion:reduce){.v-es u{animation:none}}
-
-/* ================= 25 Dec 2026: four sections, with the customer, daily question, customer talk, offline ================= */
-:root{--hd:104px;--tb:0px}
-html.nosub{--hd:60px}html.nosub .subnav{display:none}
-.seg{top:var(--hd)!important}
-.tabs a,.tabs2 a{color:var(--text2);font-weight:600}
-.tabs2{display:none;gap:4px;margin-inline-start:26px}
-.tabs2 a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font-size:15px}.tabs2 svg{display:none}
-.tabs2 a:hover{color:var(--text)}.tabs2 a[aria-current]{background:var(--text);color:var(--bg)}
-.tabs{position:fixed;inset:auto 0 0;z-index:49;display:grid;grid-template-columns:repeat(4,1fr);background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 4px;font-size:12px;line-height:1.2;text-align:center;-webkit-tap-highlight-color:transparent}
-.tabs a[aria-current]{color:var(--accent)}
-.tabs a:focus-visible,.tabs2 a:focus-visible,.tl-i:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:16px}
-@media (max-width:819px){:root{--tb:58px}html.nosub{--hd:54px}:root:not(.nosub){--hd:100px}body{padding-bottom:calc(var(--tb) + env(safe-area-inset-bottom))}footer{padding-bottom:36px}
-  html.typing .tabs,html.ingame .tabs{display:none}html.ingame{--tb:0px}}
-@media (min-width:820px){.tabs{display:none}.tabs2{display:flex}}
-#net p{margin:0;padding:8px 20px;text-align:center;font-size:15px;font-weight:600;line-height:1.4;background:var(--text);color:var(--bg)}
-#net .lnk{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 10px;min-height:32px}
-
-/* home and devices: find it, pick it */
-.wc{padding:18px 0 0}.wc h1.title{font-size:27px;margin:0 0 12px}
-.fd{position:relative}.fd svg{position:absolute;inset-inline-start:15px;top:14px;color:var(--text2);pointer-events:none}.fd .inp{min-height:52px;border-radius:16px;padding-inline-start:48px}
-.fd-no{margin:12px 2px 0;color:var(--text2)}
-.fd-l.card{padding:4px 0}.fd-l a{display:flex;align-items:center;gap:14px;min-height:68px;padding:8px 18px;color:var(--text);-webkit-tap-highlight-color:transparent}.fd-l a+a{border-top:1px solid var(--line)}.fd-l a:active{background:var(--surface2)}.fd-l a>svg{flex:none;color:var(--text3)}[dir=rtl] .fd-l a>svg{transform:scaleX(-1)}
-.fd-l a:focus-visible,.gr a:focus-visible,.dv-c:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:16px}
-.fd-a{flex:0 0 54px;height:54px;display:grid;place-items:center;overflow:hidden}.fd-a .render{height:52px;width:auto;max-width:54px;object-fit:contain}.fd-a .accimg{margin:0;border-radius:10px;width:54px;height:44px;aspect-ratio:auto;background:none}.fd-a.ic{flex-basis:44px;height:44px;border-radius:13px;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent)}
-.fd-t{flex:1}.fd-t b{display:block;font-size:18px;line-height:1.3;font-weight:600}.fd-t small{display:block;font-size:14px;color:var(--text2);line-height:1.35;margin-top:1px}#fres .fd-l{margin-top:12px}
-.gr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:16px 0 12px}.gr a{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text);text-align:center;-webkit-tap-highlight-color:transparent}.gr span{width:56px;height:56px;border-radius:18px;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);display:grid;place-items:center;transition:transform .2s}.gr svg{width:28px;height:28px}.gr a:active span{transform:scale(.94)}.gr b{font-size:13px;line-height:1.25;font-weight:600}[lang=en] .gr b{font-size:12px;letter-spacing:-.2px}
-.wc-h{font-size:21px;margin:26px 0 12px}.wc-h a{display:inline-flex;align-items:center;gap:6px;min-height:36px;color:var(--text)}.wc-h svg{color:var(--accent)}[dir=rtl] .wc-h svg{transform:scaleX(-1)}
-.ac-c{display:flex;flex-wrap:wrap;gap:8px}.hero .ac-c{justify-content:center;margin-top:18px}.ac-c .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-size:15px;font-weight:600;color:var(--text)}
-.dv-c{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px}.dv-c .render{height:74px;width:auto}
-.hero .tl{margin:22px auto 0;max-width:640px}
-.sp-n{display:flex;align-items:center;gap:12px;margin:34px 0 10px;font-size:23px}.sp-n .render{height:44px;width:auto;max-width:60px;object-fit:contain;margin:0;flex:none}.sp-n .render.tile,.fd-a .render.tile{padding:0;height:44px;width:44px;border-radius:10px;object-fit:cover}.phero~.wrap .seg,.sp-n+.seg{margin-top:0}
-.found{animation:found 2.2s ease-out .3s}@keyframes found{0%,55%{box-shadow:0 0 0 3px var(--accent)}}
-.qk-f{width:100%;margin-bottom:16px}
-.wc-2{padding:24px 0 10px}.dy-c p b,.cu-c p b{color:var(--text);white-space:nowrap}
-@media (min-width:820px){.wc{padding-top:34px}.wc>.wrap,.wc-2>.wrap{max-width:860px}.wc h1.title{font-size:36px;text-align:center;margin-bottom:18px}.gr{margin:26px 0 22px}.gr span{width:72px;height:72px;border-radius:22px}.gr svg{width:36px;height:36px}.gr b,[lang=en] .gr b{font-size:15px;letter-spacing:0}}
-@media (max-width:374px){.gr span{width:50px;height:50px}.gr b{font-size:12px}[lang=en] .gr b{font-size:11.5px;letter-spacing:-.3px}.tabs a{padding:6px 1px;font-size:11.5px}}
-.wq{padding-top:14px;padding-bottom:20px;max-width:760px}.wq>.title{margin:10px 0 16px}.wq .sk-back{min-height:44px}
-.wq-m{margin:20px 0 0;text-align:center;color:var(--text2)}.wq-m a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.tl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(30%,150px),1fr))}
-.tl-i{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:14px 6px 12px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);color:var(--text);text-align:center;-webkit-tap-highlight-color:transparent}
-.tl-i:active{transform:scale(.97)}.tl-i b{font-size:14px;line-height:1.3;font-weight:600;min-height:2.6em;display:grid;place-items:center}.tl-i .render,.tl-i .rvimg,.tl-i .rv-ghost{height:92px;width:auto;max-width:100%;object-fit:contain}.tl-i .rv-ghost{width:46px;display:grid;place-items:center}
-.t4{grid-template-columns:repeat(4,1fr);gap:8px}.t4 .tl-i{padding:10px 2px 8px;gap:6px;border-radius:16px}.t4 .tl-i .render{height:70px}.t4 .tl-i b{font-size:12.5px;line-height:1.25;min-height:2.5em}
-@media (min-width:820px){.t4 .tl-i{padding:16px 6px 12px}.t4 .tl-i .render{height:104px}.t4 .tl-i b{font-size:15px;min-height:0}}
-.qk-h{display:flex;gap:18px;align-items:center}.qk-h .render{height:118px;width:auto;flex:0 0 auto}.qk-h p{margin:6px 0 0;color:var(--text2);line-height:1.4}
-.qk-s{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.qk-s div{padding:12px 6px;border-radius:16px;background:var(--surface2);text-align:center}.qk-s b{display:block;font-size:19px;line-height:1.2}.qk-s span{display:block;margin-top:4px;font-size:12px;line-height:1.3;color:var(--text2)}
-@media (max-width:519px){.qk-s{grid-template-columns:repeat(2,1fr)}.qk-s div{padding:10px 8px}.qk-s b{font-size:21px}.qk-s span{font-size:13px}}
-.qk h2{font-size:20px;margin:0 0 12px}.qk-w{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.qk-w .chip{min-height:44px;padding:0 16px;font-size:15px;font-weight:600;color:var(--text);cursor:pointer;font-family:inherit;text-align:start}.qk-w .chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
-.card .qk-say{margin:4px 0 0;font-size:20px;line-height:1.55;font-weight:500;color:var(--text)}
-.qk-o{margin-top:24px;display:grid;gap:10px}.qk-o h2{margin:0}.qk-o details.card summary{padding:14px 18px;font-weight:600;line-height:1.45}.qk-o details.card .body{padding:0 18px 18px}.qk-o .ans{font-size:18px;line-height:1.55}
-.qk-r{margin-top:22px}
-.qc{padding-top:18px}.qc .duel-art .render{height:86px;width:auto}.qc-h{font-size:18px;margin:22px 0 8px;color:var(--text2)}.qc-h.y{color:var(--good)}.qc .win{margin-top:14px;font-size:18px;line-height:1.55}
-
-/* a question a day */
-.ch-hero:has(+#dy){padding:30px 0 18px}
-.dy-w{display:flex;justify-content:space-between;gap:4px;margin:0 0 22px}.dy-w span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--text2);flex:1;white-space:nowrap}
-.dy-w i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;background:var(--surface2)}.dy-w .y i{background:var(--good);color:var(--bg)}.dy-w .d i{background:color-mix(in srgb,var(--text) 18%,transparent);color:var(--text)}.dy-w .now{color:var(--text);font-weight:700}.dy-w .now i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
-.dy-r{margin:14px 0 0;color:var(--text2)}.dy-r b{color:var(--text)}.dy .title:focus{outline:none}
-
-/* the customer who says "expensive" */
-.cu{max-width:560px;margin:0 auto}.cu-h{display:flex;align-items:center;gap:14px}.cu-p{flex:0 0 52px;height:52px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;overflow:hidden}.cu-p .render{height:44px;width:auto}
-.cu-n h1{font-size:22px;line-height:1.2}.cu-n small{display:block;color:var(--text2);font-size:14px;line-height:1.4;margin-top:2px}
-.cu-m{display:flex;align-items:center;gap:12px;margin:14px 0 18px;font-size:14px;font-weight:600;color:var(--text2)}.cu-m .progress{flex:1;margin:0;height:8px}
-.cu-l{display:flex;flex-direction:column;gap:10px}
-.bb{max-width:84%;padding:12px 16px;border-radius:20px;font-size:18px;line-height:1.5}.bb p{margin:0}
-.bb.him{align-self:flex-start;background:var(--surface2);border-end-start-radius:6px}.bb.me{align-self:flex-end;background:var(--accent);color:#fff;border-end-end-radius:6px}.bb.new{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
-.cu-y{margin:20px 0 0;font-weight:600}.cu .opts{margin-top:10px}.cu .opt{line-height:1.5}
-.cu-e{margin-top:26px;text-align:center;outline:none}.cu-e .gm-st{font-size:34px;display:block;margin:8px 0 4px}.cu-hid{font-size:18px;color:var(--text);margin:8px 0 0}.cu-e h3{text-align:start;font-size:20px;margin:26px 0 10px}
-.cu-f{list-style:none;margin:0;padding:0;display:grid;gap:10px;text-align:start}.cu-f li{padding:14px 18px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);border-inline-start:5px solid var(--good)}.cu-f li.n{border-color:var(--bad)}.cu-f p{margin:6px 0 0;color:var(--text2);line-height:1.5}.cu-f .cu-b{color:var(--text)}.cu-b span{font-weight:700;color:var(--good)}
-.cu-e .tryit{text-align:start;margin-top:18px}.cu-e .tryit ol{margin:8px 0 0;padding-inline-start:22px}.cu-e .tryit li{margin:6px 0}
-@media (prefers-reduced-motion:reduce){.bb.new{animation:none}.found{animation:none;box-shadow:0 0 0 3px var(--accent)}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#home" aria-label="Infinix Academy home"><img class="mark-img" src="icons/icon.svg?v=2" width="28" height="28" alt="" style="display:block;border-radius:8px"><span id="brandName">Infinix Academy</span><small id="brandSub">KSA</small></a>
-    <nav class="tabs2" id="tabs2"></nav>
     <span class="spacer"></span>
     <label class="ctl langpick"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><select id="langSel" aria-label="Language"><option value="en" lang="en">English</option><option value="ar" lang="ar">العربية</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="zh" lang="zh-Hans">中文</option><option value="ur" lang="ur">اردو</option></select></label>
   </div>
-  <nav class="subnav" id="subnav" aria-label="Pages"></nav>
-  <div id="net" role="status"></div>
+  <nav class="subnav" id="subnav" aria-label="Sections"></nav>
 </header>
 <main id="app" tabindex="-1"></main>
 <footer><div class="wrap" id="foot"></div></footer>
-<nav class="tabs" id="tabs"></nav>
 <script>
 {
 let L,F;
@@ -2589,7 +2513,7 @@ const ME={
  smart20e:{chip:"Unisoc T7250",screen:"6.75″ HD+ · 120Hz",batt:"5000mAh · 10W",cam:"8MP"}
 };
 const SERIES=[["NOTE",["Premium design, cameras and charging.","تصميم فاخر وكاميرات وشحن سريع."]],["GT",["Performance for gamers.","أداء للاعبين."]],["HOT",["Tough and practical.","قوي وعملي."]],["SMART",["Smart value for every day.","قيمة ذكية لكل يوم."]]];
-const ROUTES=["home","devices","train","today","customer","challenge","phones","compare","say","xpad","laptops","accessories","controller","skills","play"];
+const ROUTES=["home","challenge","phones","compare","say","xpad","laptops","accessories","controller","skills","play"];
 const LANGS=[["en","English"],["ar","العربية"],["hi","हिन्दी"],["bn","বাংলা"],["zh","中文"],["ur","اردو"]];
 const HTML_LANG={zh:"zh-Hans"};
 const RTLS=["ar","ur"];
@@ -2648,8 +2572,45 @@ function laptopSvg(p,w){const id="l"+(++uid);return `<svg class="render" viewBox
 function padSvg(w){return `<svg class="render" viewBox="0 0 240 150" width="${w}" aria-hidden="true"><defs><linearGradient id="pd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3d44"/><stop offset="1" stop-color="#0d0e10"/></linearGradient></defs><path d="M60 20 H180 Q230 20 236 80 Q240 140 200 140 Q180 140 165 115 H75 Q60 140 40 140 Q0 140 4 80 Q10 20 60 20Z" fill="url(#pd)"/><circle cx="62" cy="72" r="20" fill="#1c1d21" stroke="#e5322d" stroke-width="2"/><circle cx="62" cy="72" r="9" fill="#2a2b30"/><circle cx="150" cy="92" r="16" fill="#1c1d21" stroke="#e5322d" stroke-width="2"/><circle cx="178" cy="58" r="6" fill="#e5322d"/><circle cx="194" cy="72" r="6" fill="#f5f5f7" opacity=".7"/><circle cx="162" cy="72" r="6" fill="#f5f5f7" opacity=".7"/><circle cx="178" cy="86" r="6" fill="#f5f5f7" opacity=".7"/><rect x="96" y="44" width="48" height="30" rx="8" fill="#2a2b30" stroke="rgba(255,255,255,.15)"/></svg>`}
 
 /* ---------- shell ---------- */
+function nav(cur){
+  const items=[["home","home"],["challenge","chal"],["phones","phones"],["say","sayn"],["compare","cmp"],["xpad","xpad"],["laptops","laptops"],["accessories","accessories"],["controller","controller"],["skills","skills"],["play","play"]];
+  $("#subnav").innerHTML=items.map(([r,k])=>`<a class="pill" href="#${r}" ${cur===r?'aria-current="page"':''}>${T(k)}</a>`).join("");
+  foot();
+  const ls=$("#langSel");if(ls){ls.value=S.lang;ls.setAttribute("aria-label",L(["Language","اللغة"]))}
+  $("#brandName").textContent=L(["Infinix Academy","أكاديمية إنفينكس"]);
+  $("#brandSub").textContent=L(["KSA","السعودية"]);
+  document.title=L(["Infinix Academy KSA","أكاديمية إنفينكس السعودية"]);
+  const cp=$("#subnav [aria-current]"); if(cp) cp.scrollIntoView({block:"nearest",inline:"center"});
+}
 const go=`<span class="go">${'%s'} ${ICON.arrow}</span>`;
 const goTxt=t=>go.replace('%s',t);
+
+/* ---------- home ---------- */
+function home(){
+  const P=id=>PHONES.find(p=>p.id===id);
+  return `<section class="homehero"><div class="wrap">
+    <p class="eyebrow">${L(["Infinix Academy KSA","أكاديمية إنفينكس السعودية"])}</p>
+    <h1 class="display">${L(["Know more. Sell more.","اعرف أكثر. بِع أكثر."])}</h1>
+    <p class="lede">${L(["Everything an Infinix promoter needs in one place: the right specs, what to say, how to answer objections, and a quick quiz.","كل ما يحتاجه مروّج إنفينكس في مكان واحد: المواصفات الصحيحة، وجمل البيع، والرد على الاعتراضات، واختبار سريع."])}</p>
+    <div class="row"><a class="btn" href="#phones">${L(["Start with phones","ابدأ بالجوالات"])}</a><a class="btn ghost" href="#play">${T("play")}</a></div>
+    <div class="trio">${phone(P("note60ultra"),170,1).replace('class="render','class="render r1')}${phone(P("gt50pro"),196,1).replace('class="render','class="render r2 float')}${phone(P("noteedge"),170,1).replace('class="render','class="render r3')}</div>
+  </div></section>
+  ${homeTop()}
+  ${whatsNew()}
+  <section class="section"><div class="wrap section-head rv"><h2 class="headline">${L(["The lineup.","التشكيلة."])}</h2><p>${L(["Pick a phone and start training.","اختر جوال وابدأ التدريب."])}</p></div>
+  <div class="lineup">${PHONES.map(p=>`<a class="lu" href="#${p.id}">${phone(p,70,1)}<b>${B(p.name)}</b><span>${L(p.tag)}</span></a>`).join("")}</div></section>
+  ${badgeStrip()}
+  <section class="section"><div class="wrap"><div class="bento">
+    <a class="bt rv" href="#play/gt50pro" style="grid-column:1/-1"><div><h3>${L(["GT 50 Pro Performance Lab","مختبر أداء GT 50 Pro"])}</h3><p>${L(["Build it, keep it cool, win the customer. Three stages in a few minutes.","ركّب الجهاز، سيطر على الحرارة، واكسب العميل. ثلاث مراحل في دقائق."])}</p></div><div class="art">${phone(P("gt50pro"),90)}</div>${goTxt(L(["Play now","العب الآن"]))}</a>
+    <a class="bt rv" href="#xpad"><div><h3>XPAD</h3><p>${L(["Five tablets, from study to gaming.","خمس تابلتات، من الدراسة للألعاب."])}</p></div><div class="art">${tablet(XPAD[1],180)}</div>${goTxt(T("learnMore"))}</a>
+    <a class="bt rv" href="#laptops"><div><h3>${T("laptops")}</h3><p>${L(["INBOOK and XBOOK for work and study.","INBOOK وXBOOK للشغل والدراسة."])}</p></div><div class="art">${laptop(LAPTOPS[0],190)}</div>${goTxt(T("learnMore"))}</a>
+    <a class="bt rv" href="#controller"><div><h3>${T("controller")}</h3><p>${L(["Console feel on your phone.","إحساس يد التحكم على جوالك."])}</p></div><div class="art">${pad(170)}</div>${goTxt(T("learnMore"))}</a>
+    <a class="bt rv" href="#accessories"><div><h3>${T("accessories")}</h3><p>${L(["Watches, earbuds, power banks and chargers.","ساعات وسماعات وباور بانك وشواحن."])}</p></div>${goTxt(T("learnMore"))}</a>
+    <a class="bt rv" href="#skills"><div><h3>${T("skills")}</h3><p>${L(["Listen, ask, show and close.","استمع، اسأل، اعرض، واغلق البيعة."])}</p></div>${goTxt(T("learnMore"))}</a>
+  </div></div></section>
+  <section class="band"><div class="wrap"><div class="section-head rv"><h2 class="headline">${L(["Your daily loop.","روتين كل يوم."])}</h2><p>${L(["Three steps before the floor opens.","ثلاث خطوات قبل ما تفتح الصالة."])}</p></div>
+   <div class="loop">${[[["Fact.","المعلومة."],["Learn one spec you can say without looking.","احفظ مواصفة وحدة تقولها بدون ما تشوف."]],[["Benefit.","الفائدة."],["Turn it into what the customer gets.","حوّلها لشيء يكسبه العميل."]],[["Close.","الإغلاق."],["End with a choice: which color, which memory.","اختم بخيار: أي لون، أي ذاكرة."]]].map(x=>`<div class="rv"><b>${L(x[0])}</b><span>${L(x[1])}</span></div>`).join("")}</div></div></section>`;
+}
 
 /* ---------- phones list ---------- */
 function phones(){
@@ -2677,13 +2638,12 @@ function phonePage(p){
     <p class="series">${B(p.series)}</p><h1>${B(p.name)}</h1><p class="tag">${L(p.tag)}</p>
     ${stage3d(p)}
     ${swatches(p)}
-    <div class="row" style="justify-content:center;margin-top:20px"><a class="btn" href="#${p.id}/specs">${T("specs")}</a><button class="btn quiet" type="button" data-show="${p.id}">${T("showMode")}</button><a class="btn quiet" href="#compare" data-cmpa="${p.id}">${T("cmp")}</a></div>
+    <div class="row" style="justify-content:center;margin-top:20px"><button class="btn" type="button" data-show="${p.id}">${T("showMode")}</button><a class="btn quiet" href="#compare" data-cmpa="${p.id}">${T("cmp")}</a></div>
   </div></section>
   <div class="wrap"><div class="bigstats rv">${p.stats.map(statBox).join("")}</div>
   ${motion(p)}
   ${vids(p.id)}
-  <h2 class="sp-n" id="sp">${thumb(p)}<span>${B(p.name)}</span></h2>
-  <div class="seg" role="tablist" aria-label="${B(p.name)}">${TABS.map(t=>`<button role="tab" type="button" data-tab="${t}" aria-selected="${S.tab===t}">${T(t)}</button>`).join("")}</div>
+  <div class="seg" role="tablist" aria-label="${B(p.name)}" style="margin-top:34px">${TABS.map(t=>`<button role="tab" type="button" data-tab="${t}" aria-selected="${S.tab===t}">${T(t)}</button>`).join("")}</div>
   <div id="panel" role="tabpanel">${panel(p)}</div></div></div>`;
 }
 function panel(p){
@@ -2718,14 +2678,14 @@ function chapters(list,kind){
       <div class="row openfull"><a class="btn" href="#${d.id}">${F(["Open the full {0} page","افتح صفحة {0} الكاملة"],d.name)}</a></div>
     </div></div></section>`).join("");
 }
-function xpad(){return `<section class="hero"><div class="wrap"><h1 class="display">XPAD</h1><p class="lede">${L(["A tablet for every need: study, work and play.","تابلت لكل احتياج: الدراسة، والشغل، والألعاب."])}</p>${tiles(toSpecs,XPAD)}</div></section>${chapters(XPAD,"tablet")}`}
-function laptops(){return `<section class="hero"><div class="wrap"><h1 class="display">${T("laptops")}</h1><p class="lede">${L(["Light, capable and ready for work and study.","خفيفة، قوية، وجاهزة للشغل والدراسة."])}</p>${tiles(toSpecs,LAPTOPS)}</div></section>${chapters(LAPTOPS,"laptop")}`}
+function xpad(){return `<section class="hero"><div class="wrap"><h1 class="display">XPAD</h1><p class="lede">${L(["A tablet for every need: study, work and play.","تابلت لكل احتياج: الدراسة، والشغل، والألعاب."])}</p><div class="row">${XPAD.map(d=>`<a class="btn quiet" href="#xpad" data-jump="m-${d.id}">${B(d.name)}</a>`).join("")}</div></div></section>${chapters(XPAD,"tablet")}`}
+function laptops(){return `<section class="hero"><div class="wrap"><h1 class="display">${T("laptops")}</h1><p class="lede">${L(["Light, capable and ready for work and study.","خفيفة، قوية، وجاهزة للشغل والدراسة."])}</p><div class="row">${LAPTOPS.map(d=>`<a class="btn quiet" href="#laptops" data-jump="m-${d.id}">${B(d.name)}</a>`).join("")}</div></div></section>${chapters(LAPTOPS,"laptop")}`}
 
 /* ---------- accessories ---------- */
 function accCtl(it){return `<a class="card rv acc-ctl" href="#controller" aria-label="${L(["Open the full GT NX Controller page","افتح صفحة GT NX Controller الكاملة"])}"><div class="acc-ctl-img">${pad(260)}</div><div class="acc-ctl-tx"><span class="acc-ctl-tag">${L(["Full page · 8 how-to videos","صفحة كاملة · 8 فيديوهات شرح"])}</span><h3>${B(it[0])}</h3><p>${L(it[1])}</p><div class="kv"><span>${T("whoFor")}: ${L(it[2])}</span></div><span class="acc-ctl-go">${L(["Open the full page","افتح الصفحة الكاملة"])} ${ICON.arrow}</span></div></a>`}
 function accessories(){
-  return `<section class="hero"><div class="wrap"><h1 class="display">${T("accessories")}</h1><p class="lede">${L(["The easiest add-on: offer one accessory that fits the device.","أسهل إضافة للبيعة: اعرض إكسسوار واحد يناسب الجهاز."])}</p>${accCats()}</div></section>
-  <div class="wrap">${ACC.map(g=>`<h2 class="grouptitle rv" id="ac-g${ACC.indexOf(g)}">${L(g.g)}</h2><div class="acc">${g.items.map(it=>it[0]==="GT NX Controller"?accCtl(it):`<article class="card rv" id="ac-${slug(it[0])}">${accImg(it[0])}<h3>${B(it[0])}</h3><p>${L(it[1])}</p>${it[3]&&it[3].length?`<ul class="feats">${it[3].map(f=>`<li>${BX(L(f))}</li>`).join("")}</ul>`:""}${it[0]==="ZCLIP 2 (XE05)"?vids("zclip"):""}<div class="kv"><span>${T("whoFor")}: ${L(it[2])}</span></div></article>`).join("")}</div>`).join("")}
+  return `<section class="hero"><div class="wrap"><h1 class="display">${T("accessories")}</h1><p class="lede">${L(["The easiest add-on: offer one accessory that fits the device.","أسهل إضافة للبيعة: اعرض إكسسوار واحد يناسب الجهاز."])}</p></div></section>
+  <div class="wrap">${ACC.map(g=>`<h2 class="grouptitle rv">${L(g.g)}</h2><div class="acc">${g.items.map(it=>it[0]==="GT NX Controller"?accCtl(it):`<article class="card rv">${accImg(it[0])}<h3>${B(it[0])}</h3><p>${L(it[1])}</p>${it[3]&&it[3].length?`<ul class="feats">${it[3].map(f=>`<li>${BX(L(f))}</li>`).join("")}</ul>`:""}${it[0]==="ZCLIP 2 (XE05)"?vids("zclip"):""}<div class="kv"><span>${T("whoFor")}: ${L(it[2])}</span></div></article>`).join("")}</div>`).join("")}
   <div class="quote rv" style="margin-top:34px"><span class="k">${T("sayThis")}</span><p>${L(["«Since you're taking the GT 50 Pro, try the GT NX Controller with it. Real sticks and triggers make a big difference in shooters.»","«بما إنك أخذت GT 50 Pro، جرّب يد GT NX معه. العصي والأزرار تفرق كثير في ألعاب التصويب.»"])}</p></div></div>`;
 }
 
@@ -2734,11 +2694,11 @@ const CTLTUT=[["install",["Installation and connection","التركيب والت
 function ctlTut(){return `<div class="section"><div class="section-head rv" style="text-align:center"><h2 class="title">${L(["How-to videos","دروس الاستخدام"])}</h2><p>${L(["8 short videos that walk through every mode, step by step. Each one loads only when you play it.","8 فيديوهات قصيرة تشرح كل وضع خطوة بخطوة. الفيديو يتحمّل لما تشغّله بس."])}</p></div><div class="vids tut">${CTLTUT.map((x,i)=>`<figure class="vid wide rv"><video src="vid/vid-ctl-${x[0]}.mp4" poster="vid/vp-ctl-${x[0]}.jpg" width="1280" height="720" playsinline preload="none" controls></video><figcaption><b>${B(i+1)}.</b> ${L(x[1])} <span class="dur">${B(x[2])}</span>${vlTag("en-text")}</figcaption></figure>`).join("")}</div></div>`}
 function controller(){
   const C=CONTROLLER;
-  return `<div style="--c1:#3a3d44;--c2:#0d0e10"><section class="phero darkhero"><div class="wrap"><p class="crumbs" style="margin:0 0 6px"><a href="#accessories" style="color:#9ec9ff">${ICON.arrow.replace('M9 6l6 6-6 6','M15 6l-6 6 6 6')}${T("accessories")}</a></p><p class="series">GT</p><h1>${B("GT NX Controller")}</h1><p class="tag">${L(C.tag)}</p><div class="row" style="margin-top:20px"><a class="btn" href="#controller/specs">${T("specs")}</a></div><div class="float" style="margin-top:30px">${pad(300)}</div></div></section>
+  return `<div style="--c1:#3a3d44;--c2:#0d0e10"><section class="phero darkhero"><div class="wrap"><p class="crumbs" style="margin:0 0 6px"><a href="#accessories" style="color:#9ec9ff">${ICON.arrow.replace('M9 6l6 6-6 6','M15 6l-6 6 6 6')}${T("accessories")}</a></p><p class="series">GT</p><h1>${B("GT NX Controller")}</h1><p class="tag">${L(C.tag)}</p><div class="float" style="margin-top:30px">${pad(300)}</div></div></section>
   <div class="wrap"><div class="bigstats rv">${C.stats.map(statBox).join("")}</div>
   ${vids("controller")}
   ${ctlTut()}
-  <div class="section" id="sp"><h2 class="title rv" style="margin-bottom:16px">${T("specs")}</h2><dl class="specs rv">${C.specs.map(s=>`<div class="spec"><dt>${L(s[0])}</dt><dd>${BX(L(s[1]))}</dd></div>`).join("")}</dl></div>
+  <div class="section"><h2 class="title rv" style="margin-bottom:16px">${T("specs")}</h2><dl class="specs rv">${C.specs.map(s=>`<div class="spec"><dt>${L(s[0])}</dt><dd>${BX(L(s[1]))}</dd></div>`).join("")}</dl></div>
   <div class="section"><h2 class="title rv" style="margin-bottom:16px">${T("scripts")}</h2><div class="grid two">${C.scripts.map(s=>`<article class="card rv"><div class="who"><span class="dot">${ICON.user}</span><h3>${L(s.who)}</h3></div><p class="say">${L(s.say)}</p></article>`).join("")}${C.objections.map(o=>`<article class="card rv"><span class="small">${T("customerSays")}</span><p class="q">«${L(o.q)}»</p>${o.a.map(a=>`<p class="ans">${L(a)}</p>`).join("")}</article>`).join("")}</div></div></div></div>`;
 }
 
@@ -2872,26 +2832,21 @@ async function g3start(){
 /* ---------- router ---------- */
 let curRoute=null,lastKey=null;
 function route(){
-  let h=(location.hash||"#home").slice(1);S.skv=null;S.pg=null;S.wv=null;S.cv=null;S.jp=0;S.ac=null;S.dn=dayN();
+  let h=(location.hash||"#home").slice(1);S.skv=null;S.pg=null;
   if(h.startsWith("skills/")){S.skv=h.slice(7);h="skills"}
   if(h.startsWith("play/")){S.pg=h.slice(5);h="play"}
-  if(h.startsWith("customer/")){S.cv=h.slice(9);h="customer"}
-  {const m=/^([a-z0-9]+)\/(specs|scripts|objections|fabe|compare|quiz|pitch)$/.exec(h);if(m&&(anyDev(m[1])||(m[1]==="controller"&&m[2]==="specs"))){S.tab=m[2];S.jp=1;h=m[1]}}
-  if(/^accessories\/[a-z0-9-]+$/.test(h)){S.ac=h.slice(12);h="accessories"}
-  if(/^with\/(phone|compare)(\/|$)/.test(h)){S.wv=h.slice(5).split("/");h="with"}
   const p=PHONES.find(x=>x.id===h),dv=p?null:DEVS().find(x=>x.id===h);
-  const r=(p||dv||S.wv)?h:(ROUTES.includes(h)?h:"home");
-  const prevR=curRoute;const key=r+"/"+(S.skv||S.pg||S.cv||S.ac||(S.jp?S.tab:"")||(S.wv||[]).join("/"));const changed=key!==lastKey;lastKey=key;curRoute=r;
+  const r=(p||dv)?h:(ROUTES.includes(h)?h:"home");
+  const prevR=curRoute;const key=r+"/"+(S.skv||S.pg||"");const changed=key!==lastKey;lastKey=key;curRoute=r;
   nav(p?"phones":dv?(dv.kind==="tablet"?"xpad":"laptops"):r);
   let html="";eager=4;S.tl=S.lang;S.fb=false;missN=0;
-  const render=()=>p?phonePage(p):dv?devPage(dv):({home,devices,train,today,customer,with:withCus,challenge,phones,say,compare:comparePage,xpad,laptops,accessories,controller,skills,play})[r]();
+  const render=()=>p?phonePage(p):dv?devPage(dv):({home,challenge,phones,say,compare:comparePage,xpad,laptops,accessories,controller,skills,play})[r]();
   html=render();
   let note="";
   if(missN&&!["en","ar"].includes(S.lang)){const nm=(LANGS.find(x=>x[0]===S.lang)||[])[1];note=`<p class="fbnote" lang="${HTML_LANG[S.lang]||S.lang}" dir="${rtl()?"rtl":"ltr"}">${F(["This page isn't ready in {0} yet, so it's showing in English.","هذه الصفحة غير جاهزة بـ{0} بعد، فهي معروضة بالإنجليزي."],nm)}</p>`;S.tl="en";S.fb=true;eager=4;html=render()}
   g3stop();g3mute();gmStop();
   app.innerHTML=`<div class="view"${S.fb?' lang="en" dir="ltr"':''}>${note}${html}</div>`;
   if(changed){window.scrollTo(0,0);const cc=r==="accessories"&&prevR==="controller"&&app.querySelector(".acc-ctl");if(cc){cc.classList.add("in");cc.scrollIntoView({block:"center"})}}
-  if(changed&&(S.jp||S.ac))landOn();
   reveal();
   if(r==="play"){if($("#game"))g3sound();g3start();gmStart()}
   if(changed)hit(r);if(r==="challenge")loadBoard();
@@ -2903,7 +2858,7 @@ function reveal(){
   if(!io) io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   els.forEach(e=>io.observe(e));
 }
-const LV="11";
+const LV="10";
 function needLang(l,cb){if(["en","ar"].includes(l)||(window.IA_TR||{})[l]){cb();return}const sc=document.createElement("script");sc.src=`lang/${l}.js?v=${LV}`;sc.onerror=()=>cb();sc.onload=()=>{const z=(window.IA_TRZ||{})[l];if(typeof z!=="string"||!window.DecompressionStream){cb();return}const u=Uint8Array.from(atob(z),c=>c.charCodeAt(0));new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(t=>{window.IA_TR=window.IA_TR||{};window.IA_TR[l]=JSON.parse(t)}).catch(()=>{}).finally(()=>cb())};document.head.appendChild(sc)}
 function applyLang(l){S.lang=l;S.tl=l;document.documentElement.lang=HTML_LANG[l]||l;document.documentElement.dir=rtl()?"rtl":"ltr"}
 function setLang(l){
@@ -2920,7 +2875,7 @@ app.addEventListener("click",e=>{
   const pn=e.target.closest("[data-pn]");
   if(pn){const tr=pn.closest(".pitch").querySelector(".ptrack"),cs=[...tr.children];const i=Math.max(0,Math.min(cs.length-1,pitchIdx(tr)+(+pn.dataset.pn)));const c=cs[i],tb=tr.getBoundingClientRect(),cb=c.getBoundingClientRect();tr.scrollBy({left:(cb.left+cb.width/2)-(tb.left+tb.width/2),behavior:reduce()?"auto":"smooth"});setTimeout(()=>pitchDots(tr),350);return}
   const ca=e.target.closest("[data-cmpa]");
-  if(ca){S.cmp={a:ca.dataset.cmpa,b:+(ca.dataset.cmpb||0)}}
+  if(ca){S.cmp={a:ca.dataset.cmpa,b:0}}
   const sb=e.target.closest("[data-sw]");
   if(sb){const id=sb.dataset.sw,i=+sb.dataset.i,d=[...PHONES,...XPAD,...LAPTOPS].find(x=>x.id===id);if(!d)return;S.col[id]=i;const k=d.colors[i][2],c=CD[id+"-"+k],im=app.querySelector(`[data-hero="${id}"]`);
     if(im&&c){if(im.classList.contains("ph")){const h=+im.getAttribute("height");im.setAttribute("width",Math.round(h*c[0]/c[1]))}else{const w=+im.getAttribute("width");im.setAttribute("height",Math.round(w*c[1]/c[0]))}im.style.visibility="";im.src=`img/col-${id}-${k}.webp`;const st=im.closest(".p3d");if(st)st.style.setProperty("--m",`url('img/col-${id}-${k}.webp')`);if(im.animate&&!reduce())im.animate([{opacity:.25,transform:"scale(.96)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.2,.8,.2,1)"});im.alt=`${d.name} ${L(d.colors[i])}`}
@@ -3228,13 +3183,11 @@ function devPage(d){
     <p class="series">${B(d.series)}</p><h1>${B(d.name)}</h1><p class="tag">${L(d.tag)}</p>
     <div class="devstage">${hero(d,d.kind,w)}</div>
     ${swatches(d)}
-    <div class="row" style="margin-top:20px"><a class="btn" href="#${d.id}/specs">${T("specs")}</a></div>
   </div></section>
   <div class="wrap"><div class="bigstats rv">${d.stats.map(statBox).join("")}</div>
   ${devMotion(d)}
   ${vids(d.id)}
-  <h2 class="sp-n" id="sp">${thumb(d)}<span>${B(d.name)}</span></h2>
-  <div class="seg" role="tablist" aria-label="${B(d.name)}">${DTABS.map(t=>`<button role="tab" type="button" data-tab="${t}" aria-selected="${S.tab===t}">${T(t)}</button>`).join("")}</div>
+  <div class="seg" role="tablist" aria-label="${B(d.name)}" style="margin-top:34px">${DTABS.map(t=>`<button role="tab" type="button" data-tab="${t}" aria-selected="${S.tab===t}">${T(t)}</button>`).join("")}</div>
   <div id="panel" role="tabpanel">${panel(d)}</div></div></div>`;
 }
 
@@ -3299,8 +3252,8 @@ Object.assign(UI,{
   footOff:["Your answers, scores and badges stay on this device. Your challenge result goes out only when you send it yourself.","إجاباتك ونقاطك وشاراتك تبقى على هذا الجهاز. ونتيجة التحدي ما تطلع إلا إذا أرسلتها بنفسك."],
   footOn:["Your answers, scores and badges stay on this device. When you send your challenge result, the store you picked and your score go to the store ranking, with a random code that stops repeats. We also count which pages get opened, with no personal details.","إجاباتك ونقاطك وشاراتك تبقى على هذا الجهاز. وإذا أرسلت نتيجة التحدي ينضاف المتجر اللي اخترته ونتيجتك لترتيب المتاجر، ومعهم رمز عشوائي يمنع التكرار. ونعدّ الصفحات اللي تنفتح، بدون أي بيانات شخصية."]
 });
-const CFG={sheet:"",offline:true};
-const foot=()=>{$("#foot").innerHTML=`<p>${T("footer1")}</p><p>${T("footer2")}</p><p>${T(online()?"footOn":"footOff")}</p>${store.get("ia-off")==="1"?`<p>✓ ${L(["Saved on this phone. The essentials open without internet.","محفوظ على هذا الجوال. الأساسيات تفتح بدون نت."])}</p>`:""}`};
+const CFG={sheet:""};
+const foot=()=>{$("#foot").innerHTML=`<p>${T("footer1")}</p><p>${T("footer2")}</p><p>${T(online()?"footOn":"footOff")}</p>`};
 const online=()=>/^https:\/\//.test(CFG.sheet);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const jget=(k,d)=>{try{const v=JSON.parse(store.get(k)||"null");return v==null?d:v}catch(e){return d}},jset=(k,v)=>store.set(k,JSON.stringify(v));
@@ -3438,7 +3391,12 @@ function say(){return `<section class="hero say-h"><div class="wrap"><h1 class="
   <div class="say-t" role="group" aria-label="${L(["Topics","مواضيع"])}">${TOPICS.map(t=>`<button type="button" class="chip" data-sayt="${t[0]}" aria-pressed="${S.sayt===t[0]}">${L(t[1])}</button>`).join("")}</div></div></section><div class="wrap" id="sayr">${sayRes()}</div>`}
 function sayDraw(){const r=$("#sayr");if(r)r.innerHTML=sayRes();app.querySelectorAll("[data-sayt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sayt===S.sayt))}
 
-/* ---------- home-screen icon ---------- */
+/* ---------- home: today's two shortcuts + home-screen icon ---------- */
+function homeTop(){const n=weekN(),g=chLog()[n];
+  return `<section class="section h2s"><div class="wrap"><div class="h2g">
+  <a class="card h2c rv" href="#challenge"><span class="pill-new">${B(weekName(n,S.tl))}</span><h2 class="title">${T("chal")}</h2><p>${g?F(["Done: {0} of 5. New questions on Sunday.","خلّصته: {0} من 5. أسئلة جديدة يوم الأحد."],g.s):L(["Five new questions. Two minutes, then send your score to the group.","5 أسئلة جديدة. دقيقتين، وترسل نتيجتك للجروب."])}</p>${goTxt(g?L(["See your result","شوف نتيجتك"]):L(["Start the challenge","ابدأ التحدي"]))}</a>
+  <div class="card h2c rv"><h2 class="title">${T("sayn")}</h2><p>${L(["Customer in front of you? Type what they said and get the answer.","العميل قدامك؟ اكتب كلامه ويطلع لك الرد."])}</p>${sayForm(true)}</div></div>
+  <div id="a2">${a2Card()}</div></div></section>`}
 let bip=null;
 const isApp=()=>!!((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone);
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -3466,7 +3424,7 @@ app.addEventListener("click",e=>{const t=e.target.closest?e.target:null;if(!t)re
   const b=t.closest("[data-bd]");
   if(b){const v=b.dataset.bd;if(v==="retry"){S.boardErr=false;loadBoard(true)}else S.bdv=v;$("#board").innerHTML=board();return}
   const y=t.closest("[data-sayt]");
-  if(y){S.sayt=S.sayt===y.dataset.sayt?null:y.dataset.sayt;S.sayq="";const i=$("#sayq");if(i)i.value="";sayDraw();if(S.sayt){const r=$("#sayr"),hd=document.querySelector(".top").offsetHeight;scrollTo({top:Math.max(0,r.getBoundingClientRect().top+scrollY-hd-70),behavior:reduce()?"auto":"smooth"})}return}
+  if(y){S.sayt=S.sayt===y.dataset.sayt?null:y.dataset.sayt;S.sayq="";const i=$("#sayq");if(i)i.value="";sayDraw();return}
   const a=t.closest("[data-a2]");
   if(a){if(a.dataset.a2==="add"&&bip){const p=bip;bip=null;p.prompt();Promise.resolve(p.userChoice).catch(()=>{}).then(()=>a2Draw())}else{store.set("ia-a2","1");a2Draw()}}
 });
@@ -3508,339 +3466,8 @@ async function gmStart(){const el=$("#gm");if(!el)return;const my=GM.n,g=gmOf(el
   catch(e){GM.bad=(GM.bad||0)+1;console.warn("game off:",e);if(my===GM.n&&document.contains(el))el.innerHTML=`<p class="gm-load">${L(["The game didn't open. Check your connection and try again.","ما فتحت اللعبة. تأكد من النت وجرّب مرة ثانية."])}</p><button class="gbtn" type="button" data-gmre>${L(["Try again","جرّب مرة ثانية"])}</button>`}}
 app.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-gmre]")){gmStop();gmStart()}});
 
-/* ================= 25 Dec 2026: four sections, "with the customer", a question a day, the customer who says "expensive", and opening without internet =================
-   Four parts, in this order: menu, with the customer, practice (daily question and conversation), offline. */
-Object.assign(UI,{
-  tCus:["With customer","مع العميل"], tDev:["Devices","الأجهزة"], tPra:["Practice","تدرّب"],
-  day:["Today's question","سؤال اليوم"], cus:["The customer says «expensive»","العميل يقول «غالي»"], onePh:["Sales lines","جمل البيع"], tabs:["Tablets","التابلت"], ctlS:["Controller","يد التحكم"], oneCmp:["Comparison","مقارنة"], cusS:["«Expensive»","«غالي»"]
-});
-
-/* ---------- menu: 4 sections; a section's own pages show as pills ---------- */
-const TI=d=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const SECS=[
- {r:"home",k:"home",i:TI('<path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/>'),in:["home","with","compare","say"],
-  sub:[["with/phone","onePh"],["with/compare","oneCmp"],["say","sayn"]]},
- {r:"devices",k:"tDev",i:TI('<rect x="3.5" y="4" width="11" height="16" rx="2.2"/><rect x="13" y="8.5" width="7.5" height="12" rx="1.8" fill="var(--bg)"/><path d="M7.5 17h3"/>'),in:["devices","phones","xpad","laptops","accessories","controller"],
-  sub:[["phones","phones"],["xpad","xpad"],["laptops","laptops"],["accessories","accessories"],["controller","controller"]]},
- {r:"train",k:"tPra",i:TI('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>'),in:["train","today","customer","challenge","play"],
-  sub:[["today","day"],["customer","cusS"],["challenge","chal"],["play","play"]]},
- {r:"skills",k:"skills",i:TI('<path d="M12 6.8C9.8 5.3 6.8 4.9 3.8 5.2v13c3-.3 6 .1 8.2 1.6 2.2-1.5 5.2-1.9 8.2-1.6v-13c-3-.3-6 .1-8.2 1.6z"/><path d="M12 6.8v13"/>'),in:["skills"],sub:[]}
-];
-const HUBS=["home","devices","train","skills"];
-function nav(cur){
-  const sec=SECS.find(s=>s.in.includes(cur))||SECS[0],raw=curRoute;
-  const tabs=SECS.map(s=>`<a href="#${s.r}" ${s===sec?`aria-current="${raw===s.r&&!S.skv?"page":"true"}"`:""}>${s.i}<span>${T(s.k)}</span></a>`).join("");
-  ["#tabs","#tabs2"].forEach(q=>{const e=$(q);if(e){e.innerHTML=tabs;e.setAttribute("aria-label",L(["Sections","الأقسام"]))}});
-  const sub=HUBS.includes(raw)?[]:sec.sub,now=raw==="with"?"with/"+S.wv[0]:raw==="compare"?"with/compare":cur;
-  $("#subnav").innerHTML=sub.map(([r,k])=>`<a class="pill" href="#${r}" ${now===r?'aria-current="page"':''}>${T(k)}</a>`).join("");
-  document.documentElement.classList.toggle("nosub",!sub.length);document.documentElement.classList.toggle("ingame",!!(raw==="play"&&gmOf(S.pg)));
-  foot();
-  const ls=$("#langSel");if(ls){ls.value=S.lang;ls.setAttribute("aria-label",L(["Language","اللغة"]))}
-  $("#brandName").textContent=L(["Infinix Academy","أكاديمية إنفينكس"]);
-  $("#brandSub").textContent=L(["KSA","السعودية"]);
-  document.title=L(["Infinix Academy KSA","أكاديمية إنفينكس السعودية"]);
-  const cp=$("#subnav [aria-current]"); if(cp) cp.scrollIntoView({block:"nearest",inline:"center"});
-}
-
-/* ---------- practice ---------- */
-function train(){const n=weekN(),g=chLog()[n],l=gmLog(),gp=GMS.filter(x=>x.id==="gt50pro"?+(store.get("ia-best")||0)>0:l[x.id]).length;
-  return `<section class="hero"><div class="wrap"><h1 class="display">${T("tPra")}</h1><p class="lede">${L(["A minute now makes the next customer easier.","دقيقة الحين تسهّل عليك العميل الجاي."])}</p></div></section>
-  <div class="wrap"><div class="h2g">${dayCard()}${cusCard()}
-   <a class="card h2c rv" href="#challenge"><span class="pill-new">${B(weekName(n,S.tl))}</span><h2 class="title">${T("chal")}</h2><p>${g?F(["Done: {0} of 5. New questions on Sunday.","خلّصته: {0} من 5. أسئلة جديدة يوم الأحد."],g.s):L(["Five new questions. Two minutes, then send your score to the group.","5 أسئلة جديدة. دقيقتين، وترسل نتيجتك للجروب."])}</p>${goTxt(g?L(["See your result","شوف نتيجتك"]):L(["Start the challenge","ابدأ التحدي"]))}</a>
-   <a class="card h2c rv" href="#play"><h2 class="title">${T("play")}</h2><p>${L(["Every phone has its game.","لكل جوال لعبته."])} ${F(["Games played: {0} of {1}","لعبت {0} من {1}"],B(gp),B(GMS.length))}</p>${goTxt(L(["Play now","العب الآن"]))}</a></div></div>
-  ${badgeStrip()}
-  <section class="band"><div class="wrap"><div class="section-head rv"><h2 class="headline">${L(["Your daily loop.","روتين كل يوم."])}</h2><p>${L(["Three steps before the floor opens.","ثلاث خطوات قبل ما تفتح الصالة."])}</p></div>
-   <div class="loop">${[[["Fact.","المعلومة."],["Learn one spec you can say without looking.","احفظ مواصفة وحدة تقولها بدون ما تشوف."]],[["Benefit.","الفائدة."],["Turn it into what the customer gets.","حوّلها لشيء يكسبه العميل."]],[["Close.","الإغلاق."],["End with a choice: which color, which memory.","اختم بخيار: أي لون، أي ذاكرة."]]].map(x=>`<div class="rv"><b>${L(x[0])}</b><span>${L(x[1])}</span></div>`).join("")}</div></div></section>`}
-
-/* ---------- with the customer: one phone, one comparison ---------- */
-const tiles=(href,list=PHONES,c="")=>`<div class="tl ${c}">${list.map(p=>`<a class="tl-i" href="${href(p)}">${thumb(p)}<b>${B(p.name)}</b></a>`).join("")}</div>`;
-const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const back1=(h,t)=>`<a class="sk-back" href="${h}">${ICON.arrow} ${t}</a>`;
-function withCus(){const [v,id,rs]=S.wv,p=PH1(id);
-  if(v==="phone")return p?quickPhone(p):`<div class="wrap wq"><h1 class="title">${L(["Which phone?","أي جوال؟"])}</h1>${tiles(p=>"#with/phone/"+p.id)}<p class="wq-m">${L(["Tablet or laptop?","تابلت ولا لابتوب؟"])} <a href="#xpad">XPAD</a> · <a href="#laptops">${T("laptops")}</a></p></div>`;
-  if(!p)return `<div class="wrap wq"><h1 class="title">${L(["Which phone of ours?","أي جوال من جوالاتنا؟"])}</h1>${tiles(p=>"#with/compare/"+p.id)}</div>`;
-  const r=p.rivals.find(x=>slug(x.n)===rs);if(r)return quickCmp(p,r);
-  return `<div class="wrap wq">${back1("#with/compare",L(["Change our phone","غيّر جوالنا"]))}<h1 class="title">${F(["{0} against which phone?","{0} مقابل أي جوال؟"],B(p.name))}</h1><div class="tl rvs">${p.rivals.map(x=>`<a class="tl-i" href="#with/compare/${p.id}/${slug(x.n)}">${rvImg(x.n,92)}<b>${B(x.n)}</b></a>`).join("")}</div></div>`}
-const sayBox=p=>{const s=p.scripts[S.qs]||p.scripts[0];return `<p class="qk-say">${L(s.say)}</p>`};
-function quickPhone(p){if(S.qp!==p.id){S.qp=p.id;S.qs=0}
-  return `<div class="wrap wq qk" style="--c1:${p.c1};--c2:${p.c2}">${back1("#with/phone",L(["All phones","كل الجوالات"]))}
-  <div class="qk-h">${phone(p,64)}<div><h1 class="title">${B(p.name)}</h1><p>${L(p.tag)}</p></div></div>
-  <div class="qk-s">${p.stats.map(s=>`<div><b>${B(s[0])}</b><span>${L(s[1])}</span></div>`).join("")}</div>
-  <a class="btn qk-f" href="#${p.id}/specs">${L(["Full specs","كل المواصفات"])}</a>
-  <section class="card qk-c"><h2>${L(["Who is the customer?","مين العميل؟"])}</h2><div class="qk-w" role="group">${p.scripts.map((s,i)=>`<button type="button" class="chip" data-qs="${i}" aria-pressed="${S.qs===i}">${L(s.who)}</button>`).join("")}</div><span class="small">${T("sayThis")}</span><div id="qsay" aria-live="polite">${sayBox(p)}</div></section>
-  <section class="qk-o"><h2>${T("ifTheyAsk")}</h2>${p.objections.map(o=>`<details class="card"><summary><span>«${L(o.q).replace(/^«|»$/g,"")}»</span><span class="plus">${ICON.plus}</span></summary><div class="body">${o.a.map(a=>`<p class="ans">${L(a)}</p>`).join("")}</div></details>`).join("")}</section>
-  <div class="row qk-r"><a class="btn" href="#with/compare/${p.id}">${L(["Compare it","قارنه"])}</a><button class="btn quiet" type="button" data-show="${p.id}">${T("showMode")}</button><a class="btn quiet" href="#${p.id}">${L(["Full page","الصفحة كاملة"])}</a></div></div>`}
-function quickCmp(p,r){const c=cmpRows(p,r),tb=(w,h)=>{const x=c.rows.filter(y=>y.w===w);return x.length?`<h2 class="qc-h${w===1?" y":""}">${h}</h2><table class="ftab"><thead><tr><th></th><th>${B(p.name)}</th><th>${B(r.n)}</th></tr></thead><tbody>${x.map(y=>`<tr><th scope="row">${L(y.lab)}</th><td class="${w===1?"w":""}">${BX(y.a)}</td><td class="${w===2?"w them":""}">${BX(y.b)}</td></tr>`).join("")}</tbody></table>`:""};
-  return `<div class="wrap wq">${back1("#with/compare/"+p.id,L(["Another rival","منافس ثاني"]))}<h1 class="sr">${B(p.name)} ${T("vs")} ${B(r.n)}</h1><div class="duel qc">
-  <div class="duel-head"><div class="side us"><div class="duel-art">${phone(p,42)}</div><b>${B(p.name)}</b></div><div class="side them"><div class="duel-art">${rvImg(r.n,84)}</div><b>${B(r.n)}</b></div></div>
-  <div class="win"><b>${T("howToWin")}:</b> ${L(r.win)}</div>
-  ${tb(1,L(["Where ours wins","وين جوالنا يتفوق"]))}${tb(2,L(["Where they lead. Say it honestly.","وين هم أقوى. قلها بصراحة."]))}
-  <div class="row"><a class="btn quiet" href="#compare" data-cmpa="${p.id}" data-cmpb="${p.rivals.indexOf(r)}">${L(["Every spec side by side","كل المواصفات جنب بعض"])}</a></div>
-  </div><p class="mini">${L(["Specs are for the versions sold in Saudi Arabia. Don't quote prices.","المواصفات للنسخ المباعة في السعودية. لا تذكر أسعار."])}</p></div>`}
-
-/* ---------- one question a day (Riyadh time). Half come from the quizzes, half are built from the Compare table, so they follow it when it changes ---------- */
-const dayN=()=>Math.floor((Date.now()-WK0)/DAY),mod=(a,n)=>((a%n)+n)%n;
-const cmpPool=()=>{const o=[];PHONES.forEach(p=>p.rivals.slice(0,6).forEach(r=>{const x=cmpRows(p,r).rows,w=x.filter(y=>y.w===1),l=x.filter(y=>y.w===2||(y.w===0&&y.a===y.b));if(w.length&&l.length>2)o.push({p,r,w,l})}));return o};
-const quizPool=()=>[...PHONES,...DEVS()].flatMap(p=>p.quiz.map(q=>({id:p.id,q}))).concat(chGroups().sales[0].qs.map(q=>({id:"skills",q})));
-/* walks the whole pool in a mixed order before anything repeats */
-const walk=(pool,k,salt)=>shuf(pool,rnd(salt))[mod(k,pool.length)];
-function dayQ(n){const k=Math.floor(n/2);
-  if(mod(n,2)){const wk=weekQs(Math.floor(n/7)).map(x=>x.q);let pool=quizPool(),x=walk(pool,k,53);if(!wk.includes(x.q))return x}
-  const cp=cmpPool(),c=walk(cp,mod(n,2)?k+(cp.length>>1):k,71),r=rnd(n*7+5),w=c.w[Math.floor(r()*c.w.length)],o=[w,...shuf(c.l,r).slice(0,3)];
-  return {id:c.p.id,rv:c.r,q:{q:null,o:o.map(x=>x.lab),a:0,win:w}}}
-const dayHead=d=>d.rv?F(["{0} against {1}: where does the {0} win?","{0} مقابل {1}: وين يتفوق {0}؟"],B(devName(d.id)),B(d.rv.n)):d.q.line?F(["A customer says: {0} What do you do?","عميل يقول لك: {0} وش تسوي؟"],L(d.q.line)):L(d.q.q);
-const dayWhy=d=>d.rv?F(["{0}: {1} against {2}.","{0}: {1} مقابل {2}."],L(d.q.win.lab),BX(d.q.win.a),BX(d.q.win.b)):d.q.why?L(d.q.why):L(d.q.o[d.q.a]);
-const dayKey=d=>hk(d.id+(d.rv?d.rv.n+d.q.win.lab[0]:(d.q.line||d.q.q)[0]));
-const dayLog=()=>jget("ia-day",{});
-/* days answered in a row; one missed day (a day off) doesn't break it, two do */
-function dayRun(n){const g=dayLog();let i=g[n]?n:g[n-1]?n-1:g[n-2]?n-2:null,k=0;if(i===null)return 0;for(;;){if(g[i]){k++;i--}else if(g[i-1])i--;else return k}}
-const dayRunTx=k=>F(["Your run: {0}","سلسلتك: {0}"],B(k));
-function dayCard(){const n=dayN(),g=dayLog()[n],k=dayRun(n);
-  return `<a class="card h2c rv dy-c" href="#today"><h2 class="title">${T("day")}</h2><p>${g?L(["Done. A new one tomorrow.","خلّصته. وبكرة سؤال جديد."]):L(["One new question. Less than a minute.","سؤال واحد جديد. أقل من دقيقة."])}${k>1?` <b>${dayRunTx(k)}</b>`:""}</p>${goTxt(g?L(["See the answer","شوف الجواب"]):L(["Answer it","جاوب عليه"]))}</a>`}
-function dayWeek(n){const g=dayLog(),s=n-mod(n,7);return `<div class="dy-w" aria-hidden="true">${Array.from({length:7},(_,i)=>{const d=s+i,x=g[d];let nm;try{nm=new Intl.DateTimeFormat(DLOC[S.tl]||"en-GB",{weekday:S.tl==="ar"||S.tl==="ur"?"short":"narrow",timeZone:"UTC"}).format(new Date(Date.UTC(2026,11,20)+d*DAY))}catch(e){nm=""}return `<span class="${x?(x.c?"y":"d"):""}${d===n?" now":""}"><i>${x?(x.c?"✓":"•"):""}</i>${nm}</span>`}).join("")}</div>`}
-function dayBox(){const n=dayN(),d=dayQ(n),g=dayLog()[n],q=d.q,nm=devName(d.id);if(!S.dy||S.dy.n!==n)S.dy={n,ord:shuf(q.o.map((_,i)=>i),Math.random)};
-  const same=g&&g.k===dayKey(d),pk=same?g.p:null,k=dayRun(n);
-  return `<div class="quiz ch-q dy">${dayWeek(n)}<p class="small">${nm?B(nm):T("skills")}</p><h2 class="title" tabindex="-1">${dayHead(d)}</h2>
-  <div class="opts">${S.dy.ord.map(i=>{let c="";if(g){if(i===q.a)c="right";else if(i===pk)c="wrong"}return `<button class="opt ${c}" type="button" data-dy="${i}" ${g?"disabled":""}><span>${d.rv?L(q.o[i]):BX(L(q.o[i]))}</span>${c==="right"?'<span class="ok y">✓</span>':c==="wrong"?'<span class="ok n">✕</span>':""}</button>`}).join("")}</div>
-  ${g?`<div class="feedback" role="status">${same?`<b>${pk===q.a?T("correct"):T("notQuite")}.</b> `:""}${dayWhy(d)}</div>
-   <p class="dy-r"><b>${dayRunTx(k)}</b> ${L(["Answer again tomorrow. One day off doesn't break it.","ارجع بكرة لسؤال جديد. يوم إجازة واحد ما يقطعها."])}</p>
-   <div class="row ch-next"><a class="btn" href="${d.rv?`#with/compare/${d.id}/${slug(d.rv.n)}`:"#"+(d.id==="skills"?"skills":d.id)}">${d.rv?L(["See the comparison","شوف المقارنة"]):nm?F(["Review {0}","راجع {0}"],B(nm)):T("skills")}</a><a class="btn quiet" href="#customer">${L(["Try the customer","جرّب العميل"])}</a></div>`:""}</div>`}
-function today(){const n=dayN();let dt;try{dt=new Intl.DateTimeFormat(DLOC[S.tl]||"en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(Date.UTC(2026,11,20)+n*DAY))}catch(e){dt=""}
-  return `<section class="hero ch-hero"><div class="wrap"><p class="eyebrow">${dt}</p><h1 class="display">${T("day")}</h1></div></section><div class="wrap" id="dy">${dayBox()}</div>`}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&S.dn!==undefined&&S.dn!==dayN()&&["home","train","today"].includes(curRoute)){S.dy=null;route()}});
-/* ---------- find: any device or accessory by name, in any of the six languages; it opens on the specs ---------- */
-const PH1=id=>PHONES.find(p=>p.id===id);
-const thumb=p=>p.kind==="tablet"?tablet(p,60):p.kind==="laptop"?laptop(p,60):phone(p,46,1);
-const toSpecs=p=>`#${p.id}/specs`;
-/* each line: one word and the ways people write it */
-const WAYS=["note نوت نوته نوٹ नोट নোট","pro برو پرو प्रो প্রো","ultra الترا اولترا التيرا الٹرا अल्ट्रा আলট্রা আল্ট্রা","edge ايدج ادج ايج ايدچ एज এজ","hot هوت هات ہاٹ हॉट हॉट হট","smart سمارت اسمارت سمارٹ اسمارٹ स्मार्ट স্মার্ট","e اي ई ই","gt جيتي जीटी জিটি","hd اتشدي एचडी এইচডি","xpad اكسباد ايكسباد ایکسپیڈ एक्सपैड এক্সপ্যাড","inbook انبوك इनबुक ইনবুক","xbook اكسبوك एक्सबुक এক্সবুক","air اير اير ایئر एयर এয়ার","neo نيو نیو नियो নিও","nx انكس",
- "phone phones mobile جوال جوالات موبايل تلفون هاتف فون فونز موبائل फ़ोन फोन मोबाइल ফোন মোবাইল 手机","tablet tablets tab pad تابلت تاب ايباد لوحي ٹیبلیٹ टैबलेट टैब ট্যাবলেট ট্যাব 平板","laptop laptops notebook computer لابتوب لاب كمبيوتر لیپٹاپ लैपटॉप ল্যাপটপ 笔记本 电脑","controller gamepad joystick يد ذراع دراع تحكم كنترولر جويستيك کنٹرولر कंट्रोलर कन्ट्रोलर কন্ট্রোলার 手柄",
- "watch watches xwatch smartwatch ساعه ساعات ساعة واتش گھڑی واچ घड़ी घड़ी वॉच ঘড়ি ওয়াচ 手表","earbuds earphones headphones buds xbuds earbud headset سماعه سماعات سماعة ايربودز بودز بدز هيدفون ایئربڈز ہیڈفون ईयरबड्स ईयरफ़ोन हेडफ़ोन ইয়ারবাড ইয়ারফোন হেডফোন 耳机","powerbank xpower magpower باوربانك بوربانك باور پاوربینک पावरबैंक পাওয়ারব্যাংক 充电宝 移动电源","charger charging adapter شاحن شواحن چارجر चार्जर চার্জার 充电器 充电头","cable wire كيبل كيابل كابل سلك وصله کیبل केबल কেবল 数据线 充电线","speaker سبيكر مكبر صوت اسپیکر स्पीकर স্পিকার 音箱 音响","accessory accessories اكسسوار اكسسوارات ملحقات ایکسیسری एक्सेसरी অ্যাক্সেসরি 配件",
- "clip zclip كليب مشبك कलिप क्लिप ক্লিপ","magnetic مغناطيسي مغناطيس مقناطیسی मैग्नेटिक চৌম্বক 磁吸","wired سلكيه سلكي وائرڈ वायर्ड তারযুক্ত 有线","pods بودس","gan جان","turbo تيربو"].map(l=>l.split(" ").map(w=>nrm(w)));
-/* spellings of two words become one */
-const PAIRS=[["جي تي","gt"],["جی ٹی","gt"],["जी टी","gt"],["জি টি","gt"],["اتش دي","hd"],["ایچ ڈی","hd"],["एच डी","hd"],["اكس باد","xpad"],["ایکس پیڈ","xpad"],["एक्स पैड","xpad"],["এক্স প্যাড","xpad"],["x pad","xpad"],["اكس بوك","xbook"],["x book","xbook"],["ان بوك","inbook"],["in book","inbook"],["باور بانك","powerbank"],["بور بانك","powerbank"],["پاور بینک","powerbank"],["पावर बैंक","powerbank"],["পাওয়ার ব্যাংক","powerbank"],["power bank","powerbank"],["لاب توب","laptop"],["لیپ ٹاپ","laptop"],["लैप टॉप","laptop"],["ল্যাপ টপ","laptop"],["ear buds","earbuds"],["ear phones","earbuds"],["ہیڈ فون","headphones"],["ان اكس","nx"]].map(([a,b])=>[nrm(a),b]);
-const SKIPW=new Set("infinix انفينكس انفينيكس انفنكس انفینکس इनफिनिक्स ইনফিনিক্স مواصفات specs spec عن the of من في و".split(" ").map(w=>nrm(w)));
-const known=w=>WAYS.some(g=>g.includes(w));
-const fTok=t=>{let s=" "+nrm(t).replace(/[০-৯]/g,d=>d.charCodeAt(0)-2534).replace(/[०-९]/g,d=>d.charCodeAt(0)-2406).replace(/[^\p{L}\p{M}\p{N}]+/gu," ").replace(/(\p{N})(?=[\p{L}\p{M}])/gu,"$1 ").replace(/([\p{L}\p{M}])(?=\p{N})/gu,"$1 ")+" ";
-  PAIRS.forEach(([a,b])=>{s=s.split(" "+a+" ").join(" "+b+" ")});return s.split(" ").filter(w=>w&&!SKIPW.has(w)).map(w=>/^ال[\u0600-\u06ff]{3,}$/.test(w)&&!known(w)?w.slice(2):w).flatMap(w=>{if(!known(w))for(let i=3;i<w.length-2;i++)if(known(w.slice(0,i))&&known(w.slice(i)))return [w.slice(0,i),w.slice(i)];return [w]})};
-let FI=null;
-function findIx(){if(!FI){const al=w=>WAYS.find(g=>g.includes(w))||[w],mk=(name,href,sub,art,extra="")=>({name,href,sub,art,n:fTok(name).map(al),x:fTok(extra).map(al)});
-  FI=[...PHONES.map(p=>mk(p.name,toSpecs(p),()=>T("phones"),()=>thumb(p),"phone")),...XPAD.map(p=>mk(p.name,toSpecs(p),()=>T("tabs"),()=>thumb(p),"tablet")),...LAPTOPS.map(p=>mk(p.name,toSpecs(p),()=>T("laptops"),()=>thumb(p),"laptop")),
-   mk("GT NX Controller","#controller/specs",()=>T("ctlS"),()=>pad(60),"gamepad accessory gt 50 pro"),
-   ...ACC.flatMap((g,i)=>g.items.filter(it=>it[0]!=="GT NX Controller").map(it=>mk(it[0],"#accessories/"+slug(it[0]),()=>L(g.g),()=>accImg(it[0]),["watch","earbuds","earbuds wired","powerbank","charger cable","speaker"][i]+" accessory "+it[1][0].split(/[.,:]/)[0])))]}return FI}
-/* letters that differ between two words, up to a limit */
-function off1(a,b,m){if(Math.abs(a.length-b.length)>m)return 9;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
-const hitW=(q,ws)=>{let best=0;for(const w of ws){const s=q===w?4:/^\d/.test(q)?(w.startsWith(q)&&q.length<w.length&&/^\d/.test(w)?1:0):w.startsWith(q)?(q.length>1?3:1.5):/[\u4e00-\u9fff]/.test(q)?(q.includes(w)||w.includes(q)?3:0):q.length>3&&w.length>3&&!/^\d/.test(w)&&!known(q)&&off1(q,w,q.length>6?2:1)<=(q.length>6?2:1)?2:0;if(s>best)best=s}return best};
-function findDev(t){const q=fTok(t);if(!q.length)return [];
-  const r=findIx().map((o,i)=>{let s=0,m=0;const used=new Set();q.forEach(w=>{let b=0,k=-1;o.n.forEach((g,j)=>{const v=hitW(w,g)*(used.has(j)?.4:1);if(v>b){b=v;k=j}});if(k>=0)used.add(k);const e=Math.max(0,...o.x.map(g=>hitW(w,g)))*.6;if(Math.max(b,e)>0)m++;s+=Math.max(b,e)});return {o,m,i,s:s+used.size/o.n.length+(used.has(0)?.3:0)}});
-  const all=r.filter(x=>x.m===q.length),l=all.length?all:q.length>1?r.filter(x=>x.m>=Math.ceil(q.length/2)&&x.s>=3):[];
-  return l.sort((a,b)=>b.m-a.m||b.s-a.s||a.i-b.i).map(x=>x.o)}
-function findRes(){const q=(S.fq||"").trim();if(!q)return "";const l=findDev(q);
-  if(!l.length)return `<p class="fd-no" role="status">${L(["Nothing with this name. Try fewer letters, or pick a group below.","ما فيه شيء بهذا الاسم. جرّب حروف أقل، أو اختر من الأقسام تحت."])}</p>`;
-  return `<p class="sr" role="status">${F(["Results: {0}","النتائج: {0}"],l.length)}</p><div class="card fd-l">${l.slice(0,12).map(o=>`<a href="${o.href}" data-fgo><span class="fd-a">${o.art()}</span><span class="fd-t"><b>${B(o.name)}</b><small>${o.sub()}</small></span>${ICON.arrow}</a>`).join("")}</div>`}
-const findBox=()=>`<form class="fd" data-find role="search"><label class="sr" for="fq">${L(["Find a device or accessory","دوّر على جهاز أو إكسسوار"])}</label>${TI('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500 20 20"/>'.replace(/500/g,"5"))}<input id="fq" class="inp" type="search" enterkeyhint="go" autocomplete="off" autocorrect="off" spellcheck="false" dir="auto" maxlength="60" value="${esc(S.fq||"")}" placeholder="${L(["NOTE EDGE, earbuds…","نوت ايدج، سماعة…"])}"></form><div id="fres">${findRes()}</div>`;
-function findDraw(){const r=$("#fres");if(!r)return;r.innerHTML=findRes();const e=$("#frest");if(e)e.hidden=!!r.querySelector(".fd-l")}
-/* the five product groups */
-const GRP=[["phones","phones",'<rect x="7" y="3" width="10" height="18" rx="2.4"/><path d="M10.800 18h2.400"/>'],["xpad","tabs",'<rect x="3.500" y="4.500" width="17" height="15" rx="2.200"/><path d="M10.800 16.800h2.400"/>'],["laptops","laptops",'<rect x="5" y="5" width="14" height="10" rx="1.600"/><path d="M2.500 19h19"/>'],["accessories","accessories",'<path d="M4.500 14v-2a7.500 7.500 0 0 1 15 0v2"/><rect x="3" y="13.500" width="4.200" height="7" rx="2"/><rect x="16.800" y="13.500" width="4.200" height="7" rx="2"/>'],["controller","ctlS",'<path d="M7.500 7h9a5 5 0 0 1 4.900 4.100l.8 4.400a2.400 2.400 0 0 1-4.200 1.900L16 15H8l-2 2.400a2.400 2.400 0 0 1-4.200-1.900l.8-4.400A5 5 0 0 1 7.500 7z"/><path d="M8.500 9.500v3M7 11h3M15.500 11h.01"/>']].map(g=>[g[0],g[1],TI(g[2].replace(/(\.\d)00/g,"$1"))]);
-const groups=()=>`<div class="gr">${GRP.map(([r,k,i])=>`<a href="#${r}"><span>${i}</span><b>${T(k)}</b></a>`).join("")}</div>`;
-
-/* ---------- home: find it, pick it, then the tools for the customer ---------- */
-const hRow=(h,i,t,s)=>`<a href="${h}"><span class="fd-a ic">${i}</span><span class="fd-t"><b>${t}</b><small>${s}</small></span>${ICON.arrow}</a>`;
-function home(){
-  return `<section class="wc"><div class="wrap"><h1 class="title">${L(["Find a device or accessory","دوّر على جهاز أو إكسسوار"])}</h1>${findBox()}
-    <div id="frest">${groups()}${tiles(toSpecs,PHONES,"t4")}
-    <h2 class="wc-h">${T("tCus")}</h2><div class="card fd-l">
-     ${hRow("#with/compare",TI('<rect x="3.5" y="5" width="6.5" height="14" rx="1.6"/><rect x="14" y="5" width="6.5" height="14" rx="1.6" stroke-dasharray="2.4 2.4"/>'),T("oneCmp"),L(["Where ours wins","وين جوالنا يتفوق"]))}
-     ${hRow("#say",TI('<path d="M20.5 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.2-4.4A7.5 7.5 0 1 1 20.5 11.5z"/><path d="M9.5 10h7M9.5 13.2h4.5"/>'),L(["What they said","وش قال؟"]),L(["Get a ready answer","ويطلع لك الرد"]))}
-     ${hRow("#with/phone",TI('<path d="M4 6h16M4 11h16M4 16h9"/>'),T("onePh"),L(["A ready line for each kind of customer","جملة جاهزة لكل نوع عميل"]))}</div></div></div></section>
-  <section class="section wc-2"><div class="wrap"><div class="h2g">${dayCard()}${cusCard()}</div><div id="a2">${a2Card()}</div></div></section>`;
-}
-
-/* ---------- devices: everything by group, each one a tap from its specs ---------- */
-const dvH=(t,h)=>`<h2 class="wc-h"><a href="${h}">${t} ${ICON.arrow}</a></h2>`;
-const accCats=()=>`<div class="ac-c">${ACC.map((g,i)=>`<a class="chip" href="#accessories/g${i}">${L(g.g)}</a>`).join("")}</div>`;
-function devices(){
-  return `<section class="wc"><div class="wrap"><h1 class="title">${T("tDev")}</h1>${findBox()}<div id="frest">
-  ${dvH(T("phones"),"#phones")}${tiles(toSpecs,PHONES,"t4")}
-  ${dvH(T("tabs"),"#xpad")}${tiles(toSpecs,XPAD)}
-  ${dvH(T("laptops"),"#laptops")}${tiles(toSpecs,LAPTOPS)}
-  ${dvH(T("accessories"),"#accessories")}${accCats()}
-  ${dvH(T("controller"),"#controller")}<a class="card dv-c" href="#controller/specs"><span>${L(["Console feel on your phone.","إحساس يد التحكم على جوالك."])}</span>${pad(130)}</a>
-  </div></div></section>${whatsNew()}`;
-}
-
-app.addEventListener("input",e=>{if(e.target.id==="fq"){S.fq=e.target.value;findDraw()}});
-app.addEventListener("submit",e=>{if(!e.target.closest("[data-find]"))return;e.preventDefault();const l=findDev(S.fq||"");$("#fq").blur();if(l.length===1||(l.length&&fTok(S.fq).length>1)){S.fq="";location.hash=l[0].href}});
-app.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;if(a.matches("[data-fgo]"))S.fq="";if((S.jp||S.ac)&&a.getAttribute("href")===location.hash)landOn()});
-/* lands on the specs, the accessory or the group that the address names */
-function landOn(){const e=S.jp?$("#sp"):S.ac?document.getElementById("ac-"+S.ac):null;if(!e)return;
-  const go=()=>scrollTo({top:Math.max(0,Math.round(e.getBoundingClientRect().top+scrollY-document.querySelector(".top").offsetHeight-12)),behavior:"instant"});
-  e.classList.add("in");go();if(S.ac&&!/^g\d$/.test(S.ac))e.classList.add("found");
-  /* pictures above may still be arriving: hold the place until they settle or the reader moves */
-  clearInterval(landT);let n=0;const end=()=>{clearInterval(landT);["touchstart","wheel","keydown","mousedown"].forEach(k=>removeEventListener(k,end))};
-  ["touchstart","wheel","keydown","mousedown"].forEach(k=>addEventListener(k,end,{passive:true}));landT=setInterval(()=>{if(++n>20||!e.isConnected)end();else go()},100)}
-let landT=0;
-
-/* ---------- the customer who says "expensive": a scripted conversation, no AI behind it. The method is the trainer's own (23 Dec 2026): expensive compared to what? understand, then show the value.
-   Three customers use the same word and mean three different things. o = [line, next step, change in trust, why]; the first option of each step is the best one. ---------- */
-const CU=(()=>{
-  const ask=[["«Expensive compared to what? What are you comparing it with?»","«غالي مقابل وش؟ وش اللي تقارنه فيه؟»"],"cmp",20,["You asked before you answered. Now you'll find out what «expensive» means to him.","سألت قبل ما ترد. الحين بتعرف وش معنى «غالي» عنده."]];
-  const list=[["(Go through every spec, first to last)","(تسرد له كل المواصفات من أول لآخر)"],"dump",-15,["A long list before you know his need buries the one thing he cares about.","مواصفات كثيرة قبل ما تعرف حاجته تضيّع عليه الشيء اللي يهمه."]];
-  const off=[["«I can ask about a discount for you.»","«أقدر أسأل لك عن خصم.»"],"think",-15,["A discount before he sees the value tells him: you're right, it's expensive.","الخصم قبل ما يشوف القيمة كأنك تقول له: معك حق، غالي."]];
-  const common={
-    argue:{t:["«Maybe not for you. For me it is.»","«يمكن عندك مو غالي. عندي أنا غالي.»"],o:[
-      [["«Fair enough. Help me understand: expensive compared to what?»","«معك حق. خلّني أفهم: غالي مقابل وش؟»"],"cmp",15,["You came back to the right question. That matters more than never slipping.","رجعت للسؤال الصح. وهذا أهم من إنك ما تغلط."]],
-      [["«Everyone is buying it.»","«كل الناس تشتريه.»"],"left",-25,["He's talking about himself, and you answered about other people.","هو يتكلم عن نفسه، وأنت جاوبته عن غيره."]]]},
-    cheap:{t:["«So this one isn't worth it?»","«يعني هذا ما يستاهل؟»"],o:[
-      [["«It is, if it fits you. What are you comparing it with?»","«يستاهل إذا كان يناسبك. وش اللي تقارنه فيه؟»"],"cmp",15,["You stopped stepping down and asked. That opens the conversation.","وقفت النزول للأرخص وسألت. وهذا اللي يفتح الكلام."]],
-      [["«The cheaper one is enough for you.»","«الأرخص يكفيك.»"],"left",-25,["You decided for him without knowing what he needs.","قررت عنه وأنت ما تعرف وش يحتاج."]]]},
-    dump:{t:["«Okay, but what does that do for me?»","«طيب، وأنا وش يهمني من هذا؟»"],o:[
-      [["«Good question. What matters most to you in a phone?»","«سؤالك في مكانه. وش أهم شيء عندك في الجوال؟»"],"need",15,["You gave him the floor. Now you know what to show.","خلّيته يتكلم. الحين تعرف وش توريه."]],
-      [["«Take it, you'll get used to it.»","«خذه وبتتعود عليه.»"],"left",-25,["He asked for a reason and didn't get one.","طلب منك سبب، وما أعطيته سبب."]]]},
-    sold:{t:["«Alright, I'll take it. Now I see what I'm paying for.»","«تمام، آخذه. الحين عرفت وش أدفع مقابله.»"],end:"sold"},
-    think:{t:["«Let me think about it and come back.»","«بفكر وأرجع لك.»"],end:"think"},
-    left:{t:["«No thanks. Have a good day.»","«لا خلاص، شكراً لك.»"],end:"left"}
-  };
-  const mk=(id,p,who,sit,hid,open,cmp,cmpO,need,best,bad1,bad2,colors)=>({id,p,who,sit,hid,n:{...common,
-    open:{t:open,o:[ask,
-      [["«No, it isn't. Look at the specs.»","«لا، مو غالي. شوف مواصفاته.»"],"argue",-15,["You argued before you understood. First find out what he's comparing it with.","جادلته قبل ما تفهمه. أول شيء اعرف وش يقارنه فيه."]],
-      [["«I have a cheaper one.»","«عندي واحد أرخص منه.»"],"cheap",-15,["You stepped down before knowing his need. This phone may be the right one for him.","نزلت للأرخص وأنت ما تعرف حاجته. يمكن هذا هو اللي يناسبه."]]]},
-    cmp:{t:cmp,o:[cmpO[0],cmpO[1],list]},
-    need:{t:need,o:[[best[0],"close",20,best[1]],[bad1[0],"miss",-10,bad1[1]],[bad2[0],"miss",-25,bad2[1]]]},
-    miss:{t:["«That's not what I asked about.»","«مو هذا اللي سألتك عنه.»"],o:[[best[0],"close",15,["You came back to what he told you. That's what he pays for.","رجعت للشيء اللي قاله لك. وهذا هو اللي يدفع عشانه."]],off]},
-    close:{t:["«Hmm, now I get it. I'm still not sure, though.»","«أها، كذا فهمت. بس لسا متردد.»"],o:[
-      [colors,"sold",20,["He saw the difference himself, then you offered two choices. No pressure.","خلّيته يشوف الفرق بنفسه، وبعدها أعطيته خيارين. بدون ضغط."]],
-      [["«The offer ends today!»","«العرض ينتهي اليوم!»"],"think",-25,["Made-up urgency. If he senses it, the trust you built is gone.","استعجال مصطنع. إذا حس فيه راحت الثقة اللي بنيتها."]],
-      [["«Take your time and come back later.»","«خذ راحتك وارجع لنا بعدين.»"],"think",-10,["He needed to see the difference, not more time.","كان محتاج يشوف الفرق، مو وقت زيادة."]]]}
-  }});
-  const care=["You asked about his need. Without it, any feature you name is a guess.","سألته عن حاجته. بدونها أي ميزة تقولها تخمين."];
-  return [
-   mk("rival","note60pro",["Khaled","خالد"],["Holding the NOTE 60 Pro, out at work all day.","ماسك NOTE 60 Pro، وطول يومه برّا في الشغل."],
-    ["another phone looks like more for the money","جوال ثاني يشوف إنه يعطيه أكثر"],
-    ["«Nice phone, but it's expensive.»","«حلو الجوال، بس غالي.»"],
-    ["«Compared to the Honor 600. Its battery is bigger and its camera is 200MP.»","«مقابل Honor 600. بطاريته أكبر وكاميرته 200 ميجا.»"],
-    [[["«Got it. And what matters most to you day to day?»","«فهمت عليك. وأنت، وش أهم شيء عندك في يومك؟»"],"need",20,care],
-     [["«Honor isn't good.»","«هونر مو زين.»"],"dump",-20,["Never run down another brand. He'll feel you're worried about it.","لا تتكلم بسوء عن ماركة ثانية. بيحس إنك خايف منها."]]],
-    ["«I'm out all day and I can't sit and wait for a charger.»","«أنا طول اليوم برّا، وما أقدر أجلس أنتظر الشاحن.»"],
-    [["«True, it leads on battery and camera. But your problem is time: this one charges at 90W against 80W, plus 30W wireless.»","«صحيح، هو أقوى في البطارية والكاميرا. بس مشكلتك الوقت: هذا يشحن 90 واط مقابل 80، ومعه لاسلكي 30 واط.»"],["You admitted the rival's strength, then tied the difference to what he told you. That's the value he pays for.","اعترفت بقوة المنافس، وربطت الفرق باللي قاله لك. هذي القيمة اللي يدفع مقابلها."]],
-    [["«Look at the back, it has 288 LEDs.»","«شوف ظهره، فيه 288 LED.»"],["A nice feature, but not an answer to what he said.","ميزة حلوة، بس مو جواب على اللي قاله."]],
-    [["«Its battery is bigger than the Honor's.»","«بطاريته أكبر من بطارية هونر.»"],["Wrong: it's 6500 here and 7000 in the Honor 600. One wrong fact costs you all the trust.","غلط: هنا 6500، وفي Honor 600 بطارية 7000. معلومة وحدة غلط تضيّع الثقة كلها."]],
-    ["«Try it, and here's Compare in front of you. Would you like it in blue or brown?»","«جرّبه بيدك، وهذي المقارنة قدامك. تبيه أزرق ولا بني؟»"]),
-   mk("cheaper","hot70",["Abu Fahad","أبو فهد"],["Buying a phone for his son, looking at the HOT 70.","يشتري جوال لولده، ويطالع HOT 70."],
-    ["he sees no difference from a cheaper phone","ما شاف فرق بينه وبين الأرخص"],
-    ["«That's expensive for a kid's phone.»","«غالي على جوال ولد.»"],
-    ["«Compared to a cheaper one I saw. They're all phones.»","«مقابل واحد أرخص شفته. كلها جوالات.»"],
-    [[["«Understood. What goes wrong with the phone he has now?»","«فهمت عليك. وولدك، وش اللي يتعبه في جواله الحين؟»"],"need",20,care],
-     [["«No, they're not all the same.»","«لا، مو كلها نفس الشيء.»"],"dump",-15,["You may be right, but he heard «you're wrong». Ask him first.","يمكن كلامك صحيح، بس هو سمع «أنت غلطان». اسأله أول."]]],
-    ["«He drops it every day, and he's always out of space.»","«كل يوم يطيح منه، ومساحته دايم تخلص.»"],
-    [["«Then look at these two: it's drop tested from 1.5m, and it has 256GB of storage. The two problems you told me about.»","«أجل شوف هالاثنين: مختبر للسقوط من 1.5 متر، وتخزينه 256 جيجا. نفس المشكلتين اللي قلت لي عنهم.»"],["Two problems, two answers, and nothing extra. Now the difference has a reason.","مشكلتين وجوابين، وبدون زيادة. الحين الفرق صار له سبب."]],
-    [["«It has UltraLink, it calls without a network.»","«فيه UltraLink، يكلّم بدون شبكة.»"],["True, but it has nothing to do with drops or space.","صحيح، بس ما له علاقة بالسقوط ولا بالمساحة."]],
-    [["«This one never breaks.»","«هذا ما ينكسر أبد.»"],["A promise you can't keep. Say what's written: drop tested from 1.5m.","وعد ما تقدر تضمنه. قل المكتوب: مختبر للسقوط من 1.5 متر."]],
-    ["«Hold it, and check the storage in settings. Green or black for him?»","«امسكه بيدك، وشوف التخزين في الإعدادات. تبيه له أخضر ولا أسود؟»"]),
-   mk("old","noteedge",["Saud","سعود"],["His current phone works, and he likes the NOTE EDGE.","جواله الحالي شغّال، وعاجبه NOTE EDGE."],
-    ["his old phone still works, so he sees no reason to pay","جواله القديم شغّال، فما يشوف سبب يدفع"],
-    ["«Expensive! Let me think about it.»","«غالي! خلّني أفكر.»"],
-    ["«Compared to my phone now. It works, and I paid less for it.»","«مقابل جوالي الحين. شغّال، ودفعت فيه أقل.»"],
-    [[["«Good that it's still going. If you change it, what do you want from the new one?»","«زين إنه للحين شغّال. ولو غيّرته، وش تبي من الجديد؟»"],"need",20,care],
-     [["«Yours is old, you have to change it.»","«جوالك قديم، لازم تغيّره.»"],"dump",-20,["You criticised a phone he's happy with. Ask about it instead of judging it.","انتقدت جوال هو راضي عنه. اسأله عنه بدل ما تحكم عليه."]]],
-    ["«I want something that stays with me for years.»","«أبي شيء يقعد معي سنين.»"],
-    [["«Then count it over the years: 3 years of system updates and 5 years of security updates.»","«أجل احسبها على السنين: تحديثات نظام 3 سنوات، وتحديثات أمان 5 سنوات.»"],["You moved him from today's number to the years he'll use it.","نقلته من رقم اليوم لقيمة السنين اللي بيستخدمه فيها."]],
-    [["«The Active Halo lighting is amazing.»","«إضاءة Active Halo تجنن.»"],["He said «years», and you answered with lights.","هو قال «سنين»، وأنت جاوبته بالإضاءة."]],
-    [["«It gets updates forever.»","«تجيه تحديثات طول العمر.»"],["Wrong: 3 years of system and 5 of security updates. The real number convinces more.","غلط: 3 سنوات نظام و5 سنوات أمان. الرقم الصحيح يقنع أكثر."]],
-    ["«Hold it next to yours and feel the difference. Black or green?»","«امسكه جنب جوالك وشوف الفرق بيدك. تبيه أسود ولا أخضر؟»"])
-  ]})();
-const cuLog=()=>jget("ia-vc",{}),cuOf=id=>CU.find(c=>c.id===id);
-const cuDone=()=>CU.filter(c=>(cuLog()[c.id]||{}).s).length;
-function cusCard(){const d=cuDone();return `<a class="card h2c rv cu-c" href="#customer"><h2 class="title">${T("cus")}</h2><p>${L(["Three customers, one word, three meanings. What will you answer?","ثلاث عملاء، كلمة وحدة، وثلاث معاني. وش بترد؟"])}${d?` <b>${B(d+" / "+CU.length)}</b>`:""}</p>${goTxt(L(["Start the conversation","ابدأ المحادثة"]))}</a>`}
-function customer(){const c=cuOf(S.cv);
-  if(c)return `<div class="wrap wq">${back1("#customer",L(["All customers","كل العملاء"]))}<div class="cu" id="cu">${cuBox()}</div></div>`;
-  if(S.cu&&cuOf(S.cu.id).n[S.cu.at].end)S.cu=null;
-  const l=cuLog();return `<section class="hero ch-hero"><div class="wrap"><h1 class="display">${T("cus")}</h1><p class="lede">${L(["Each one means something different by it. Find out what before you answer.","كل واحد يقصد فيها شيء ثاني. اعرف وش يقصد قبل ما ترد."])}</p></div></section>
-  <div class="wrap"><div class="gm-grid">${CU.map(x=>{const p=PH1(x.p),r=l[x.id];return `<a class="card gm-c rv" href="#customer/${x.id}" style="--gc:${p.c2}"><span class="gm-pic">${phone(p,66,1)}</span><span class="gm-tx"><h2>${L(x.who)}</h2><p>${L(x.sit)}</p><span class="gm-ft">${r&&r.s?gmStars(r.s):`<em class="nw">${L(["Not tried yet","ما جرّبته للحين"])}</em>`}</span></span></a>`}).join("")}</div></div>`}
-/* state of the open conversation: h = what was said so far [step, option picked] */
-function cuNew(id){S.cu={id,at:"open",tr:50,h:[],ord:null,rv:false};return S.cu}
-function cuState(){if(!S.cu||S.cu.id!==S.cv)cuNew(S.cv);return S.cu}
-const bub=(who,t,c="")=>`<div class="bb ${who} ${c}"><p>${t}</p></div>`;
-const cuStars=C=>{const b=C.h.filter(x=>x[1]>0).length,e=cuOf(C.id).n[C.at].end;return e==="sold"?(b?2:3):e==="think"?1:0};
-function cuBox(){const C=cuState(),c=cuOf(C.id),n=c.n[C.at],p=PH1(c.p);
-  const m=`<div class="cu-h"><span class="cu-p">${phone(p,30,1)}</span><div class="cu-n"><h1>${L(c.who)}</h1><small>${L(c.sit)}</small></div></div>
-  <div class="cu-m"><span id="cum">${L(["His trust in you","ثقته فيك"])}</span><div class="progress" role="meter" aria-labelledby="cum" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${C.tr}"><i style="width:${C.tr}%;background:var(${C.tr<40?"--bad":C.tr<65?"--warn":"--good"})"></i></div></div>`;
-  let log=C.h.map(([at,i])=>bub("him",L(c.n[at].t))+bub("me",L(c.n[at].o[i][0]))).join("");
-  log+=bub("him",L(n.t),"new");
-  if(!n.end){if(!C.ord)C.ord=shuf(n.o.map((_,i)=>i),Math.random);
-    return `${m}<div class="cu-l" role="log">${log}</div><p class="small cu-y">${L(["What do you say?","وش ترد؟"])}</p><div class="opts">${C.ord.map(i=>`<button type="button" class="opt" data-cu="${i}"><span>${L(n.o[i][0])}</span></button>`).join("")}</div>`}
-  const s=cuStars(C),nx=CU[(CU.indexOf(c)+1)%CU.length],bad=C.h.filter(x=>x[1]>0).length;
-  return `${m}<div class="cu-l" role="log">${log}</div>
-  <section class="cu-e" tabindex="-1"><h2 class="title">${L(n.end==="sold"?["He bought it","اشترى"]:n.end==="think"?["He may not come back","يمكن ما يرجع"]:["He walked away","راح العميل"])}</h2>${gmStars(s)}
-  <p class="cu-hid">${F(["What {0} meant by «expensive»: {1}.","وش كان يقصد {0} بكلمة «غالي»: {1}."],L(c.who),L(c.hid))}</p>
-  <h3>${L(["Your answers","ردودك"])}</h3><ol class="cu-f">${C.h.map(([at,i])=>{const o=c.n[at].o;return `<li class="${i?"n":"y"}"><b>${L(o[i][0])}</b><p>${L(o[i][3])}</p>${i?`<p class="cu-b"><span>${L(["Better:","الأفضل:"])}</span> ${L(o[0][0])}</p>`:""}</li>`}).join("")}</ol>
-  <div class="tryit"><b>${L(["When you hear «expensive»","لما تسمع «غالي»"])}</b><ol>${PRICE.a.map(x=>`<li>${L(x)}</li>`).join("")}</ol></div>
-  <div class="row"><a class="btn" href="#customer/${nx.id}">${F(["Next customer: {0}","العميل اللي بعده: {0}"],L(nx.who))}</a><button type="button" class="btn quiet" data-cu="again">${L(["Try again","جرّب مرة ثانية"])}</button></div></section>`}
-function cuPick(v){const C=cuState(),c=cuOf(C.id),box=$("#cu");
-  if(v==="again")cuNew(C.id);
-  else{const o=c.n[C.at].o[+v];if(!o)return;C.h.push([C.at,+v]);C.tr=Math.max(5,Math.min(100,C.tr+o[2]));C.at=o[1];C.ord=null;
-    if(c.n[C.at].end){const l=cuLog(),q=l[C.id]||{s:0,n:0};l[C.id]={s:Math.max(q.s,cuStars(C)),n:q.n+1};jset("ia-vc",l)}}
-  box.innerHTML=cuBox();
-  const e=box.querySelector(".cu-e"),t=v==="again"?box:box.querySelector(".cu-l .new"),hd=(document.querySelector(".top")||{}).offsetHeight||0;
-  const y=t.getBoundingClientRect().top+scrollY-hd-(v==="again"?20:90);scrollTo({top:Math.max(0,y),behavior:reduce()?"auto":"smooth"});
-  const f=e||box.querySelector(".opt");if(f)f.focus({preventScroll:true})}
-
-/* ---------- events ---------- */
-app.addEventListener("click",e=>{const t=e.target.closest?e.target:null;if(!t)return;
-  const q=t.closest("[data-qs]");
-  if(q){S.qs=+q.dataset.qs;const p=PH1(S.qp);$("#qsay").innerHTML=sayBox(p);app.querySelectorAll("[data-qs]").forEach(b=>b.setAttribute("aria-pressed",b===q));return}
-  const d=t.closest("[data-dy]");
-  if(d){const n=S.dy.n,g=dayLog();if(n!==dayN()){S.dy=null;route();return}
-    if(!g[n]){const x=dayQ(n),p=+d.dataset.dy;g[n]={c:p===x.q.a?1:0,p,k:dayKey(x)};Object.keys(g).map(Number).sort((a,b)=>b-a).slice(400).forEach(k=>delete g[k]);jset("ia-day",g)}
-    $("#dy").innerHTML=dayBox();const f=$("#dy .title");if(f)f.focus({preventScroll:true});return}
-  const c=t.closest("[data-cu]");
-  if(c)cuPick(c.dataset.cu)});
-/* the bottom menu steps aside while someone types */
-app.addEventListener("focusin",e=>{if(e.target.matches("input[type=search]"))document.documentElement.classList.add("typing")});
-app.addEventListener("focusout",()=>document.documentElement.classList.remove("typing"));
-
-/* ---------- opens without internet, and never stays on an old copy ----------
-   sw.js always asks the network first and only falls back to the saved copy. This part saves the essentials (never the videos), says when there is no internet,
-   and offers a reload when a newer version is online. To switch it all off for everyone: write  offline: false  in config.js. */
-const OFF={name:"ia-off-1",ok:"serviceWorker" in navigator&&"caches" in window&&/^(www\.)?infinixtrain\.lol$|^localhost$|\.github\.io$/.test(location.hostname),mine:document.currentScript?document.currentScript.textContent:"",t:Date.now(),busy:false};
-const codeUrls=()=>["games/games.js?v=3",...(["en","ar"].includes(S.lang)?[]:[`lang/${S.lang}.js?v=${LV}`]),"manifest.json","icons/icon.svg?v=2","icons/icon-192.png?v=1"];
-function picUrls(){const o=new Set(),im=h=>{for(const m of h.matchAll(/src="(img\/[^"]+)"/g))o.add(m[1])};
-  PHONES.forEach(p=>{im(phone(p,60));im(phone(p,60,1))});[...XPAD,...LAPTOPS].forEach(d=>im(thumb(d)));const first=[...o];
-  PHONES.forEach(p=>p.rivals.forEach(r=>im(rvImg(r.n,60))));DEVS().forEach(d=>im(hero(d,d.kind,60)));Object.keys(ACCIMG).forEach(n=>im(accImg(n)||""));im(pad(60));
-  return {first,rest:[...o].filter(x=>!first.includes(x))}}
-/* a family this phone already used on one page is saved in all its weights; phones that have their own Arabic font download none */
-function fontUrls(used){const fam={};for(const st of document.styleSheets)for(const r of st.cssRules)if(r.type===5){const u=(r.style.getPropertyValue("src").match(/url\("?([^")]+)/)||[])[1];if(u)(fam[r.style.getPropertyValue("font-family")]=fam[r.style.getPropertyValue("font-family")]||new Set()).add(new URL(u,document.baseURI).href)}
-  return Object.values(fam).filter(f=>[...f].some(u=>used.includes(u))).flatMap(f=>[...f])}
-async function keepOffline(){if(!OFF.ok||OFF.busy||OFF.dead||!navigator.onLine)return;OFF.busy=true;let miss=0;
-  try{const c=await caches.open(OFF.name),abs=u=>new URL(u,location.origin+location.pathname.replace(/[^/]*$/,"")).href;
-    const used=performance.getEntriesByType("resource").map(x=>x.name).filter(u=>u.startsWith(location.origin+"/")&&!/\/vid\/|config\.js|sw\.js/.test(u)&&/\.(woff2|js|css|webp|png|svg)(\?|$)/.test(u));
-    const pics=picUrls(),code=codeUrls().map(abs),must=[...new Set([...code,...used,...fontUrls(used),...pics.first.map(abs)])],rest=(navigator.connection||{}).saveData?[]:pics.rest.map(abs);
-    const get=async u=>{if(await c.match(u))return;const r=await fetch(u);if(!r.ok||r.type!=="basic"||/text\/html/.test(r.headers.get("content-type")||""))throw 0;await c.put(u,r)};
-    const run=async(list,need)=>{const q=list.slice();await Promise.all([0,1,2].map(async()=>{let u;while(u=q.shift())try{await get(u)}catch(e){if(need)miss++}}))};
-    if(!(await c.match(abs("./"))))await fetch("./",{cache:"no-cache"}); /* sw.js saves the page itself */
-    await run(must,true);if(!(await c.match(abs("./"))))miss++;
-    if(!miss){store.set("ia-off","1");foot()}
-    await run(rest,false);
-    /* drop saved code whose version number the site no longer uses */
-    const now=new Set(code.map(u=>u.split("?")[0]));for(const r of await c.keys()){const b=r.url.split("?")[0];if(now.has(b)&&!code.includes(r.url))await c.delete(r)}
-  }catch(e){}OFF.busy=false}
-async function dropOffline(){OFF.dead=true;try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())if(k.startsWith("ia-"))await caches.delete(k)}catch(e){}store.set("ia-off","0");foot()}
-/* is there a newer page online than the one on screen? It compares the page's own code, so no version number has to be raised by hand */
-async function newer(){if(!OFF.mine||!navigator.onLine)return false;OFF.t=Date.now();
-  try{const r=await fetch("./",{cache:"no-cache"});if(!r.ok)return false;const h=(await r.text()).replace(/\r\n?/g,"\n");if(!/id="app"/.test(h)||!/<\/script>\s*(<\/body>\s*)?(<\/html>\s*)?$/.test(h))return false;
-    return ![OFF.mine,...[...document.querySelectorAll("style")].map(s=>s.textContent)].every(x=>h.includes(x))}catch(e){return false}}
-async function lookNew(){if(await newer()){OFF.fresh=true;netBar()}}
-function netBar(){const e=$("#net");if(!e)return;const off=navigator.onLine===false;document.documentElement.classList.toggle("offline",off);
-  e.innerHTML=off?`<p>${store.get("ia-off")==="1"?L(["No internet. The essentials still work; videos come back with the connection.","ما فيه نت. الأساسيات شغّالة، والفيديوهات ترجع مع النت."]):L(["No internet right now.","ما فيه نت الحين."])}</p>`:OFF.fresh?`<p>${L(["A newer version is ready.","فيه نسخة أحدث."])} <button type="button" class="lnk" data-new>${L(["Update","حدّث"])}</button></p>`:""}
-$("#net").addEventListener("click",e=>{if(e.target.closest("[data-new]"))location.reload()});
-addEventListener("offline",netBar);addEventListener("online",()=>{netBar();if(OFF.ok)keepOffline()});
-if(/[?&]fresh\b/.test(location.search))history.replaceState(null,"",location.pathname+location.hash);
-if(OFF.ok){
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-OFF.t>6e5)lookNew()});
-  addEventListener("load",()=>{setTimeout(async()=>{if(OFF.dead)return;try{await navigator.serviceWorker.register("sw.js",{updateViaCache:"none"});await navigator.serviceWorker.ready;if(OFF.dead)return dropOffline();await keepOffline()}catch(e){}lookNew()},2500)})}
-
 /* config.js is read after the page is up, so a missing or slow file never holds the site back */
-(function(){const s=document.createElement("script");s.src="config.js?d="+Math.floor(Date.now()/36e5);s.onload=()=>{Object.assign(CFG,window.IA_CONFIG||{});if(OFF.ok&&CFG.offline===false)dropOffline();if(!online())return;resend();if(curRoute){foot();if(curRoute==="challenge")route()}};document.head.appendChild(s)})();
+(function(){const s=document.createElement("script");s.src="config.js?d="+Math.floor(Date.now()/36e5);s.onload=()=>{Object.assign(CFG,window.IA_CONFIG||{});if(!online())return;resend();if(curRoute){foot();if(curRoute==="challenge")route()}};document.head.appendChild(s)})();
 
 start({});
 }
