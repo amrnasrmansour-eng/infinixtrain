@@ -3450,7 +3450,7 @@ function play(){
 const GM={n:0,run:null};
 function gmStop(){GM.n++;if(GM.run){GM.run.stop();GM.run=null}}
 async function gmStart(){const el=$("#gm");if(!el)return;const my=GM.n,g=gmOf(el.dataset.gm);
-  try{const m=await import("./games/games.js?v=2"+(GM.bad?"&r="+GM.bad:""));if(my!==GM.n||!document.contains(el))return;
+  try{const m=await import("./games/games.js?v=3"+(GM.bad?"&r="+GM.bad:""));if(my!==GM.n||!document.contains(el))return;
     GM.run=m.mount(el,g,{L,F,B,T,S,store,rtl,reduce,phone:PHONES.find(p=>p.id===g.id),stars:gmStars,
       next:GMS[(GMS.indexOf(g)+1)%GMS.length],
       save(p,s){const l=gmLog(),o=l[g.id];const best=!o||p>o.p;if(best)l[g.id]={p,s:Math.max(s,o?o.s:0)};jset("ia-gm",l);return {best:best&&!!o,top:l[g.id].p}}})}

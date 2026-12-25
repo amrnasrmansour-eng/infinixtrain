@@ -46,13 +46,16 @@ const INFO={
 
 export function mount(el,g,c){
   const {L,F,B}=c,rtl=c.rtl(),calm=c.reduce(),info=INFO[g.id],font=getComputedStyle(document.body).fontFamily||"sans-serif";
-  let dead=false,raf=0,last=0,tick=null,timers=[],offs=[],score=0,snd=c.store.get("ia-snd")==="1",ac=null;
+  let dead=false,raf=0,last=0,tick=null,timers=[],offs=[],score=0,snd=c.store.get("ia-snd2")!=="0",ac=null;
   const $=s=>el.querySelector(s),on=(t,e,f,o)=>{t.addEventListener(e,f,o);offs.push(()=>t.removeEventListener(e,f,o))};
   const after=(s,f)=>{const t={s,f};timers.push(t);return t};
   const frame=ts=>{if(dead)return;raf=requestAnimationFrame(frame);let dt=last?(ts-last)/1000:0;last=ts;if(document.hidden)return;dt=Math.min(dt,.05);
     if(timers.length){const due=[];timers=timers.filter(t=>(t.s-=dt)>0||(due.push(t),false));due.forEach(t=>!dead&&t.f())}
     if(tick&&!dead)tick(dt)};
-  const tone=(f,d=.12,type="sine",v=.12,to)=>{if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}};
+  /* Sound. iOS keeps a page silent until a tap starts the audio, and mutes it with the silent switch unless the page asks for "playback". */
+  const session=k=>{try{if(navigator.audioSession)navigator.audioSession.type=k}catch(e){}};
+  const wake=()=>{if(!snd||dead)return;try{if(!ac){session("playback");ac=new (window.AudioContext||window.webkitAudioContext)();const b=ac.createBufferSource();b.buffer=ac.createBuffer(1,1,22050);b.connect(ac.destination);b.start(0)}if(ac.state!=="running"){const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}};
+  const tone=(f,d=.12,type="sine",v=.12,to)=>{if(!snd||!ac)return;try{if(ac.state!=="running")wake();const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+.01,g=Math.min(.45,v*3);o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}};
   const good=()=>{tone(660,.1);after(.09,()=>tone(990,.14))},bad=()=>{tone(200,.22,"triangle",.16,110);if(snd&&navigator.vibrate)try{navigator.vibrate(30)}catch(e){}};
 
   /* ---------- shell ---------- */
@@ -92,12 +95,12 @@ export function mount(el,g,c){
     <div class="gm-say"><b>${L(TX.line)}</b><p>«${L(info.say)}»</p></div>${info.tip?`<div class="gm-tip"><b>${L(TX.know)}</b>${info.tip.map(t=>`<p>${L(t)}</p>`).join("")}</div>`:""}
     <div class="gm-btns"><button class="gbtn" type="button" data-a="start">${L(TX.again)}</button><a class="gbtn ghost" href="#play/${c.next.id}">${F(TX.next,L(c.next.n))}</a><a class="gbtn ghost" href="#${g.id}">${F(TX.page,B(c.phone.name))}</a></div>`;
     toTop();focus($(".gm-big"));if(s>1)good()}
-  const click=e=>{const b=e.target.closest("[data-a],[data-o]");if(!b||!el.contains(b)||b.disabled)return;const a=b.dataset.a;
+  const click=e=>{const b=e.target.closest("[data-a],[data-o]");if(!b||!el.contains(b)||b.disabled)return;const a=b.dataset.a;wake();
     if(b.dataset.o!==undefined){got=+b.dataset.o;got===info.a?good():bad();drawAsk();focus($('[data-a="end"]'));return}
-    if(a==="snd"){snd=!snd;c.store.set("ia-snd",snd?"1":"0");b.outerHTML=sndBtn();focus($('[data-a="snd"]'));tone(660,.12)}
-    else if(a==="start")begin();else if(a==="end")result()};
-  el.addEventListener("click",click);intro();
-  return {stop(){dead=true;cancelAnimationFrame(raf);wipe();el.removeEventListener("click",click);if(ac)try{ac.close()}catch(e){}}};
+    if(a==="snd"){snd=!snd;c.store.set("ia-snd2",snd?"1":"0");wake();b.outerHTML=sndBtn();focus($('[data-a="snd"]'));tone(660,.18)}
+    else if(a==="start"){tone(520,.14,"sine",.12,780);begin()}else if(a==="end")result()};
+  const TAPS=["touchend","pointerup"];TAPS.forEach(t=>el.addEventListener(t,wake,{passive:true}));el.addEventListener("click",click);intro();
+  return {stop(){dead=true;cancelAnimationFrame(raf);wipe();el.removeEventListener("click",click);TAPS.forEach(t=>el.removeEventListener(t,wake));session("auto");if(ac)try{ac.close()}catch(e){}}};
 }
 const pic=(src)=>{const i=new Image();i.src=src;return i},ready=i=>i.complete&&i.naturalWidth>0;
 
