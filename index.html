@@ -323,6 +323,7 @@ details.card .body{padding:0 24px 22px}
 .game .hud span{font-size:12px;color:#a1a1a6}
 .game h2{font-size:clamp(24px,5vw,34px)}
 .game p{color:#c7c7cc}
+.g-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.g-hd h2{flex:1;min-width:0}
 .stages{display:flex;gap:6px;margin:14px 0 20px}
 .stages i{flex:1;height:5px;border-radius:999px;background:rgba(255,255,255,.14)}
 .stages i.on{background:#e5322d}
@@ -2746,16 +2747,19 @@ function playLab(){
   <div class="wrap"><div class="game" id="game">${gameBody()}</div><p class="mini">${L(["Heat and energy in the game are learning indicators, not real device measurements.","الحرارة والطاقة في اللعبة مؤشرات تعليمية، وليست قياسات حقيقية للجهاز."])}</p></div>`;
 }
 function gameHud(){const G=S.game,best=+(store.get("ia-best")||0);return `<div class="hud"><div><b>${B(G.score)}</b><span>${L(["Score","النقاط"])}</span></div><div><b>${B(Math.min(G.stage,3)+"/3")}</b><span>${L(["Stage","المرحلة"])}</span></div><div><b>${B(best||"—")}</b><span>${L(["Best","أفضل نتيجة"])}</span></div></div><div class="stages">${[1,2,3].map(i=>`<i class="${G.stage>i||G.done?"done":G.stage===i?"on":""}"></i>`).join("")}</div>`}
+/* the same saved choice as the other games (ia-snd2, "0" = off) */
+const sndOn=()=>store.get("ia-snd2")!=="0";
+const gameSnd=()=>{const on=sndOn();return `<button class="gm-snd" type="button" data-g="snd" aria-pressed="${on}" aria-label="${L(on?["Turn sound off","اقفل الصوت"]:["Turn sound on","شغّل الصوت"])}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/>${on?'<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg></button>`};
 function gameBody(){
   const G=S.game,hud=gameHud();
   if(G.done){
     const b={build:G.miss===0,thermal:G.peak<100,needs:G.cright===GAME.customers.length};
-    return hud+`<h2>${L(["Round complete","انتهت الجولة"])}</h2><p>${L(["Your total","مجموع نقاطك"])}: <b style="color:#fff">${B(G.score+" / 300")}</b></p><div class="badges">${GAME.badges.map(x=>`<div class="${b[x.id]?"on":""}"><b>${b[x.id]?"★ ":"☆ "}${L(x.n)}</b>${L(x.d)}</div>`).join("")}</div><button class="gbtn" type="button" data-g="replay">${L(["Play again","العب مرة ثانية"])}</button>`;
+    return hud+`<div class="g-hd"><h2>${L(["Round complete","انتهت الجولة"])}</h2>${gameSnd()}</div><p>${L(["Your total","مجموع نقاطك"])}: <b style="color:#fff">${B(G.score+" / 300")}</b></p><div class="badges">${GAME.badges.map(x=>`<div class="${b[x.id]?"on":""}"><b>${b[x.id]?"★ ":"☆ "}${L(x.n)}</b>${L(x.d)}</div>`).join("")}</div><button class="gbtn" type="button" data-g="replay">${L(["Play again","العب مرة ثانية"])}</button>`;
   }
   if(G.stage===1){
     const all=GAME.parts.every(p=>G.placed[p.id]);
     if(!G3.off) return `<div id="g3hud">${hud}</div><h2>${L(["Stage 1: Build the beast","المرحلة 1: ركّب الوحش"])}</h2><p id="g3intro"></p><div id="g3" class="g3"></div><div id="g3msg" aria-live="polite"></div><div id="g3next"></div>`;
-    return hud+`<h2>${L(["Stage 1: Build the beast","المرحلة 1: ركّب الوحش"])}</h2><p>${L(["Pick a part, then tap where it goes in the phone.","اختر قطعة، وبعدها اختر مكانها في الجهاز."])}</p>
+    return hud+`<div class="g-hd"><h2>${L(["Stage 1: Build the beast","المرحلة 1: ركّب الوحش"])}</h2>${gameSnd()}</div><p>${L(["Pick a part, then tap where it goes in the phone.","اختر قطعة، وبعدها اختر مكانها في الجهاز."])}</p>
     <div class="parts">${GAME.parts.map(p=>`<button class="part" type="button" data-g="part:${p.id}" aria-pressed="${G.sel===p.id}" ${G.placed[p.id]?"disabled":""}>${B(L(p.n))}</button>`).join("")}</div>
     <div class="board">${GAME.zones.map(z=>{const pl=GAME.parts.find(p=>p.z===z.z&&G.placed[p.id]);return `<button class="zone ${pl?"filled":""} ${z.wide?"wide":""}" type="button" data-g="zone:${z.z}">${pl?B(L(pl.n)):L(z.n)}<small>${L(z.h)}</small></button>`}).join("")}</div>
     ${G.msg?`<div class="gfb">${G.msg}</div>`:""}
@@ -2764,37 +2768,42 @@ function gameBody(){
   if(G.stage===2){
     const m=GAME.missions[G.mi], fin=G.mi>=GAME.missions.length;
     const meter=`<p style="margin:0;font-size:14px">${L(["Device heat","حرارة الجهاز"])}: ${B(G.heat+"%")}${G.heat>=100?(L([" · overheated!"," · سخن زيادة!"])):""}</p><div class="meter"><i style="width:${G.heat}%"></i></div>`;
-    if(fin) return hud+`<h2>${L(["Stage 2: Performance challenge","المرحلة 2: تحدي الأداء"])}</h2>`+meter+`<p>${G.peak<100?(L(["You finished without overheating.","خلّصت بدون ما يسخن الجهاز."])):(L(["The device hit max heat. Try again for the badge.","وصل الجهاز للحد الأقصى من الحرارة. جرّب مرة ثانية للشارة."]))}</p><button class="gbtn" type="button" data-g="stage3">${L(["Final stage","المرحلة الأخيرة"])}</button>`;
-    return hud+`<h2>${L(["Stage 2: Performance challenge","المرحلة 2: تحدي الأداء"])}</h2>`+meter+`<p style="color:#f5f5f7;font-size:18px">${L(m.q)}</p><div class="gopts">${m.o.map((o,i)=>{let c="";if(G.mp!==null){if(i===m.a)c="right";else if(i===G.mp)c="wrong"}return `<button class="gopt ${c}" type="button" data-g="m:${i}" ${G.mp!==null?"disabled":""}>${B(L(o))}</button>`}).join("")}</div>${G.mp!==null?`<button class="gbtn" type="button" data-g="mnext">${T("next")}</button>`:""}`;
+    if(fin) return hud+`<div class="g-hd"><h2>${L(["Stage 2: Performance challenge","المرحلة 2: تحدي الأداء"])}</h2>${gameSnd()}</div>`+meter+`<p>${G.peak<100?(L(["You finished without overheating.","خلّصت بدون ما يسخن الجهاز."])):(L(["The device hit max heat. Try again for the badge.","وصل الجهاز للحد الأقصى من الحرارة. جرّب مرة ثانية للشارة."]))}</p><button class="gbtn" type="button" data-g="stage3">${L(["Final stage","المرحلة الأخيرة"])}</button>`;
+    return hud+`<div class="g-hd"><h2>${L(["Stage 2: Performance challenge","المرحلة 2: تحدي الأداء"])}</h2>${gameSnd()}</div>`+meter+`<p style="color:#f5f5f7;font-size:18px">${L(m.q)}</p><div class="gopts">${m.o.map((o,i)=>{let c="";if(G.mp!==null){if(i===m.a)c="right";else if(i===G.mp)c="wrong"}return `<button class="gopt ${c}" type="button" data-g="m:${i}" ${G.mp!==null?"disabled":""}>${B(L(o))}</button>`}).join("")}</div>${G.mp!==null?`<button class="gbtn" type="button" data-g="mnext">${T("next")}</button>`:""}`;
   }
   const c=GAME.customers[G.ci];
-  return hud+`<h2>${L(["Stage 3: Retail champion","المرحلة 3: بطل الصالة"])}</h2><p><b style="color:#fff">${L(c.who)}</b></p><p style="color:#f5f5f7;font-size:19px">${L(c.line)}</p><div class="gopts">${c.o.map((o,i)=>{let k="";if(G.cp!==null){if(i===c.a)k="right";else if(i===G.cp)k="wrong"}return `<button class="gopt ${k}" type="button" data-g="c:${i}" ${G.cp!==null?"disabled":""}>${L(o)}</button>`}).join("")}</div>${G.cp!==null?`<div class="gfb">${G.cp===c.a?"✓ ":""}${L(c.fb)}</div><button class="gbtn" type="button" data-g="cnext">${T("next")}</button>`:""}`;
+  return hud+`<div class="g-hd"><h2>${L(["Stage 3: Retail champion","المرحلة 3: بطل الصالة"])}</h2>${gameSnd()}</div><p><b style="color:#fff">${L(c.who)}</b></p><p style="color:#f5f5f7;font-size:19px">${L(c.line)}</p><div class="gopts">${c.o.map((o,i)=>{let k="";if(G.cp!==null){if(i===c.a)k="right";else if(i===G.cp)k="wrong"}return `<button class="gopt ${k}" type="button" data-g="c:${i}" ${G.cp!==null?"disabled":""}>${L(o)}</button>`}).join("")}</div>${G.cp!==null?`<div class="gfb">${G.cp===c.a?"✓ ":""}${L(c.fb)}</div><button class="gbtn" type="button" data-g="cnext">${T("next")}</button>`:""}`;
 }
 function gameAct(a){
-  const G=S.game;
+  const G=S.game,snd=(n,x)=>{if(G3.snd)G3.snd(n,x)};
+  if(a==="snd"){if(G3.snd){if(G3.snd.toggle())snd("right")}else store.set("ia-snd2",sndOn()?"0":"1");const b=$('#game [data-g="snd"]');if(b){b.outerHTML=gameSnd();$('#game [data-g="snd"]').focus()}return}
   if(a==="again"){if(G3.api)G3.api.replay();const b=$("#g3");if(b)b.scrollIntoView({block:"center",behavior:"smooth"});return}
-  if(a==="replay"){S.game=newGame();}
-  else if(a.startsWith("part:")){G.sel=a.slice(5);G.msg=null}
+  if(a==="replay"){S.game=newGame();snd("next")}
+  else if(a.startsWith("part:")){G.sel=a.slice(5);G.msg=null;snd("pick")}
   else if(a.startsWith("zone:")){
-    const z=a.slice(5); if(!G.sel){G.msg=L(["Pick a part first.","اختر قطعة أولاً."]);}
+    const z=a.slice(5); if(!G.sel){G.msg=L(["Pick a part first.","اختر قطعة أولاً."]);snd("tick")}
     else{const p=GAME.parts.find(x=>x.id===G.sel);
-      if(p.z===z){G.placed[p.id]=1;G.score+=20;G.msg="✓ "+L(p.f);G.sel=null}
-      else{G.miss++;const zz=GAME.zones.find(x=>x.z===p.z);G.msg=(L(["Not there. Hint: ","مو هنا. تلميح: "]))+L(zz.h);}}
+      if(p.z===z){G.placed[p.id]=1;G.score+=20;G.msg="✓ "+L(p.f);G.sel=null;snd("snap");snd(GAME.parts.every(q=>G.placed[q.id])?"power":"right")}
+      else{G.miss++;const zz=GAME.zones.find(x=>x.z===p.z);G.msg=(L(["Not there. Hint: ","مو هنا. تلميح: "]))+L(zz.h);snd("wrong")}}
   }
-  else if(a==="stage2"){G.stage=2;G.msg=null}
-  else if(a.startsWith("m:")){const i=+a.slice(2),m=GAME.missions[G.mi];G.mp=i;if(i===m.a)G.score+=20;G.heat=Math.max(0,Math.min(100,G.heat+m.heat[i]));G.peak=Math.max(G.peak,G.heat)}
-  else if(a==="mnext"){G.mi++;G.mp=null}
-  else if(a==="stage3"){G.stage=3}
-  else if(a.startsWith("c:")){const i=+a.slice(2),c=GAME.customers[G.ci];G.cp=i;if(i===c.a){G.score+=25;G.cright++}}
-  else if(a==="cnext"){G.ci++;G.cp=null;if(G.ci>=GAME.customers.length){G.done=true;const best=+(store.get("ia-best")||0);if(G.score>best)store.set("ia-best",String(G.score))}}
+  else if(a==="stage2"){G.stage=2;G.msg=null;snd("charge")}
+  else if(a.startsWith("m:")){const i=+a.slice(2),m=GAME.missions[G.mi];G.mp=i;if(i===m.a)G.score+=20;G.heat=Math.max(0,Math.min(100,G.heat+m.heat[i]));G.peak=Math.max(G.peak,G.heat);snd(i===m.a?"right":"wrong");if(i!==m.a&&G.heat>=100)snd("hot")}
+  else if(a==="mnext"){G.mi++;G.mp=null;snd("next")}
+  else if(a==="stage3"){G.stage=3;snd("charge")}
+  else if(a.startsWith("c:")){const i=+a.slice(2),c=GAME.customers[G.ci];G.cp=i;if(i===c.a){G.score+=25;G.cright++}snd(i===c.a?"right":"wrong")}
+  else if(a==="cnext"){G.ci++;G.cp=null;if(G.ci>=GAME.customers.length){G.done=true;const best=+(store.get("ia-best")||0);if(G.score>best)store.set("ia-best",String(G.score))}snd(G.done?"power":"next")}
   const el=$("#game"); if(el){g3stop(); el.innerHTML=gameBody(); g3start()}
 }
 /* ---------- 3D assembly for stage 1 (files in gt3d/). If it cannot run, G3.off brings back the simple stage above. ---------- */
-const G3={api:null,n:0,off:false,NEW:null};
+const G3={api:null,n:0,off:false,NEW:null,snd:null};
 const G3I={en:0,ar:1,hi:2,bn:3,zh:4,ur:5};
 const g3t=k=>{const P=id=>GAME.parts.find(p=>p.id===id),Z=z=>GAME.zones.find(q=>q.z===z),N=k=>G3.NEW[k][G3I[S.tl]||0];
   if(k.startsWith("full_"))return L(P(k.slice(5)).n);if(k.startsWith("z_"))return L(Z(k.slice(2)).n);if(k.startsWith("h_"))return L(Z(k.slice(2)).h);
   if(k==="stats")return ["Dimensity 8400 Ultimate",L(P("screen").n),N("st_cool"),L(P("batt").n),N("st_trig")];return N(k)};
+/* one sound engine for the three stages: made when the game opens, closed in route() when the player leaves. A missing file only means a silent game. */
+async function g3sound(){try{const m=await import("./gt3d/sound.js?v=2");if(!G3.snd&&$("#game"))G3.snd=m.makeSound(sndOn(),v=>store.set("ia-snd2",v?"1":"0"))}catch(e){console.warn("game sound off:",e)}}
+function g3mute(){if(G3.snd){G3.snd.close();G3.snd=null}}
+["touchend","pointerup","click"].forEach(t=>app.addEventListener(t,e=>{if(G3.snd&&e.target.closest&&e.target.closest("#game"))G3.snd.wake()},{capture:true,passive:true}));
 function g3stop(){G3.n++;if(G3.api){G3.api.destroy();G3.api=null}}
 function g3soft(){
   const G=S.game,h=$("#g3hud"),m=G.g3m;if(!h)return;h.innerHTML=gameHud();const p=m&&GAME.parts.find(q=>q.id===m.id);
@@ -2810,8 +2819,8 @@ async function g3start(){
   try{
     G3.NEW=G3.NEW||(await import("./gt3d/strings.js")).NEW;if(!ok())return;
     $("#g3intro").textContent=g3t("intro");if(!$("#g3note")){el.insertAdjacentHTML("afterend",`<p class="mini" id="g3note"></p>`)}$("#g3note").textContent=g3t("note");
-    const [m]=await Promise.all([import("./gt3d/gt3d.js?v=2"),g3css(),g3gsap()]);if(!ok())return;if(!m.supported())return fall();
-    const a=await m.mount($("#g3"),{t:g3t,base:"gt3d/",placed:G.placed,onFail:()=>fall("context lost"),
+    const [m]=await Promise.all([import("./gt3d/gt3d.js?v=3"),g3css(),g3gsap(),G3.snd||g3sound()]);if(!ok())return;if(!m.supported())return fall();
+    const a=await m.mount($("#g3"),{t:g3t,base:"gt3d/",placed:G.placed,snd:G3.snd,onFail:()=>fall("context lost"),
       onPlace(id){if(!ok())return;G.placed[id]=1;G.score+=20;G.g3m={k:"ok",id};g3soft()},
       onMiss(id){if(!ok())return;G.miss++;G.g3m={k:"miss",id};g3soft()},
       onMessage(){if(!ok())return;G.g3m={k:"order"};g3soft()},
@@ -2835,11 +2844,11 @@ function route(){
   html=render();
   let note="";
   if(missN&&!["en","ar"].includes(S.lang)){const nm=(LANGS.find(x=>x[0]===S.lang)||[])[1];note=`<p class="fbnote" lang="${HTML_LANG[S.lang]||S.lang}" dir="${rtl()?"rtl":"ltr"}">${F(["This page isn't ready in {0} yet, so it's showing in English.","هذه الصفحة غير جاهزة بـ{0} بعد، فهي معروضة بالإنجليزي."],nm)}</p>`;S.tl="en";S.fb=true;eager=4;html=render()}
-  g3stop();gmStop();
+  g3stop();g3mute();gmStop();
   app.innerHTML=`<div class="view"${S.fb?' lang="en" dir="ltr"':''}>${note}${html}</div>`;
   if(changed){window.scrollTo(0,0);const cc=r==="accessories"&&prevR==="controller"&&app.querySelector(".acc-ctl");if(cc){cc.classList.add("in");cc.scrollIntoView({block:"center"})}}
   reveal();
-  if(r==="play"){g3start();gmStart()}
+  if(r==="play"){if($("#game"))g3sound();g3start();gmStart()}
   if(changed)hit(r);if(r==="challenge")loadBoard();
 }
 let io=null;

@@ -1,10 +1,9 @@
 /* GT 50 Pro: 3D assembly for stage 1 of Play & Learn.
-   mount(host, {t, placed, onPlace, onMiss, onMessage, onDone, base}) -> {destroy, replay}
-   t(key) returns text in the current language. The page owns score and texts; this file owns the scene. */
+   mount(host, {t, placed, onPlace, onMiss, onMessage, onDone, base, snd}) -> {destroy, replay}
+   t(key) returns text in the current language. The page owns score and texts; this file owns the scene. snd is the page's sound engine (sound.js). */
 import * as T from './three.slim.min.js';
 import { buildPhone } from './model.js';
 import { studio, benchEnv } from './stage.js';
-import { makeSound } from './sound.js';
 
 const gsap = globalThis.gsap;
 export const ORDER = ['screen', 'chip', 'cool', 'batt', 'trig'];
@@ -195,12 +194,14 @@ export async function mount(host, o) {
   cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', t('canvas')); big.setAttribute('aria-hidden', 'true');
   const btn = (cls, key, icon) => { const b = el(cls, 'button', { type: 'button' }); b.innerHTML = icon; const s = el('', 'span', { textContent: t(key) }); b.append(s); return b; };
   const I = { flip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>', off: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9l5 6M22 9l-5 6"/></svg>', on: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>' };
-  const bFlip = btn('g3-b', 'flip', I.flip), bSnd = btn('g3-b', 'soundOff', I.off), bSkip = btn('g3-b g3-skip', 'skip', ''); bSnd.setAttribute('aria-pressed', 'false'); bSkip.hidden = true; top.append(bFlip, bSnd, bSkip);
+  const bFlip = btn('g3-b', 'flip', I.flip), bSnd = btn('g3-b', 'soundOff', I.off), snd = o.snd || (() => { }), bSkip = btn('g3-b g3-skip', 'skip', ''); bSkip.hidden = true; top.append(bFlip, bSnd, bSkip);
+  const drawSnd = () => { const on = snd.on(); bSnd.setAttribute('aria-pressed', String(on)); bSnd.innerHTML = on ? I.on : I.off; bSnd.append(el('', 'span', { textContent: t(on ? 'soundOn' : 'soundOff') })); };
+  if (o.snd) drawSnd(); else bSnd.hidden = true;
   host.append(cv, zones, hint, stats, big, tray, top, load);
 
   const [back, glow, screen] = await Promise.all(['back.webp', 'back-glow.webp', 'screen.webp'].map(f => loadImage(o.base + f)));
   const r = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
-  const s = new Scene3D(r, { back, glow, screen }, browserCanvas), snd = makeSound();
+  const s = new Scene3D(r, { back, glow, screen }, browserCanvas);
   let fin = null, dpr = Math.min(devicePixelRatio || 1, 2), alive = true, seen = true, until = 0, last = 0, busy = false, sel = null, drag = null, finished = false, boxes = {}, slow = 0, raf = 0, odd = 0;
   const kick = (sec = .6) => { until = Math.max(until, performance.now() + sec * 1000); };
   const placed = { ...o.placed }, left = () => ORDER.filter(i => !placed[i]);
@@ -257,7 +258,7 @@ export async function mount(host, o) {
   const up = e => { if (!orb) return; const m = orb.m; orb = null; if (m < 6 && sel && !busy && e.type === 'pointerup') { const [x, y] = at(e), z = zoneAt(sel, x, y); if (z) attempt(sel, z); } showZones(); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   bFlip.addEventListener('click', () => { if (busy && !finished) return; snd('whoosh'); gsap.to(s.rot, { y: s.rot.y + Math.PI, duration: .8, ease: 'power2.inOut', onUpdate: showZones }); gsap.to(s.orbit, { x: 0, y: 0, duration: .5 }); kick(1); });
-  bSnd.addEventListener('click', () => { const on = snd.toggle(); bSnd.setAttribute('aria-pressed', String(on)); bSnd.innerHTML = on ? I.on : I.off; bSnd.append(el('', 'span', { textContent: t(on ? 'soundOn' : 'soundOff') })); if (on) snd('charge'); });
+  bSnd.addEventListener('click', () => { if (snd.toggle()) snd('charge'); drawSnd(); });
 
   /* finale */
   const sayBig = k => {
@@ -295,6 +296,6 @@ export async function mount(host, o) {
   const ro = new ResizeObserver(measure); ro.observe(host); const io = new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) kick(.4); }); io.observe(host);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (alive) { api.destroy(); o.onFail && o.onFail(); } });
   kick(2); raf = requestAnimationFrame(n => { last = n; frame(n); });
-  const api = { scene: s, attempt, replay: () => { if (!busy) finale(); }, destroy() { if (!alive) return; alive = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); if (fin) fin.kill(); if (s.tl) s.tl.kill(); snd.close(); s.dispose(); r.dispose(); const x = r.getContext().getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } };
+  const api = { scene: s, attempt, replay: () => { if (!busy) finale(); }, destroy() { if (!alive) return; alive = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); if (fin) fin.kill(); if (s.tl) s.tl.kill(); s.dispose(); r.dispose(); const x = r.getContext().getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } };
   return api;
 }
