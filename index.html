@@ -1726,7 +1726,7 @@ const PHONES = [
   specs:[
     [["Chip","المعالج"],"Unisoc T7250"],
     [["Display","الشاشة"],"6.67″ HD+ · 120Hz · 700 nits"],
-    [["Cameras","الكاميرات"],"8MP rear · 8MP front"],
+    [["Cameras","الكاميرات"],["8MP rear · 8MP front","خلفية 8MP · أمامية 8MP"]],
     [["Battery","البطارية"],"5000mAh · 15W"],
     [["Memory","الذاكرة"],"3GB + 64GB"],
     [["Build","التصميم"],["IP64 · 1.5m drop tested","IP64 · مختبر للسقوط من 1.5 متر"]],
@@ -1765,7 +1765,7 @@ const PHONES = [
   specs:[
     [["Chip","المعالج"],"Unisoc T7250"],
     [["Display","الشاشة"],"6.75″ HD+ · 120Hz · 700 nits"],
-    [["Cameras","الكاميرات"],"8MP rear · 5MP front"],
+    [["Cameras","الكاميرات"],["8MP rear · 5MP front","خلفية 8MP · أمامية 5MP"]],
     [["Memory","الذاكرة"],"4GB + 64GB · 8GB + 128GB"],
     [["Battery","البطارية"],"5000mAh · 10W"],
     [["Sound","الصوت"],["200% volume boost","تعزيز الصوت 200%"]],
@@ -2884,7 +2884,7 @@ function reveal(){
   if(!io) io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   els.forEach(e=>io.observe(e));
 }
-const LV="11";
+const LV="12";
 function needLang(l,cb){if(["en","ar"].includes(l)||(window.IA_TR||{})[l]){cb();return}const sc=document.createElement("script");sc.src=`lang/${l}.js?v=${LV}`;sc.onerror=()=>cb();sc.onload=()=>{const z=(window.IA_TRZ||{})[l];if(typeof z!=="string"||!window.DecompressionStream){cb();return}const u=Uint8Array.from(atob(z),c=>c.charCodeAt(0));new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(t=>{window.IA_TR=window.IA_TR||{};window.IA_TR[l]=JSON.parse(t)}).catch(()=>{}).finally(()=>cb())};document.head.appendChild(sc)}
 function applyLang(l){S.lang=l;S.tl=l;document.documentElement.lang=HTML_LANG[l]||l;document.documentElement.dir=rtl()?"rtl":"ltr"}
 function setLang(l){
