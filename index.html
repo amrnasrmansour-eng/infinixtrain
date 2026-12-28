@@ -1266,6 +1266,13 @@ html:lang(hi) h1,html:lang(hi) h2,html:lang(hi) h3,html:lang(bn) h1,html:lang(bn
 .fbnote{max-width:980px;margin:14px auto 0;padding:10px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14px;text-align:center}
 .vlang{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--text2,inherit);vertical-align:middle}
 
+/* answers that aren't about one phone, and the accessory shortcuts */
+.say-go{justify-content:flex-start;margin-top:16px}.card .say-u{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--text2)}
+.say-c{grid-column:1/-1}.say-c>p{margin-bottom:10px}.say-c details{border-top:1px solid var(--line);padding:0}
+.say-c summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 0;font-weight:600;color:var(--text)}.say-c summary::-webkit-details-marker{display:none}
+.say-c summary small{font-weight:400;color:var(--text2);margin:0 2px}.say-c summary:after{content:"▾";flex:0 0 auto;color:var(--text2);transition:transform .2s}.say-c details[open] summary:after{transform:rotate(180deg)}
+.say-c summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}.say-c details .btn{margin:14px 0 18px}
+.grouptitle[id]{scroll-margin-top:calc(112px + env(safe-area-inset-top))}
 /* weekly challenge, ranking, objection search, home-screen card */
 .h2s{padding:8px 0 26px}.h2g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .h2c{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:26px 24px}.h2c .pill-new{margin:0;background:var(--text);color:var(--bg)}.h2c p{font-size:17px}.h2c .go{margin-top:auto;padding-top:10px;font-size:16px}
@@ -1430,55 +1437,102 @@ html.soft:not([data-theme="light"]) #app .ok{color:#17181b}
 html.soft[data-theme="dark"] #app .phero:not(.darkhero){background:radial-gradient(110% 80% at 50% 0%,color-mix(in srgb,var(--c1) 13%,transparent),transparent 72%)}
 html.soft[data-theme="dark"] #app .ok{color:#17181b}
 /* raised */
-html.soft #app :is(.crumbs a,.chip.sw,.btn,.pnav .ctl,.opt){
+html #app :is(.crumbs a,.chip.sw,.btn,.pnav .ctl,.opt){
   color:var(--text); border:1px solid var(--edge); background:var(--k2) linear-gradient(160deg,var(--k1),var(--k2));
   box-shadow:-5px -5px 11px var(--hi),5px 7px 14px var(--lo),inset 0 1px 0 var(--hi);
   transition:box-shadow .16s ease,transform .16s ease,background-color .16s ease,color .2s ease .1s;
   -webkit-tap-highlight-color:transparent; touch-action:manipulation; -webkit-user-select:none; user-select:none
 }
 /* pressed: darker, smaller and sunk, so it does not rest on the shadow alone */
-html.soft #app :is(.crumbs a,.chip.sw,.btn,.pnav .ctl,.opt:not([disabled])):active{
+html #app :is(.crumbs a,.chip.sw,.btn,.pnav .ctl,.opt:not([disabled])):active{
   background:var(--kp); transform:scale(.965); box-shadow:inset 3px 4px 8px var(--lo),inset -2px -2px 5px var(--hi)
 }
-html.soft #app .crumbs a{padding:0 16px 0 12px; border-radius:999px; font-weight:600}
-html.soft[dir="rtl"] #app .crumbs a{padding:0 12px 0 16px}
+html #app .crumbs a{padding:0 16px 0 12px; border-radius:999px; font-weight:600}
+html[dir="rtl"] #app .crumbs a{padding:0 12px 0 16px}
 html.soft #app .btn{min-height:52px; padding:0 26px; font-size:17px}
 html.soft #app .row{gap:16px}
-html.soft #app .btn:not(.quiet):not(.ghost){color:#fff; border-color:var(--b2); background:var(--b2) linear-gradient(175deg,var(--b1),var(--b2));
+html #app .btn:not(.quiet):not(.ghost){color:#fff; border-color:var(--b2); background:var(--b2) linear-gradient(175deg,var(--b1),var(--b2));
   box-shadow:-5px -5px 11px var(--hi),5px 8px 16px rgba(0,72,155,.40),inset 0 1px 0 rgba(255,255,255,.32)}
-html.soft #app .btn:not(.quiet):not(.ghost):active{background:var(--bp); box-shadow:inset 3px 4px 9px rgba(0,20,60,.55)}
-html.soft #app .pnav .ctl{width:52px; height:52px; padding:0; font-size:26px}
-html.soft #app .opts{gap:14px}
-html.soft #app .opt{min-height:56px; font-weight:600; border-radius:18px}
-html.soft #app .opt[disabled]{box-shadow:none; background:var(--surface)}
-html.soft #app .opt.right{border:2px solid var(--good); background:color-mix(in srgb,var(--good) 14%,var(--surface))}
-html.soft #app .opt.wrong{border:2px solid var(--bad); background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+html #app .btn:not(.quiet):not(.ghost):active{background:var(--bp); box-shadow:inset 3px 4px 9px rgba(0,20,60,.55)}
+html #app .pnav .ctl{width:52px; height:52px; padding:0; font-size:26px}
+html #app .opts{gap:14px}
+html #app .opt{min-height:56px; font-weight:600; border-radius:18px}
+html #app .opt[disabled]{box-shadow:none; background:var(--surface)}
+html #app .opt.right{border:2px solid var(--good); background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+html #app .opt.wrong{border:2px solid var(--bad); background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
 /* colours: the chosen one is a solid pill that slides from the last choice */
-html.soft #app .phero .colors{gap:12px 11px; isolation:isolate}
-html.soft #app .chip.sw{position:relative; min-height:44px; padding:0 15px; font-size:14px; font-weight:600; border-radius:999px}
-html.soft #app .chip.sw i{width:18px; height:18px; box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px rgba(20,28,45,.42)}
-html.soft #app .chip.sw[aria-pressed="true"],html.soft #app .seg button[aria-selected="true"]{color:var(--bg); background:none; border-color:transparent; box-shadow:none; transform:none}
-html.soft #app .chip.sw[aria-pressed="true"]::before,html.soft #app .seg button[aria-selected="true"]::before{
+html #app .colors{gap:12px 11px; isolation:isolate}
+html #app .chip.sw{position:relative; min-height:44px; padding:0 15px; font-size:14px; font-weight:600; border-radius:999px}
+html #app .chip.sw i{width:18px; height:18px; box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px rgba(20,28,45,.42)}
+html #app .chip.sw[aria-pressed="true"],html #app .seg :is(button,a)[aria-selected="true"]{color:var(--bg); background:none; border-color:transparent; box-shadow:none; transform:none}
+html #app .chip.sw[aria-pressed="true"]::before,html #app .seg :is(button,a)[aria-selected="true"]::before{
   content:""; position:absolute; inset:0; z-index:-1; border-radius:999px; background:var(--text);
   box-shadow:-3px -3px 8px var(--hi),4px 6px 13px var(--lo),inset 0 1px 0 rgba(255,255,255,.28)}
-html.soft #app .chip.sw[aria-pressed="true"]::before{inset:-1px}
+html #app .chip.sw[aria-pressed="true"]::before{inset:-1px}
 /* tabs: a pressed-in trough with the same sliding pill */
-html.soft #app .seg{padding:6px; gap:2px; background:var(--well); box-shadow:inset 3px 4px 9px var(--lo),inset -3px -3px 7px var(--hi),0 0 0 1px var(--edge)}
-html.soft #app .seg button{position:relative; min-height:44px; color:var(--text2); transition:color .2s ease .1s; -webkit-tap-highlight-color:transparent}
-html.soft #app .seg button:not([aria-selected="true"]):active{background:var(--kp); color:var(--text)}
+html #app .seg{padding:6px; gap:2px; background:var(--well); box-shadow:inset 3px 4px 9px var(--lo),inset -3px -3px 7px var(--hi),0 0 0 1px var(--edge)}
+html #app .seg :is(button,a){position:relative; min-height:44px; color:var(--text2); transition:color .2s ease .1s; -webkit-tap-highlight-color:transparent}
+html #app .seg :is(button,a):not([aria-selected="true"]):active{background:var(--kp); color:var(--text)}
 html.soft #app .pcard{background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 14%,var(--surface)),var(--surface)); box-shadow:0 0 0 1px var(--line),0 3px 8px rgba(60,75,105,.10)}
 /* rival cards: photos on their own line at full width, and a raised round key opens and closes */
-html.soft #app .vs.full summary{display:block}
-html.soft #app .vs.full summary h3{align-items:center}
-html.soft #app .vs.full summary h3:after{width:38px; height:38px; display:grid; place-items:center; border-radius:50%; color:var(--text); font-size:16px; line-height:1;
+html #app .vs.full summary{display:block}
+html #app .vs.full summary h3{align-items:center}
+html #app .vs.full summary h3:after{width:38px; height:38px; display:grid; place-items:center; border-radius:50%; color:var(--text); font-size:16px; line-height:1;
   border:1px solid var(--edge); background:var(--k2) linear-gradient(160deg,var(--k1),var(--k2)); box-shadow:-3px -3px 7px var(--hi),3px 5px 10px var(--lo)}
-html.soft #app .vs.full details[open] summary h3:after{background:var(--kp); box-shadow:none}
-html.soft #app .vs.full summary:active h3:after{background:var(--kp); box-shadow:inset 2px 3px 6px var(--lo)}
-html.soft #app :is(.crumbs a,.chip.sw,.btn,.pnav .ctl,.opt,.seg button):focus-visible{outline:3px solid var(--accent); outline-offset:3px}
-html.soft #app .seg button:focus-visible{outline-offset:-3px}
+html #app .vs.full details[open] summary h3:after{background:var(--kp); box-shadow:none}
+html #app .vs.full summary:active h3:after{background:var(--kp); box-shadow:inset 2px 3px 6px var(--lo)}
+html #app :is(.crumbs a,.chip.sw,.btn,.pnav .ctl,.opt,.seg :is(button,a)):focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+html #app .seg :is(button,a):focus-visible{outline-offset:-3px}
 @media (max-width:374px){html.soft #app .chip.sw{padding:0 12px}html.soft #app .btn{padding:0 20px}}
 @media (prefers-reduced-motion:reduce){html.soft #app *{transition:none!important}}
-@media (forced-colors:active){html.soft #app [aria-pressed="true"],html.soft #app [aria-selected="true"]{outline:3px solid Highlight}}
+@media (forced-colors:active){html #app [aria-pressed="true"],html #app [aria-selected="true"]{outline:3px solid Highlight}}
+</style>
+<style>
+/* ================= the same raised buttons on every page ================= */
+/* The phone pages keep their own grey page and colours (html.soft); here the keys get colours that show on the white and the black page. */
+html{--k1:#fff; --k2:#e4e8ef; --kp:#d3d9e3; --edge:rgba(40,52,78,.2); --hi:#fff; --lo:rgba(82,98,130,.34); --well:#e6e9ef; --b1:#0b72e2; --b2:#0059b8; --bp:#004c9e; --kt:#4b4f58}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--k1:#3d434c; --k2:#272b31; --kp:#101215; --edge:rgba(255,255,255,.2); --hi:rgba(255,255,255,.06); --lo:rgba(0,0,0,.65); --well:#0c0e11; --kt:#b9bdc6}}
+html[data-theme="dark"],html #app :is(.darkhero,.gm,.gmhost),.show{--k1:#3d434c; --k2:#272b31; --kp:#101215; --edge:rgba(255,255,255,.2); --hi:rgba(255,255,255,.06); --lo:rgba(0,0,0,.65); --well:#0c0e11; --kt:#b9bdc6}
+html:not(.soft) #app .phero.darkhero{--bg:#17191d; --surface:#212429; --text:#f5f5f7; --text2:#b9bdc6; --accent:#6db5ff}
+/* neutral keys that the phone pages don't have, and the smaller ones of the bar on top */
+html :is(#app :is(.sk-back,.bdg a,.say-t .chip,.ch-chains .chip,.ch-tabs .chip,.lnk,.cmp-pick select,.plus),.langpick,.subnav .pill,.show-x){
+  color:var(--text); border:1px solid var(--edge); background:var(--k2) linear-gradient(160deg,var(--k1),var(--k2)); box-shadow:-2px -2px 5px var(--hi),2px 3px 7px var(--lo),inset 0 1px 0 var(--hi);
+  transition:box-shadow .16s ease,transform .16s ease,background-color .16s ease; -webkit-tap-highlight-color:transparent; touch-action:manipulation}
+html :is(#app :is(.sk-back,.bdg a,.say-t .chip,.ch-chains .chip,.ch-tabs .chip,.lnk),.subnav .pill,.show-x):active{background:var(--kp); transform:scale(.965); box-shadow:inset 2px 3px 6px var(--lo),inset -2px -2px 4px var(--hi)}
+.subnav{gap:8px; padding-top:5px; margin-top:-5px}
+html .subnav .pill{font-weight:600}
+/* chosen: one solid dark key */
+html :is(#app :is(.say-t .chip,.ch-chains .chip,.ch-tabs .chip)[aria-pressed="true"],.subnav .pill[aria-current="page"]){color:var(--bg); border-color:var(--text); background:var(--text); box-shadow:-2px -2px 5px var(--hi),2px 4px 8px var(--lo),inset 0 1px 0 rgba(255,255,255,.28)}
+html #app .seg :is(button,a):not([aria-selected="true"]){color:var(--kt)}
+html #app .sk-back{min-height:44px; padding:0 16px; border-radius:999px}
+html #app .lnk{padding:0 16px; margin-inline-start:6px; border-radius:999px; font-size:15px}
+html #app .bdg a.on{border-color:var(--good); background:color-mix(in srgb,var(--good) 14%,var(--k2))}
+html #app .cmp-pick select{appearance:none; -webkit-appearance:none; min-height:50px; font-weight:600; padding:0 16px; padding-inline-end:40px; text-overflow:ellipsis}
+html #app .cmp-pick label{position:relative}
+html #app .cmp-pick label::after{content:"▾"; position:absolute; bottom:12px; inset-inline-end:16px; color:var(--text2); pointer-events:none}
+html #app .plus{width:36px; height:36px}
+html #app details[open] .plus{background:var(--kp); box-shadow:none}
+html #app .say-c summary:after{width:34px; height:34px; display:grid; place-items:center; border-radius:50%; color:var(--text); border:1px solid var(--edge); background:var(--k2) linear-gradient(160deg,var(--k1),var(--k2)); box-shadow:-2px -2px 5px var(--hi),2px 3px 7px var(--lo)}
+html #app .say-c details[open] summary:after{background:var(--kp); box-shadow:none}
+/* the main action stays blue, WhatsApp stays green */
+html #app :is(.sk-door .go,.acc-ctl-go){background:var(--b2) linear-gradient(175deg,var(--b1),var(--b2)); box-shadow:2px 4px 9px rgba(0,72,155,.38),inset 0 1px 0 rgba(255,255,255,.32)}
+html #app .sk-door .go,html #app .sk-door .go svg{color:#fff}
+html #app .gm-top .sk-back{margin-bottom:10px}
+html #app .btn.wa{border-color:#07592f; background:#0a6a3a linear-gradient(175deg,#11894d,#0a6a3a); box-shadow:-5px -5px 11px var(--hi),5px 8px 16px rgba(6,80,42,.34),inset 0 1px 0 rgba(255,255,255,.3)}
+html #app .btn.wa:active{background:#075029}
+/* an answer that is picked but not checked yet */
+html #app .dq-q .opt[aria-pressed="true"]:not([disabled]){border:2px solid var(--accent); background:color-mix(in srgb,var(--accent) 12%,var(--k2)); box-shadow:inset 2px 3px 6px var(--lo)}
+html #app :is(.btn,.opt)[disabled]{transform:none}
+html #app .dq-act .btn[disabled]{box-shadow:none}
+/* games: light keys and dark keys on the dark board. The pieces of the games themselves stay as they are */
+html #app .gbtn:not(.ghost):not(.ok):not(.no){background:#d9dde6 linear-gradient(170deg,#fff,#d5dae4); box-shadow:3px 6px 14px rgba(0,0,0,.55),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(60,75,105,.22)}
+html #app :is(.gbtn.ghost,.gm-snd,.gopt,.gm-z:not([aria-pressed="true"])){color:#f5f5f7; border:1px solid rgba(255,255,255,.2); background:#23272e linear-gradient(160deg,#3b414b,#23272e); box-shadow:-2px -2px 6px rgba(255,255,255,.05),3px 5px 12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1)}
+html #app .gbtn:is(.ok,.no){box-shadow:3px 6px 14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+html #app .gbtn.ok{background:#1b7d3a linear-gradient(175deg,#1f8440,#166a30)} html #app .gbtn.no{background:#be3022 linear-gradient(175deg,#c43526,#a3271b)}
+html #app :is(.gbtn,.gopt,.gm-snd,.gm-z):not([disabled]):active{transform:scale(.965); box-shadow:inset 2px 4px 9px rgba(0,0,0,.45)}
+html #app .gopt[disabled]{box-shadow:none; background:#1b1e24}
+html #app .gopt.right{border:2px solid #3fb950; background:#16321f} html #app .gopt.wrong{border:2px solid #ff6b57; background:#3a1a17}
+@media (forced-colors:active){html [aria-pressed="true"],html [aria-selected="true"],html [aria-current="page"]{outline:3px solid Highlight}}
 </style>
 <style>
 /* ================= phone pages: specs and answers first ================= */
@@ -1511,7 +1565,7 @@ html.soft #app .seg button:focus-visible{outline-offset:-3px}
 <main id="app" tabindex="-1"></main>
 <footer><div class="wrap" id="foot"></div></footer>
 <script>
-/* ================= soft raised controls on the phone pages ================= */
+/* ================= soft raised controls ================= */
 /* Slides the "chosen" pill from the old choice to the new one, and keeps the chosen tab in view.
    Nothing here changes which choice is made; without it the pill simply jumps. */
 {
@@ -1521,9 +1575,9 @@ html.soft #app .seg button:focus-visible{outline-offset:-3px}
   const tc=[...document.querySelectorAll('meta[name="theme-color"]')].map((m,i)=>[m,m.content,["#e9ecf1","#17191d"][i]]);
   window.IA_SOFT=on=>{root.classList.toggle("soft",on);tc.forEach(([m,a,b])=>{m.content=on?b:a})};
   let from=null;
-  document.addEventListener("click",e=>{from=null;const b=root.classList.contains("soft")&&e.target.closest(SEL);
+  document.addEventListener("click",e=>{from=null;const b=e.target.closest(SEL);
     if(b){const o=[...b.parentElement.children].find(x=>x.matches(ON));if(o&&o!==b)from=o.getBoundingClientRect()}},true);
-  document.addEventListener("click",e=>{const b=e.target.closest(SEL);if(!b||!root.classList.contains("soft")||!b.matches(ON))return;
+  document.addEventListener("click",e=>{const b=e.target.closest(SEL);if(!b||!b.matches(ON))return;
     const a=from,c=b.getBoundingClientRect(),edge=b.matches("[data-sw]")?-1:0;from=null;
     if(a&&b.animate&&!still())try{b.animate([{inset:`${a.top-c.top+edge}px ${c.right-a.right+edge}px ${c.bottom-a.bottom+edge}px ${a.left-c.left+edge}px`},{inset:edge+"px"}],{duration:420,easing:"cubic-bezier(.3,1.25,.45,1)",pseudoElement:"::before"})}catch(x){}
     const g=b.closest(".seg");if(g){const r=g.getBoundingClientRect();g.scrollBy({left:c.left+c.width/2-r.left-r.width/2,behavior:still()?"auto":"smooth"})}
@@ -2877,8 +2931,8 @@ function laptops(){return `<section class="hero"><div class="wrap"><h1 class="di
 /* ---------- accessories ---------- */
 function accCtl(it){return `<a class="card rv acc-ctl" href="#controller" aria-label="${L(["Open the full GT NX Controller page","افتح صفحة GT NX Controller الكاملة"])}"><div class="acc-ctl-img">${pad(260)}</div><div class="acc-ctl-tx"><span class="acc-ctl-tag">${L(["Full page · 8 how-to videos","صفحة كاملة · 8 فيديوهات شرح"])}</span><h3>${B(it[0])}</h3><p>${L(it[1])}</p><div class="kv"><span>${T("whoFor")}: ${L(it[2])}</span></div><span class="acc-ctl-go">${L(["Open the full page","افتح الصفحة الكاملة"])} ${ICON.arrow}</span></div></a>`}
 function accessories(){
-  return `<section class="hero"><div class="wrap"><h1 class="display">${T("accessories")}</h1><p class="lede">${L(["The easiest add-on: offer one accessory that fits the device.","أسهل إضافة للبيعة: اعرض إكسسوار واحد يناسب الجهاز."])}</p></div></section>
-  <div class="wrap">${ACC.map(g=>`<h2 class="grouptitle rv">${L(g.g)}</h2><div class="acc">${g.items.map(it=>it[0]==="GT NX Controller"?accCtl(it):`<article class="card rv">${accImg(it[0])}<h3>${B(it[0])}</h3><p>${L(it[1])}</p>${it[3]&&it[3].length?`<ul class="feats">${it[3].map(f=>`<li>${BX(L(f))}</li>`).join("")}</ul>`:""}${it[0]==="ZCLIP 2 (XE05)"?vids("zclip"):""}<div class="kv"><span>${T("whoFor")}: ${L(it[2])}</span></div></article>`).join("")}</div>`).join("")}
+  return `<section class="hero"><div class="wrap"><h1 class="display">${T("accessories")}</h1><p class="lede">${L(["The easiest add-on: offer one accessory that fits the device.","أسهل إضافة للبيعة: اعرض إكسسوار واحد يناسب الجهاز."])}</p><div class="row">${ACC.map((g,i)=>`<a class="btn quiet" href="#accessories" data-jump="acc-${i}">${L(g.g)}</a>`).join("")}</div></div></section>
+  <div class="wrap">${ACC.map((g,i)=>`<h2 class="grouptitle" id="acc-${i}">${L(g.g)}</h2><div class="acc">${g.items.map(it=>it[0]==="GT NX Controller"?accCtl(it):`<article class="card rv">${accImg(it[0])}<h3>${B(it[0])}</h3><p>${L(it[1])}</p>${it[3]&&it[3].length?`<ul class="feats">${it[3].map(f=>`<li>${BX(L(f))}</li>`).join("")}</ul>`:""}${it[0]==="ZCLIP 2 (XE05)"?vids("zclip"):""}<div class="kv"><span>${T("whoFor")}: ${L(it[2])}</span></div></article>`).join("")}</div>`).join("")}
   <div class="quote rv" style="margin-top:34px"><span class="k">${T("sayThis")}</span><p>${L(["«Since you're taking the GT 50 Pro, try the GT NX Controller with it. Real sticks and triggers make a big difference in shooters.»","«بما إنك أخذت GT 50 Pro، جرّب يد GT NX معه. العصي والأزرار تفرق كثير في ألعاب التصويب.»"])}</p></div></div>`;
 }
 
@@ -3053,7 +3107,7 @@ function reveal(){
   if(!io) io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   els.forEach(e=>io.observe(e));
 }
-const LV="12";
+const LV="13";
 function needLang(l,cb){if(["en","ar"].includes(l)||(window.IA_TR||{})[l]){cb();return}const sc=document.createElement("script");sc.src=`lang/${l}.js?v=${LV}`;sc.onerror=()=>cb();sc.onload=()=>{const z=(window.IA_TRZ||{})[l];if(typeof z!=="string"||!window.DecompressionStream){cb();return}const u=Uint8Array.from(atob(z),c=>c.charCodeAt(0));new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(t=>{window.IA_TR=window.IA_TR||{};window.IA_TR[l]=JSON.parse(t)}).catch(()=>{}).finally(()=>cb())};document.head.appendChild(sc)}
 function applyLang(l){S.lang=l;S.tl=l;document.documentElement.lang=HTML_LANG[l]||l;document.documentElement.dir=rtl()?"rtl":"ltr"}
 function setLang(l){
@@ -3070,7 +3124,7 @@ app.addEventListener("click",e=>{
   const pn=e.target.closest("[data-pn]");
   if(pn){const tr=pn.closest(".pitch").querySelector(".ptrack"),cs=[...tr.children];const i=Math.max(0,Math.min(cs.length-1,pitchIdx(tr)+(+pn.dataset.pn)));const c=cs[i],tb=tr.getBoundingClientRect(),cb=c.getBoundingClientRect();tr.scrollBy({left:(cb.left+cb.width/2)-(tb.left+tb.width/2),behavior:reduce()?"auto":"smooth"});setTimeout(()=>pitchDots(tr),350);return}
   const ca=e.target.closest("[data-cmpa]");
-  if(ca){S.cmp={a:ca.dataset.cmpa,b:0}}
+  if(ca){S.cmp={a:ca.dataset.cmpa,b:+ca.dataset.cmpb||0}}
   const sb=e.target.closest("[data-sw]");
   if(sb){const id=sb.dataset.sw,i=+sb.dataset.i,d=[...PHONES,...XPAD,...LAPTOPS].find(x=>x.id===id);if(!d)return;S.col[id]=i;const k=d.colors[i][2],c=CD[id+"-"+k],im=app.querySelector(`[data-hero="${id}"]`);
     if(im&&c){if(im.classList.contains("ph")){const h=+im.getAttribute("height");im.setAttribute("width",Math.round(h*c[0]/c[1]))}else{const w=+im.getAttribute("width");im.setAttribute("height",Math.round(w*c[1]/c[0]))}im.style.visibility="";im.src=`img/col-${id}-${k}.webp`;const st=im.closest(".p3d");if(st)st.style.setProperty("--m",`url('img/col-${id}-${k}.webp')`);if(im.animate&&!reduce())im.animate([{opacity:.25,transform:"scale(.96)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.2,.8,.2,1)"});im.alt=`${d.name} ${L(d.colors[i])}`}
@@ -3626,9 +3680,39 @@ function findObj(txt){const ts=[...new Set(toks(txt))];if(!ts.length)return [];
   const best=Math.max(0,...res.map(r=>r.s));if(best<2)return [];return res.filter(r=>r.s>=Math.max(1.8,best*.55)).sort((a,b)=>b.s-a.s).slice(0,8).map(r=>r.o)}
 const TOPICS=[["price",["It's expensive","غالي"],"غالي"],["battery",["Battery","البطارية"],"بطارية battery"],["camera",["Camera","الكاميرا"],"كاميرا camera"],["screen",["Screen","الشاشة"],"شاشة screen"],["samsung",["Samsung","سامسونج"],"سامسونج"],["honor",["Honor","هونر"],"هونر"],["xiaomi",["Xiaomi / Redmi","شاومي / ريدمي"],"شاومي"],["games",["Gaming","الألعاب"],"العاب يسخن"],["mem",["Memory","الذاكرة"],"تخزين"],["strong",["Durability","التحمّل"],"يتحمل"]];
 const objCard=o=>`<article class="card"><p class="say-d">${o.p?`<a href="#${o.p.id}">${B(o.p.name)}</a>`:L(["For any device","لأي جهاز"])}</p><p class="q">«${L(o.q).replace(/^«|»$/g,"")}»</p><span class="small">${T("youSay")}</span>${o.a.map((a,j)=>`<p class="ans">${mk(o===PRICE&&!j,L(a))}</p>`).join("")}${o.p?"":`<div class="row" style="justify-content:flex-start;margin-top:16px"><a class="btn" href="#compare">${L(["Open Compare","افتح المقارنة"])}</a></div>`}</article>`;
-function sayRes(){const q=(S.sayq||"").trim(),tp=TOPICS.find(t=>t[0]===S.sayt),list=q?findObj(q):tp?findObj(tp[2]):[];
+/* ---------- what customers say that isn't about one phone: putting the decision off, updates, and brands we only have in Compare ----------
+   These come first; the search above then runs on the rest of the sentence, so everything it found before is still there. */
+const SAYW=s=>" "+nrm(s).replace(/[\u4e00-\u9fff]+/g," $& ").replace(/[^\p{L}\p{M}\p{N}]+/gu," ").trim()+" ";
+/* words: whole words, with the letters that can come before a noun in Arabic. zh: no spaces between words, so any place will do */
+const SAYX=(words,zh)=>new RegExp(` (?:${words.map(nrm).join("|")})(?= )|${zh}`,"gu");
+const THINK=SAYX(["(?:(?:خلني|خليني|خلينا|ابي|ابغى|لازم|محتاج|محتاجة|عايز|عاوز) )?و?(?:ا|ب|با|بن|ن|ي|بي|ت|بت|ه|ح)فكر(?: (?:فيه|فيها|فيه شوي|بالموضوع|في الموضوع|شوي|شوية|أكثر|أول))*(?! (?:اخذ|باخذ|اشتري|بشتري|اشري|اجيب|اغير|ابدل|في|ب[^ ]+) )","(?:ال|لل)?تفكير","محتار[^ ]*","متردد[^ ]*",
+ "و?(?:ا|ب|با|ن|بن)شاور[^ ]*(?: (?:زوجتي|زوجي|أهلي|الأهل|أبوي|أمي|أخوي|المدام|البيت|أحد))?","(?:ا|ب|با)سأل (?:زوجتي|زوجي|أهلي|الأهل|أبوي|أمي|أخوي|المدام|أحد)","(?:ا|ب|با)ست(?:شير|خير)[^ ]*(?: (?:زوجتي|زوجي|أهلي))?",
+ "و?(?:ا|ب|با|ن|بن|را)?رجع (?:لك|لكم|عليك|بعدين|مرة ثانية|بكرة|بكرا|وقت ثاني)(?: بعدين)?","راجع لك","و?(?:ب|با)رجع","(?:ا|ب|با)مر عليك(?: بعدين)?","(?:ا|ب|با)جي(?:ك)? (?:بعدين|مرة ثانية|بكرة)",
+ "(?:مو|مش|مب) (?:الحين|الآن|اليوم|دلوقتي|متأكد|متأكدة|مستعجل)","(?:خلني |خليني )?(?:ا|ب|با)شوف (?:و(?:ا|ب)رجع|وأقرر|غيره|(?:باقي )?(?:ال)?محلات(?: ثانية)?|محل ثاني|السوق|برا)(?: لك)?","(?:ا|ب|با)لف (?:على|شوي|في)(?: (?:ال)?(?:محلات|سوق|مول))?","(?:لسه |للحين )?ما قررت","(?:ا|ب|با)قرر(?: بعدين)?",
+ "(?:i )?(?:(?:let me|need to|want to|have to|ll|will) )?think (?:about (?:it|this)|it over|more)","(?:i )?(?:let me|need to|want to|have to) think","thinking about it","(?:i )?(?:(?:ll|will|can) )?(?:come|be|get) back(?: to you)?(?: later)?","not (?:now|today|sure|yet)","(?:maybe|do it) later","another time","(?:ask|talk to|check with|discuss with) my [^ ]+","(?:just |only )?look(?:ing)? around","just looking","(?:(?:ll|will|can t) )?decide(?: later)?",
+ "सोच[^ ]*(?: (?:कर|के))?(?: (?:बताऊंगा|बताऊँगा|बताता))?","बाद में (?:आ|बता|देख)[^ ]*","(?:घर|पत्नी|परिवार) (?:पर|में|से) (?:पूछ|बात)[^ ]*","ভেবে(?: (?:দেখি|দেখব|দেখছি|জানাব))?","ভাব(?:ব|বো|তে|ছি)[^ ]*(?: হবে)?","চিন্তা(?: কর[^ ]*)?","পরে (?:আস|জানা)[^ ]*","سوچ[^ ]*(?: (?:کر|کے))?","بعد میں (?:آ|بتا|دیکھ)[^ ]*","مشور[^ ]*(?: کر[^ ]*)?"],"考虑|想想|想一想|再看看|回头再|下次再");
+const LATER=/^ (?:(?:خلها|خليها|لا|طيب) )?بعدين $|^ (?:i )?(?:think|later|back later) $/;
+const UPDS=SAYX(["(?:و?ال|لل|بال|و)?تحديث[^ ]*(?: (?:ال)?(?:أمان|نظام|أندرويد))?","ب?يتحدث","(?:ال)?محدث","(?:ال)?ابديت[^ ]*","اب ديت[^ ]*","(?:ال)?سوفت ?وير","(?:آخر )?اندرويد (?:(?:ال)?جديد|1[5-9])","آخر اندرويد","(?:ي|ال)?دعم[^ ]* (?:ل?ل?نظام|النظام|سنوات|سنين|كم سنة)","كم سنة (?:يدعم|دعم)[^ ]*",
+ "(?:(?:security|software|os|android|system) )?(?:updates?|patch(?:es)?)","updated","(?:os|android|system|software) (?:upgrades?|support)","(?:latest |new )?android(?: version| 1[5-9])","software","अपडेट[^ ]*","सॉफ्टवेयर","सॉफ़्टवेयर","আপডেট[^ ]*","সফটওয়্যার","সফ্টওয়্যার","اپ ?ڈیٹ[^ ]*","سافٹ ?ویئر"],"更新|升级|系统支持|安卓版本");
+const RVB=[["OPPO","oppo|reno|اوبو|رينو|ओप्पो|ओपो|অপো|ওপ্পো|اوپو|رینو"],["vivo","vivo|فيفو|ڤيفو|वीवो|विवो|ভিভো|ویوو"],["Motorola","motorola|moto|موتورولا|موتوريلا|موتو|मोटोरोला|मोटो|মটোরোলা|মোটোরোলা|موٹورولا|موٹو","摩托罗拉"],["Tecno","tecno|techno|pova|spark|camon|تكنو|تيكنو|بوفا|سبارك|كامون|टेक्नो|টেকনো|ٹیکنو","传音"],["Itel","itel|ايتل|आईटेल|आइटेल|আইটেল|آئی ٹیل|ایٹل"],["ZTE","zte|nubia|زد تي اي|زي تي اي|نوبيا|नूबिया|নুবিয়া|زیڈ ٹی ای|نوبیا","中兴|努比亚"]].map(([n,w,z])=>[n,SAYX(["(?:و?ال|و|لل|ل|ب|بال)?(?:"+w+")"],z||"$^")]);
+const RVA={"رينو":"reno","بوفا":"pova","سبارك":"spark","كامون":"camon","نوبيا":"nubia","ايدج":"edge","موتو":"moto"};
+/* small words left over in Hindi, Bangla and Urdu that would match any answer */
+const SAYF=new Set("है हैं हूं हूँ हो मुझे मैं में का की के को कर से पर गा गी घर हम वो यह ये कितने साल बताऊंगा बताऊँगा আমি আমাকে একটু হবে কত বছর এটা ہے ہیں ہوں ہو مجھے میں کا کی کے کو کر سے پر گا گی گھر ہم وہ یہ کتنے سال بتاؤں".split(" ").map(nrm));
+function sayMore(txt){let t=SAYW(txt);const o={think:false,upd:false,cmp:[]},cut=x=>{const n=t.replace(x," ");if(n===t)return false;t=n;return true},all=t.trim().split(" ").map(w=>RVA[w]||w);
+  if(LATER.test(t)){o.think=true;t=" "}else if(cut(THINK))o.think=true;
+  if(cut(UPDS))o.upd=true;
+  RVB.forEach(([n,x])=>{if(!cut(x))return;const z=n==="ZTE"?/^(ZTE|nubia)/:new RegExp("^"+n),l=[];PHONES.forEach(p=>(p.rivals||[]).forEach((r,i)=>{if(z.test(r.n)){const w=nrm(r.n).split(" ");l.push({p,r,i,s:all.filter(a=>w.slice(1).includes(a)||(/^\d+$/.test(a)&&w.some(v=>v===all[all.indexOf(a)-1]+a))).length})}}));
+    if(l.length)o.cmp.push([n==="ZTE"?"ZTE / nubia":n,l.sort((a,b)=>b.s-a.s)])});
+  o.rest=t.trim().split(" ").filter(w=>!SAYF.has(w)).join(" ");o.n=(o.think?1:0)+(o.upd?1:0)+o.cmp.reduce((s,c)=>s+c[1].length,0);return o}
+/* lecture 1 of the diploma, word for word */
+const thinkCard=()=>{const l=DIP.lec[0];return `<article class="card"><p class="say-d">${L(["For any device","لأي جهاز"])}</p><p class="q">«${L(["I need to think about it.","خلني أفكر."])}»</p><p class="ans">${L(l.tr)}</p><p class="ans">${L(l.steps.find(s=>s[0][0]==="Objections are symptoms")[1])}</p><div class="row say-go"><a class="btn" href="#skills/dip">${L(["Open the diploma","افتح الدبلومة"])}</a></div></article>`};
+/* phones whose update years are in the company's own infographics: 3 years of OS updates, 5 years of security patches */
+const UPDP=["noteedge","note60pro","note60ultra"];
+const updCard=()=>{const e=PHONES.find(p=>p.id==="noteedge");return `<article class="card"><p class="say-d">${UPDP.map(i=>`<a href="#${i}">${B(PHONES.find(p=>p.id===i).name)}</a>`).join(" · ")}</p><p class="q">«${L(["How long will it get updates?","كم سنة تجيه التحديثات؟"])}»</p><span class="small">${T("youSay")}</span><p class="ans">${L(e.scripts.find(s=>s.who[0]==="Keeps phones long").say)}</p><p class="say-u">${L(["For the other phones, the number of years isn't on the site yet, so don't promise the customer a number.","باقي الجوالات: عدد السنوات مو موجود في الموقع للحين، فلا توعد العميل برقم."])}</p></article>`};
+const cmpCard=([n,l])=>`<article class="card say-c"><p class="q">${B(n)}</p><p>${L(["Which of our phones is in front of the customer? Open its line to see how to win.","أي جوال من جوالاتنا قدام العميل؟ افتح سطره وشوف كيف تكسب."])}</p>${l.map((x,i)=>`<details${i?"":" open"}><summary><span>${B(x.p.name)} <small>${T("vs")}</small> ${B(x.r.n)}</span></summary><p class="ans">${L(x.r.win)}</p><a class="btn quiet" href="#compare" data-cmpa="${x.p.id}" data-cmpb="${x.i}">${L(["Open Compare","افتح المقارنة"])}</a></details>`).join("")}</article>`;
+function sayRes(){const q=(S.sayq||"").trim(),tp=TOPICS.find(t=>t[0]===S.sayt),m=q?sayMore(q):{n:0},list=q?findObj(m.n?m.rest:q):tp?findObj(tp[2]):[];
   if(!q&&!tp)return `<p class="mini" style="text-align:center">${F(["{0} ready answers, from every phone, tablet and laptop on the site.","{0} رد جاهز، من كل الجوالات والتابلتات واللابتوبات في الموقع."],objs().length)}</p>`;
-  if(list.length)return `<p class="small say-n" role="status">${F(["Closest answers: {0}","أقرب الردود: {0}"],list.length)}</p><div class="grid two">${list.map(objCard).join("")}</div>`;
+  if(list.length||m.n)return `<p class="small say-n" role="status">${F(["Closest answers: {0}","أقرب الردود: {0}"],list.length+m.n)}</p><div class="grid two">${m.n?(m.think?thinkCard():"")+(m.upd?updCard():"")+m.cmp.map(cmpCard).join(""):""}${list.map(objCard).join("")}</div>`;
   const k=SKILLS.find(x=>x.c[0]==="Objections"),ask=S.lang==="ar"?`عميل قال لي: «${q}»\nوش أفضل رد عليه؟`:`A customer told me: «${q}»\nWhat's the best answer?`;
   return `<div class="card say-none" role="status"><h3>${L(["No ready answer for this one yet","ما فيه رد جاهز لهذا للحين"])}</h3><p>${L(["Try fewer words, like «battery» or «camera». Or use the method that works for any objection:","جرّب كلمات أقل، مثل «بطارية» أو «كاميرا». أو استخدم الطريقة اللي تنفع مع أي اعتراض:"])}</p><p class="say-m"><b>${L(k.s)}</b></p><ul>${k.pts.map(p=>`<li>${L(p)}</li>`).join("")}</ul>
   <div class="row" style="justify-content:flex-start"><a class="btn quiet" href="https://wa.me/?text=${esc(encodeURIComponent(ask))}" target="_blank" rel="noopener">${L(["Ask the group on WhatsApp","اسأل الجروب على الواتساب"])}</a></div></div>`}
