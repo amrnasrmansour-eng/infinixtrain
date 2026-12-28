@@ -3108,7 +3108,7 @@ function reveal(){
   if(!io) io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   els.forEach(e=>io.observe(e));
 }
-const LV="13";
+const LV="14";
 function needLang(l,cb){if(["en","ar"].includes(l)||(window.IA_TR||{})[l]){cb();return}const sc=document.createElement("script");sc.src=`lang/${l}.js?v=${LV}`;sc.onerror=()=>cb();sc.onload=()=>{const z=(window.IA_TRZ||{})[l];if(typeof z!=="string"||!window.DecompressionStream){cb();return}const u=Uint8Array.from(atob(z),c=>c.charCodeAt(0));new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(t=>{window.IA_TR=window.IA_TR||{};window.IA_TR[l]=JSON.parse(t)}).catch(()=>{}).finally(()=>cb())};document.head.appendChild(sc)}
 function applyLang(l){S.lang=l;S.tl=l;document.documentElement.lang=HTML_LANG[l]||l;document.documentElement.dir=rtl()?"rtl":"ltr"}
 function setLang(l){
@@ -3697,14 +3697,25 @@ const UPDS=SAYX(["(?:و?ال|لل|بال|و)?تحديث[^ ]*(?: (?:ال)?(?:أم
  "(?:(?:security|software|os|android|system) )?(?:updates?|patch(?:es)?)","updated","(?:os|android|system|software) (?:upgrades?|support)","(?:latest |new )?android(?: version| 1[5-9])","software","अपडेट[^ ]*","सॉफ्टवेयर","सॉफ़्टवेयर","আপডেট[^ ]*","সফটওয়্যার","সফ্টওয়্যার","اپ ?ڈیٹ[^ ]*","سافٹ ?ویئر"],"更新|升级|系统支持|安卓版本");
 const RVB=[["OPPO","oppo|reno|اوبو|رينو|ओप्पो|ओपो|অপো|ওপ্পো|اوپو|رینو"],["vivo","vivo|فيفو|ڤيفو|वीवो|विवो|ভিভো|ویوو"],["Motorola","motorola|moto|موتورولا|موتوريلا|موتو|मोटोरोला|मोटो|মটোরোলা|মোটোরোলা|موٹورولا|موٹو","摩托罗拉"],["Tecno","tecno|techno|pova|spark|camon|تكنو|تيكنو|بوفا|سبارك|كامون|टेक्नो|টেকনো|ٹیکنو","传音"],["Itel","itel|ايتل|आईटेल|आइटेल|আইটেল|آئی ٹیل|ایٹل"],["ZTE","zte|nubia|زد تي اي|زي تي اي|نوبيا|नूबिया|নুবিয়া|زیڈ ٹی ای|نوبیا","中兴|努比亚"]].map(([n,w,z])=>[n,SAYX(["(?:و?ال|و|لل|ل|ب|بال)?(?:"+w+")"],z||"$^")]);
 const RVA={"رينو":"reno","بوفا":"pova","سبارك":"spark","كامون":"camon","نوبيا":"nubia","ايدج":"edge","موتو":"moto"};
+/* warranty and installments: the trainer's own words (28 Dec 2026). No numbers, banks or shops for installments */
+const WARR=SAYX(["(?:كم سنة |كم مدة |مدة )?(?:و?ال|لل|بال|و|ب)?ضمان[^ ]*(?: دولي)?","مضمون[^ ]*","(?:و?ال|لل|بال|و)?كفال[^ ]*","(?:مركز |مراكز )?(?:و?ال|لل|بال|و)?صيان[^ ]*","(?:مركز|مراكز) (?:ال)?خدمة","كارل ?كير","(?:ي|بي|ا|ب)?تصليح[^ ]*","(?:ي|بي)تصلح","(?:ا|ب|با|ن)صلح(?:ه|ها)","(?:لو |اذا )?(?:ي|بي)?خرب","(?:لو |اذا )?(?:ي|بي)?تعطل",
+ "(?:international )?(?:warranty|warranties|guarantee[^ ]*)","carl ?care","repairs?","service cent(?:er|re)","वारंटी","वारण्टी","वॉरंटी","गारंटी","मरम्मत","रिपेयर[^ ]*","सर्विस सेंटर","ওয়ারেন্টি[^ ]*","ওয়ারান্টি[^ ]*","গ্যারান্টি[^ ]*","মেরামত[^ ]*","সার্ভিস সেন্টার","وارنٹی","گارنٹی","مرمت","سروس س(?:ی)?نٹر"],"保修|质保|保固|维修|售后");
+const INST=SAYX(["(?:و?ال|لل|بال|و|ب)?تقسيط[^ ]*","(?:و?ال|لل|بال|و|ب)?(?:أقساط|قسط|اقساطه)","(?:ا|ب|با|ن|ت|ي)قسط[^ ]*","(?:على |ع )?دفعات","(?:ا|ب|با|ال)?دفع بعدين","(?:كم )?(?:شهريا|بالشهر|كل شهر)","تابي","تمارا",
+ "instal[^ ]*","monthly(?: payments?)?","pay later","emi","financ(?:e|ing)","tabby","tamara","किस्त[^ ]*","क़िस्त[^ ]*","ईएमआई","কিস্তি[^ ]*","ইএমআই","قسطوں","قسطیں","قسط"],"分期|月供");
+/* used phones: no answer, on his word */
+const USED=SAYX(["(?:ال)?(?:مستعمل|مستخدم)[^ ]*","used","second ?hand","पुराना","सेकंड हैंड","পুরনো","সেকেন্ড হ্যান্ড","پرانا"],"二手");
+const sayCard=(d,q,a)=>`<article class="card"><p class="say-d">${L(d)}</p><p class="q">«${L(q)}»</p><span class="small">${T("youSay")}</span><p class="ans">${L(a)}</p></article>`;
+const warrCard=()=>sayCard(["Every product: phones, tablets, laptops and accessories","كل المنتجات: جوالات وتابلت ولابتوب وإكسسوارات"],["How long is the warranty?","كم الضمان؟"],["Two years of Carlcare warranty. It's international: anywhere inside Saudi Arabia and outside it.","ضمان سنتين من كارل كير (Carlcare)، وهو ضمان دولي: في أي مكان داخل المملكة وخارجها."]);
+const instCard=()=>sayCard(["Installments","التقسيط"],["Can I pay in installments?","فيه تقسيط؟"],["Installments depend on the offers available.","التقسيط حسب العروض المتوفرة."]);
 /* small words left over in Hindi, Bangla and Urdu that would match any answer */
-const SAYF=new Set("है हैं हूं हूँ हो मुझे मैं में का की के को कर से पर गा गी घर हम वो यह ये कितने साल बताऊंगा बताऊँगा আমি আমাকে একটু হবে কত বছর এটা ہے ہیں ہوں ہو مجھے میں کا کی کے کو کر سے پر گا گی گھر ہم وہ یہ کتنے سال بتاؤں".split(" ").map(nrm));
-function sayMore(txt){let t=SAYW(txt);const o={think:false,upd:false,cmp:[]},cut=x=>{const n=t.replace(x," ");if(n===t)return false;t=n;return true},all=t.trim().split(" ").map(w=>RVA[w]||w);
+const SAYF=new Set("عليه عليها بدون مع معه معها فيه له لها كم وين اقدر أقدر نقدر ممكن يمديني ابي ابغى دولي سنتين سنة pay can i is there my for है हैं हूं हूँ हो मुझे मैं में का की के को कर से पर गा गी घर हम वो यह ये कितने साल बताऊंगा बताऊँगा আমি আমাকে একটু হবে কত বছর এটা ہے ہیں ہوں ہو مجھے میں کا کی کے کو کر سے پر گا گی گھر ہم وہ یہ کتنے سال بتاؤں".split(" ").map(nrm));
+function sayMore(txt){let t=SAYW(txt);const o={think:false,upd:false,war:false,ins:false,cmp:[]},cut=x=>{const n=t.replace(x," ");if(n===t)return false;t=n;return true},all=t.trim().split(" ").map(w=>RVA[w]||w);
+  if(cut(INST))o.ins=true;if(cut(WARR))o.war=!USED.test(t);
   if(LATER.test(t)){o.think=true;t=" "}else if(cut(THINK))o.think=true;
   if(cut(UPDS))o.upd=true;
   RVB.forEach(([n,x])=>{if(!cut(x))return;const z=n==="ZTE"?/^(ZTE|nubia)/:new RegExp("^"+n),l=[];PHONES.forEach(p=>(p.rivals||[]).forEach((r,i)=>{if(z.test(r.n)){const w=nrm(r.n).split(" ");l.push({p,r,i,s:all.filter(a=>w.slice(1).includes(a)||(/^\d+$/.test(a)&&w.some(v=>v===all[all.indexOf(a)-1]+a))).length})}}));
     if(l.length)o.cmp.push([n==="ZTE"?"ZTE / nubia":n,l.sort((a,b)=>b.s-a.s)])});
-  o.rest=t.trim().split(" ").filter(w=>!SAYF.has(w)).join(" ");o.n=(o.think?1:0)+(o.upd?1:0)+o.cmp.reduce((s,c)=>s+c[1].length,0);return o}
+  o.rest=t.trim().split(" ").filter(w=>!SAYF.has(w)).join(" ");o.n=(o.think?1:0)+(o.upd?1:0)+(o.war?1:0)+(o.ins?1:0)+o.cmp.reduce((s,c)=>s+c[1].length,0);return o}
 /* lecture 1 of the diploma, word for word */
 const thinkCard=()=>{const l=DIP.lec[0];return `<article class="card"><p class="say-d">${L(["For any device","لأي جهاز"])}</p><p class="q">«${L(["I need to think about it.","خلني أفكر."])}»</p><p class="ans">${L(l.tr)}</p><p class="ans">${L(l.steps.find(s=>s[0][0]==="Objections are symptoms")[1])}</p><div class="row say-go"><a class="btn" href="#skills/dip">${L(["Open the diploma","افتح الدبلومة"])}</a></div></article>`};
 /* phones whose update years are in the company's own infographics: 3 years of OS updates, 5 years of security patches */
@@ -3713,7 +3724,7 @@ const updCard=()=>{const e=PHONES.find(p=>p.id==="noteedge");return `<article cl
 const cmpCard=([n,l])=>`<article class="card say-c"><p class="q">${B(n)}</p><p>${L(["Which of our phones is in front of the customer? Open its line to see how to win.","أي جوال من جوالاتنا قدام العميل؟ افتح سطره وشوف كيف تكسب."])}</p>${l.map((x,i)=>`<details${i?"":" open"}><summary><span>${B(x.p.name)} <small>${T("vs")}</small> ${B(x.r.n)}</span></summary><p class="ans">${L(x.r.win)}</p><a class="btn quiet" href="#compare" data-cmpa="${x.p.id}" data-cmpb="${x.i}">${L(["Open Compare","افتح المقارنة"])}</a></details>`).join("")}</article>`;
 function sayRes(){const q=(S.sayq||"").trim(),tp=TOPICS.find(t=>t[0]===S.sayt),m=q?sayMore(q):{n:0},list=q?findObj(m.n?m.rest:q):tp?findObj(tp[2]):[];
   if(!q&&!tp)return `<p class="mini" style="text-align:center">${F(["{0} ready answers, from every phone, tablet and laptop on the site.","{0} رد جاهز، من كل الجوالات والتابلتات واللابتوبات في الموقع."],objs().length)}</p>`;
-  if(list.length||m.n)return `<p class="small say-n" role="status">${F(["Closest answers: {0}","أقرب الردود: {0}"],list.length+m.n)}</p><div class="grid two">${m.n?(m.think?thinkCard():"")+(m.upd?updCard():"")+m.cmp.map(cmpCard).join(""):""}${list.map(objCard).join("")}</div>`;
+  if(list.length||m.n)return `<p class="small say-n" role="status">${F(["Closest answers: {0}","أقرب الردود: {0}"],list.length+m.n)}</p><div class="grid two">${m.n&&list[0]===PRICE?objCard(list.shift()):""}${m.n?(m.war?warrCard():"")+(m.ins?instCard():"")+(m.think?thinkCard():"")+(m.upd?updCard():"")+m.cmp.map(cmpCard).join(""):""}${list.map(objCard).join("")}</div>`;
   const k=SKILLS.find(x=>x.c[0]==="Objections"),ask=S.lang==="ar"?`عميل قال لي: «${q}»\nوش أفضل رد عليه؟`:`A customer told me: «${q}»\nWhat's the best answer?`;
   return `<div class="card say-none" role="status"><h3>${L(["No ready answer for this one yet","ما فيه رد جاهز لهذا للحين"])}</h3><p>${L(["Try fewer words, like «battery» or «camera». Or use the method that works for any objection:","جرّب كلمات أقل، مثل «بطارية» أو «كاميرا». أو استخدم الطريقة اللي تنفع مع أي اعتراض:"])}</p><p class="say-m"><b>${L(k.s)}</b></p><ul>${k.pts.map(p=>`<li>${L(p)}</li>`).join("")}</ul>
   <div class="row" style="justify-content:flex-start"><a class="btn quiet" href="https://wa.me/?text=${esc(encodeURIComponent(ask))}" target="_blank" rel="noopener">${L(["Ask the group on WhatsApp","اسأل الجروب على الواتساب"])}</a></div></div>`}
