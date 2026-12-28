@@ -1273,6 +1273,10 @@ html:lang(hi) h1,html:lang(hi) h2,html:lang(hi) h3,html:lang(bn) h1,html:lang(bn
 .say-c summary small{font-weight:400;color:var(--text2);margin:0 2px}.say-c summary:after{content:"▾";flex:0 0 auto;color:var(--text2);transition:transform .2s}.say-c details[open] summary:after{transform:rotate(180deg)}
 .say-c summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}.say-c details .btn{margin:14px 0 18px}
 .grouptitle[id]{scroll-margin-top:calc(112px + env(safe-area-inset-top))}
+/* the win badge: the button that opens it again (the badge itself is in games/win.js) */
+.wbtn{display:inline-flex;align-items:center;gap:10px;min-height:56px;margin:12px auto 0;padding:4px 18px 4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:#23272e linear-gradient(160deg,#3b414b,#23272e);color:#f5f5f7;font:700 16px var(--font);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+[dir="rtl"] .wbtn{padding:4px 8px 4px 18px}.wbtn canvas,.wbtn i{width:48px;height:48px;flex:0 0 48px}.wbtn:active{transform:scale(.97)}.wbtn:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.wb-hint{margin-top:10px!important;font-size:15px;color:#ffd166!important;font-weight:600}
 /* weekly challenge, ranking, objection search, home-screen card */
 .h2s{padding:8px 0 26px}.h2g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .h2c{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:26px 24px}.h2c .pill-new{margin:0;background:var(--text);color:var(--bg)}.h2c p{font-size:17px}.h2c .go{margin-top:auto;padding-top:10px;font-size:16px}
@@ -3002,7 +3006,7 @@ function gameBody(){
   const G=S.game,hud=gameHud();
   if(G.done){
     const b={build:G.miss===0,thermal:G.peak<100,needs:G.cright===GAME.customers.length};
-    return hud+`<div class="g-hd"><h2>${L(["Round complete","انتهت الجولة"])}</h2>${gameSnd()}</div><p>${L(["Your total","مجموع نقاطك"])}: <b style="color:#fff">${B(G.score+" / 300")}</b></p><div class="badges">${GAME.badges.map(x=>`<div class="${b[x.id]?"on":""}"><b>${b[x.id]?"★ ":"☆ "}${L(x.n)}</b>${L(x.d)}</div>`).join("")}</div><button class="gbtn" type="button" data-g="replay">${L(["Play again","العب مرة ثانية"])}</button>`;
+    return hud+`<div class="g-hd"><h2>${L(["Round complete","انتهت الجولة"])}</h2>${gameSnd()}</div><p>${L(["Your total","مجموع نقاطك"])}: <b style="color:#fff">${B(G.score+" / 300")}</b></p>${G.wb=G.wb===undefined?wbWin("gt50pro",G.score,300):G.wb,wbLine("gt50pro",G.score,300)}<div class="badges">${GAME.badges.map(x=>`<div class="${b[x.id]?"on":""}"><b>${b[x.id]?"★ ":"☆ "}${L(x.n)}</b>${L(x.d)}</div>`).join("")}</div><button class="gbtn" type="button" data-g="replay">${L(["Play again","العب مرة ثانية"])}</button>`;
   }
   if(G.stage===1){
     const all=GAME.parts.every(p=>G.placed[p.id]);
@@ -3040,7 +3044,7 @@ function gameAct(a){
   else if(a==="stage3"){G.stage=3;snd("charge")}
   else if(a.startsWith("c:")){const i=+a.slice(2),c=GAME.customers[G.ci];G.cp=i;if(i===c.a){G.score+=25;G.cright++}snd(i===c.a?"right":"wrong")}
   else if(a==="cnext"){G.ci++;G.cp=null;if(G.ci>=GAME.customers.length){G.done=true;const best=+(store.get("ia-best")||0);if(G.score>best)store.set("ia-best",String(G.score))}snd(G.done?"power":"next")}
-  const el=$("#game"); if(el){g3stop(); el.innerHTML=gameBody(); g3start()}
+  const el=$("#game"); if(el){g3stop(); el.innerHTML=gameBody(); g3start();if(G.done&&G.wb&&a==="cnext")wbOpen("gt50pro",null,700)}
 }
 /* ---------- 3D assembly for stage 1 (files in gt3d/). If it cannot run, G3.off brings back the simple stage above. ---------- */
 const G3={api:null,n:0,off:false,NEW:null,snd:null};
@@ -3108,7 +3112,7 @@ function reveal(){
   if(!io) io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   els.forEach(e=>io.observe(e));
 }
-const LV="14";
+const LV="15";
 function needLang(l,cb){if(["en","ar"].includes(l)||(window.IA_TR||{})[l]){cb();return}const sc=document.createElement("script");sc.src=`lang/${l}.js?v=${LV}`;sc.onerror=()=>cb();sc.onload=()=>{const z=(window.IA_TRZ||{})[l];if(typeof z!=="string"||!window.DecompressionStream){cb();return}const u=Uint8Array.from(atob(z),c=>c.charCodeAt(0));new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(t=>{window.IA_TR=window.IA_TR||{};window.IA_TR[l]=JSON.parse(t)}).catch(()=>{}).finally(()=>cb())};document.head.appendChild(sc)}
 function applyLang(l){S.lang=l;S.tl=l;document.documentElement.lang=HTML_LANG[l]||l;document.documentElement.dir=rtl()?"rtl":"ltr"}
 function setLang(l){
@@ -3608,9 +3612,9 @@ function waText(){const C=S.ch,m=myStore(),s=(chLog()[C.n]||{}).s||0,a=S.lang===
 const waHref=()=>"https://wa.me/?text="+encodeURIComponent(waText());
 function chDone(){const C=S.ch,g=chLog()[C.n]||{s:C.score},k=streak(C.n),pr=C.prac;
   const line=x=>x===5?T("perfect"):x>=3?L(["Strong. One more look at the ones you missed.","قوي. راجع بس اللي فاتك."]):L(["A good start. Review the phone pages, then practice again.","بداية طيبة. راجع صفحات الجوالات وجرّب جولة تدريب."]);
-  return `<div class="quiz result ch-res"${C.score>=4?" data-win":""}>${pr?`<p class="small">${L(["Practice round","جولة تدريب"])}</p>${ring(C.score,5,0,C.score+" / 5","big")}<p class="lede" style="margin-top:6px">${F(["Your result this week stays {0} of 5.","نتيجتك هذا الأسبوع تبقى {0} من 5."],g.s)}</p>`
+  return `<div class="quiz result ch-res"${C.score>=4&&pr?" data-win":""}>${pr?`<p class="small">${L(["Practice round","جولة تدريب"])}</p>${ring(C.score,5,0,C.score+" / 5","big")}<p class="lede" style="margin-top:6px">${F(["Your result this week stays {0} of 5.","نتيجتك هذا الأسبوع تبقى {0} من 5."],g.s)}</p>`
     :`<p class="small">${L(["Your result this week","نتيجتك هذا الأسبوع"])}</p>${ring(g.s,5,0,g.s+" / 5","big")}<p class="ch-stars" aria-hidden="true">${stars(g.s)}</p><p class="lede" style="margin-top:6px">${line(g.s)}</p>`}
-  ${k>1?`<p class="ch-streak">${F(["Weeks in a row: {0}. Keep it going.","أسابيع ورا بعض: {0}. كمّل."],k)}</p>`:""}</div>
+  ${k>1?`<p class="ch-streak">${F(["Weeks in a row: {0}. Keep it going.","أسابيع ورا بعض: {0}. كمّل."],k)}</p>`:""}${pr?"":`<div>${wbBtn("week")}</div>`}</div>
   <div class="card ch-send" id="chsend">${sendBox()}</div>
   <p class="mini" style="text-align:center">${L(["New questions every Sunday.","أسئلة جديدة كل يوم أحد."])} <button class="lnk" type="button" data-ch="again">${L(["Practice again","جولة تدريب ثانية"])}</button></p>`}
 function sendBox(){const m=myStore(),g=chLog()[S.ch.n]||{};
@@ -3755,7 +3759,7 @@ app.addEventListener("click",e=>{const t=e.target.closest?e.target:null;if(!t)re
   if(c){const v=c.dataset.ch,C=chState(),box=$("#ch");
     if(v==="rank"){if(stOk())sendScore(C.n);return}
     if(v==="again"){S.ch={n:weekN(),i:0,score:0,picked:null,done:false,prac:true,ord:null}}
-    else if(v==="next"){if(C.picked===null)return;C.i++;C.picked=null;C.ord=null;if(C.i>=5)chFinish()}
+    else if(v==="next"){if(C.picked===null)return;C.i++;C.picked=null;C.ord=null;if(C.i>=5){chFinish();if(!C.prac)wbOpen("week",null,450)}}
     else if(C.picked===null&&!C.done){C.picked=+v;if(C.picked===weekQs(C.n)[C.i].q.a)C.score++;if(!C.prac)jset("ia-chp",{n:C.n,i:C.i+1,s:C.score})}
     if(box){box.innerHTML=chBox();if(v==="next"||v==="again"){const y=box.getBoundingClientRect().top;if(y<100||v==="again")window.scrollTo(0,Math.max(0,window.scrollY+y-120))}
       const f=box.querySelector(v==="next"||v==="again"?".title,.big":'[data-ch="next"]');if(f){if(!f.matches("button"))f.tabIndex=-1;f.focus({preventScroll:v==="next"||v==="again"})}}return}
@@ -3801,10 +3805,10 @@ function play(){
 const GM={n:0,run:null};
 function gmStop(){GM.n++;if(GM.run){GM.run.stop();GM.run=null}}
 async function gmStart(){const el=$("#gm");if(!el)return;const my=GM.n,g=gmOf(el.dataset.gm);
-  try{const m=await import("./games/games.js?v=3"+(GM.bad?"&r="+GM.bad:""));if(my!==GM.n||!document.contains(el))return;
+  try{const m=await import("./games/games.js?v=4"+(GM.bad?"&r="+GM.bad:""));if(my!==GM.n||!document.contains(el))return;
     GM.run=m.mount(el,g,{L,F,B,T,S,store,rtl,reduce,phone:PHONES.find(p=>p.id===g.id),stars:gmStars,
       next:GMS[(GMS.indexOf(g)+1)%GMS.length],
-      save(p,s){const l=gmLog(),o=l[g.id];const best=!o||p>o.p;if(best)l[g.id]={p,s:Math.max(s,o?o.s:0)};jset("ia-gm",l);return {best:best&&!!o,top:l[g.id].p}}})}
+      save(p,s){const l=gmLog(),o=l[g.id];const best=!o||p>o.p;if(best)l[g.id]={p,s:Math.max(s,o?o.s:0)};jset("ia-gm",l);return {best:best&&!!o,top:l[g.id].p}},win:{line:p=>wbLine(g.id,p,100),won:p=>wbWin(g.id,p,100),open:tone=>wbOpen(g.id,tone,450)}});wbMod().catch(()=>{})}
   catch(e){GM.bad=(GM.bad||0)+1;console.warn("game off:",e);if(my===GM.n&&document.contains(el))el.innerHTML=`<p class="gm-load">${L(["The game didn't open. Check your connection and try again.","ما فتحت اللعبة. تأكد من النت وجرّب مرة ثانية."])}</p><button class="gbtn" type="button" data-gmre>${L(["Try again","جرّب مرة ثانية"])}</button>`}}
 app.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-gmre]")){gmStop();gmStart()}});
 
@@ -3860,6 +3864,29 @@ try{(function(){
     if(b.matches(".opt")&&!b.dataset.dq&&!app.querySelector(".opt.wrong")){const r=app.querySelector(".opt.right");if(r)party(r)}});
   addEventListener("hashchange",()=>{if(stopCf)stopCf()});
 })()}catch(e){console.warn("motion off:",e)}
+
+/* ================= the win badge: opens after a game at 65 of 100 (silver) or 90 (gold), and when the week's challenge is finished =================
+   It opens again for the same game only when silver turns to gold. Saved on this phone only. The badge and its picture are made in games/win.js. If that file is missing, the results stay as they are. */
+const WB={m:null};
+const wbMod=()=>WB.m||(WB.m=import("./games/win.js?v=1").catch(e=>{WB.m=null;throw e}));
+const wbLvl=(p,max)=>p>=max*.9?2:p>=max*.65?1:0,wbLog=()=>jget("ia-win",{});
+/* enamel: the colour of the game, except where gold would vanish on it */
+const WBC={hot70:"#1f78ad",note60pro:"#363b55",smart20hd:"#c4460f"};
+const wbIso=v=>"\u2068"+v+"\u2069";
+function wbWords(){return {send:L(["Send the badge picture","أرسل صورة الوسام"]),go:L(["Continue","كمّل"]),turn:L(["Turn it with your finger","حرّكه بأصبعك"]),hold:L(["Press and hold the picture and save it, then send it to the group.","اضغط مطوّلاً على الصورة واحفظها، وبعدها أرسلها للجروب."]),save:L(["Save the picture","احفظ الصورة"])}}
+/* what the badge of a game, or of this week, says now */
+function wbData(id){const base={words:wbWords(),rtl:rtl(),calm:reduce(),font:getComputedStyle(document.body).fontFamily};
+  if(id==="week"){const n=weekN(),g=chLog()[n];if(!g)return null;const k=streak(n);
+    return {...base,kind:"week",id,gold:g.s>=4,color:"#0a84ff",stars:g.s,title:L(["You finished the weekly challenge","خلّصت تحدي الأسبوع"]),cardTitle:T("chal"),sub:F(["{0} of 5","{0} من 5"],g.s)+" · "+wbIso(weekName(n,S.tl)),note:k>1?F(["Weeks in a row: {0}","أسابيع ورا بعض: {0}"],k):""}}
+  const g=gmOf(id),gt=id==="gt50pro",max=gt?300:100,lv=wbLog()[id];if(!g||!lv)return null;const p=gt?+(store.get("ia-best")||0):(gmLog()[id]||{}).p||0,name=L(g.n);
+  return {...base,kind:"game",id,gold:lv===2,color:WBC[id]||g.c,stars:lv+1,title:F(["You won the “{0}” badge","كسبت وسام «{0}»"],name),cardTitle:F(["“{0}” badge","وسام «{0}»"],name),sub:[wbIso(PHONES.find(x=>x.id===id).name),wbIso(p+" / "+max),L(lv===2?["Gold","ذهبي"]:["Silver","فضي"])].join(" · "),note:""}}
+function wbOpen(id,tone,wait){const o=wbData(id);if(!o)return;const at=location.hash,t=Date.now();o.tone=tone;
+  wbMod().then(m=>setTimeout(()=>{if(location.hash===at)m.open(o)},Math.max(0,(wait||0)-(Date.now()-t)))).catch(e=>console.warn("badge off:",e))}
+/* p points of max: keeps the level and says whether the badge should open now */
+function wbWin(id,p,max){const lv=wbLvl(p,max),l=wbLog();if(lv<=(l[id]||0))return false;l[id]=lv;jset("ia-win",l);return true}
+function wbLine(id,p,max){const lv=wbLvl(p,max),h=lv<2&&(wbLog()[id]||0)<2?`<p class="wb-hint">${lv<1&&!wbLog()[id]?F(["{0} points earn you the silver badge.","{0} نقطة تعطيك الوسام الفضي."],Math.round(max*.65)):F(["{0} points earn you the gold badge.","{0} نقطة تعطيك الوسام الذهبي."],max*.9)}</p>`:"";return h+(wbLog()[id]?wbBtn(id):"")}
+function wbBtn(id){setTimeout(()=>{const o=wbData(id),i=document.querySelector(`[data-wb="${id}"] i`);if(o&&i)wbMod().then(m=>i.isConnected&&i.replaceWith(m.still(o,144))).catch(()=>{})},60);return `<button type="button" class="wbtn" data-wb="${id}"><i aria-hidden="true"></i>${L(["See my badge","شوف وسامي"])}</button>`}
+app.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wb]");if(b)wbOpen(b.dataset.wb)});
 
 /* config.js is read after the page is up, so a missing or slow file never holds the site back */
 (function(){const s=document.createElement("script");s.src="config.js?d="+Math.floor(Date.now()/36e5);s.onload=()=>{Object.assign(CFG,window.IA_CONFIG||{});if(!online())return;resend();if(curRoute){foot();if(curRoute==="challenge")route()}};document.head.appendChild(s)})();

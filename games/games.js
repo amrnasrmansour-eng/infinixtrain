@@ -90,11 +90,11 @@ export function mount(el,g,c){
   function ask(){wipe();cancelAnimationFrame(raf);last=0;raf=requestAnimationFrame(frame);ord=mix(info.o.map((_,i)=>i));got=null;drawAsk();toTop();focus($("h2"))}
   function drawAsk(){el.innerHTML=`<p class="gm-dev">${L(TX.ask)}</p><h2>${L(info.q)}</h2><div class="gopts">${ord.map(i=>`<button class="gopt ${got===null?"":i===info.a?"right":i===got?"wrong":""}" type="button" data-o="${i}" ${got===null?"":"disabled"}>${L(info.o[i])}</button>`).join("")}</div>
     ${got===null?"":`<div class="gfb" role="status"><b>${L(got===info.a?TX.right:TX.wrong)}</b> ${L(info.why)}</div><button class="gbtn" type="button" data-a="end">${L(TX.see)}</button>`}`}
-  function result(){wipe();const p=Math.round(score)+(got===info.a?20:0),s=p>=90?3:p>=65?2:1,r=c.save(p,s);
-    el.innerHTML=`<div class="gm-res"><p class="gm-dev">${B(c.phone.name)} · ${L(g.n)}</p>${c.stars(s)}<p class="gm-big">${B(p)}<small> / ${B(100)}</small></p><p class="gm-top1">${r.best?L(TX.best):F(TX.top,r.top)}</p></div>
+  function result(){wipe();const p=Math.round(score)+(got===info.a?20:0),s=p>=90?3:p>=65?2:1,r=c.save(p,s),w=c.win&&c.win.won(p);
+    el.innerHTML=`<div class="gm-res"><p class="gm-dev">${B(c.phone.name)} · ${L(g.n)}</p>${c.stars(s)}<p class="gm-big">${B(p)}<small> / ${B(100)}</small></p><p class="gm-top1">${r.best?L(TX.best):F(TX.top,r.top)}</p>${c.win?c.win.line(p):""}</div>
     <div class="gm-say"><b>${L(TX.line)}</b><p>«${L(info.say)}»</p></div>${info.tip?`<div class="gm-tip"><b>${L(TX.know)}</b>${info.tip.map(t=>`<p>${L(t)}</p>`).join("")}</div>`:""}
     <div class="gm-btns"><button class="gbtn" type="button" data-a="start">${L(TX.again)}</button><a class="gbtn ghost" href="#play/${c.next.id}">${F(TX.next,L(c.next.n))}</a><a class="gbtn ghost" href="#${g.id}">${F(TX.page,B(c.phone.name))}</a></div>`;
-    toTop();focus($(".gm-big"));if(s>1)good()}
+    toTop();focus($(".gm-big"));if(w)c.win.open(tone);else if(s>1)good()}
   const click=e=>{const b=e.target.closest("[data-a],[data-o]");if(!b||!el.contains(b)||b.disabled)return;const a=b.dataset.a;wake();
     if(b.dataset.o!==undefined){got=+b.dataset.o;got===info.a?good():bad();drawAsk();focus($('[data-a="end"]'));return}
     if(a==="snd"){snd=!snd;c.store.set("ia-snd2",snd?"1":"0");wake();b.outerHTML=sndBtn();focus($('[data-a="snd"]'));tone(660,.18)}
