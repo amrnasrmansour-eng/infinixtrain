@@ -175,6 +175,7 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.022em;line-height:1.08}
 /* sections */
 main{min-height:70vh}
 .view{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.view.still{animation:none}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero{text-align:center;padding:64px 0 40px}
 .eyebrow{color:var(--accent);font-weight:600;font-size:17px;margin-bottom:10px}
@@ -3038,7 +3039,8 @@ function route(){
   if(missN&&!["en","ar"].includes(S.lang)){const nm=(LANGS.find(x=>x[0]===S.lang)||[])[1];note=`<p class="fbnote" lang="${HTML_LANG[S.lang]||S.lang}" dir="${rtl()?"rtl":"ltr"}">${F(["This page isn't ready in {0} yet, so it's showing in English.","هذه الصفحة غير جاهزة بـ{0} بعد، فهي معروضة بالإنجليزي."],nm)}</p>`;S.tl="en";S.fb=true;eager=4;html=render()}
   IA_SOFT(!!p);
   g3stop();g3mute();gmStop();
-  app.innerHTML=`<div class="view"${S.fb?' lang="en" dir="ltr"':''}>${note}${html}</div>`;
+  const again=changed&&PLACE.back;if(again)html=PLACE.ready(html);
+  app.innerHTML=`<div class="view${again?" still":""}"${S.fb?' lang="en" dir="ltr"':''}>${note}${html}</div>`;
   if(changed&&!PLACE.set()){window.scrollTo({top:0,behavior:"instant"});const cc=r==="accessories"&&prevR==="controller"&&app.querySelector(".acc-ctl");if(cc){cc.classList.add("in");cc.scrollIntoView({block:"center"})}}
   reveal();PLACE.fold();
   if(r==="play"){if($("#game"))g3sound();g3start();gmStart()}
@@ -3092,27 +3094,37 @@ app.addEventListener("click",e=>{
   const j=e.target.closest("[data-jump]");
   if(j){e.preventDefault();const t=document.getElementById(j.dataset.jump);if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});return}
 });
-addEventListener("hashchange",()=>{PLACE.arrive();route()});
 /* ================= the back button returns to the same place ================= */
 /* Every page visit gets a number in the browser's own history. Leaving a page notes its scroll, its tab and its open cards under that number;
-   only going back or forward to it reads them again. A new visit starts at the top, as before. Kept in memory only. */
-const PLACE={m:{},u:{},k:"",n:0,back:null,from:""};
+   only going back or forward to it reads them again. A new visit starts at the top, as before. Kept in this tab only.
+   The browser's own scroll restoring stays on: with it off, Safari shows an empty screen while a finger swipes back. */
+const PLACE={m:{},u:{},k:"",n:0,y:0,back:null,from:""};
 {
-  const hs=()=>{try{return history.state||{}}catch(e){return {}}},manual=v=>{try{history.scrollRestoration=v}catch(e){}};
-  const stamp=from=>{PLACE.k=Date.now().toString(36)+"-"+(++PLACE.n);PLACE.from=from||"";try{history.replaceState({...hs(),iak:PLACE.k,iaf:PLACE.from},"")}catch(e){}};
-  let want=null;
-  PLACE.leave=()=>{PLACE.m[PLACE.k]=PLACE.u[PLACE.h]={y:scrollY,t:S.tab,o:[...app.querySelectorAll("details")].map(d=>d.open)}};
+  const SK="ia-place",hs=()=>{try{return history.state||{}}catch(e){return {}}},auto=()=>{try{history.scrollRestoration="auto"}catch(e){}},hash=()=>location.hash||"#home";
+  const mark=()=>{try{history.replaceState({...hs(),iak:PLACE.k,iaf:PLACE.from},"")}catch(e){}},stamp=from=>{PLACE.k=Date.now().toString(36)+"-"+(++PLACE.n);PLACE.from=from||"";mark()};
+  try{PLACE.m=JSON.parse(sessionStorage.getItem(SK))||{}}catch(e){}
+  let want=null,goal=null;const held=[]; /* the photos of the last pages stay in memory, so they are there at once on the way back */
+  /* the place is noted while the page is still the one on screen: by the time the address changes, the browser may have scrolled already */
+  const note=()=>{if(hash()===PLACE.h)PLACE.y=Math.max(0,scrollY)};
+  addEventListener("scroll",note,{passive:true});document.addEventListener("click",note,true);
+  PLACE.leave=()=>{if(held.push([...app.querySelectorAll("img")])>3)held.shift();PLACE.m[PLACE.k]=PLACE.u[PLACE.h]={y:PLACE.y,t:S.tab,o:[...app.querySelectorAll("details")].map(d=>d.open)};try{sessionStorage.setItem(SK,JSON.stringify(PLACE.m))}catch(e){}};
   /* called on every change of address, before the page is drawn */
-  PLACE.arrive=()=>{PLACE.leave();const old=PLACE.h,st=hs(),rec=want||PLACE.m[st.iak]||null;PLACE.h=location.hash||"#home";
+  PLACE.arrive=()=>{PLACE.leave();const old=PLACE.h,st=hs(),rec=want||PLACE.m[st.iak]||null;PLACE.h=hash();
     if(st.iak&&!want){PLACE.k=st.iak;PLACE.from=st.iaf||""}else stamp(old);
-    want=null;PLACE.back=rec;S.tab=rec?rec.t:"specs";manual("manual")};
+    want=null;PLACE.back=rec;S.tab=rec?rec.t:"specs";auto()};
   /* called once the page is drawn */
   PLACE.set=()=>{const r=PLACE.back;PLACE.back=null;if(!r)return false;
     app.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));const d=app.querySelectorAll("details");if(r.o.length===d.length)d.forEach((e,i)=>{if(e.open!==r.o[i])e.open=r.o[i]});
     scrollTo({top:r.y,behavior:"instant"});return true};
-  PLACE.h=location.hash||"#home";if(hs().iak){PLACE.k=hs().iak;PLACE.from=hs().iaf||""}else stamp("");
-  addEventListener("load",()=>setTimeout(()=>manual("manual"),0));
-  addEventListener("pagehide",()=>manual("auto"));addEventListener("pageshow",e=>{if(e.persisted)manual("manual")}); /* a reload keeps its place the way the browser does it */
+  PLACE.ready=h=>{const got=new Set(held.flat().filter(i=>i.complete&&i.naturalWidth).map(i=>i.getAttribute("src")));
+    return h.replaceAll('decoding="async"','decoding="sync"').replace(/<img [^>]*src="([^"]+)"[^>]*>/g,(t,u)=>got.has(u)?t.replace('loading="lazy"','loading="eager"'):t)};
+  /* going back or forward, popstate comes with the change itself and hashchange a moment later: draw at the first, and at the second put right what the browser scrolled in between. A new visit is drawn at hashchange, as before */
+  const turn=()=>{if(hash()===PLACE.h){const k=hs().iak;if(!k)mark();else if(k!==PLACE.k){PLACE.leave();PLACE.k=k;PLACE.from=hs().iaf||""}return}
+    PLACE.arrive();route();goal=PLACE.y=scrollY};
+  addEventListener("popstate",()=>{if(hs().iak||hash()===PLACE.h)turn()});
+  addEventListener("hashchange",()=>{turn();if(goal!==null&&Math.abs(scrollY-goal)>1)scrollTo({top:goal,behavior:"instant"});goal=null});
+  addEventListener("pagehide",()=>{note();PLACE.leave()});
+  PLACE.h=hash();auto();if(hs().iak){PLACE.k=hs().iak;PLACE.from=hs().iaf||""}else stamp("");
   /* the "back to phones" button on a page is the same step back when that is where they came from */
   app.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest(".crumbs a");if(!a||e.metaKey||e.ctrlKey||PLACE.from!==a.getAttribute("href"))return;
     const prev=PLACE.u[PLACE.from];e.preventDefault();const h=PLACE.h;history.back();
