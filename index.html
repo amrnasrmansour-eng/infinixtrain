@@ -1397,6 +1397,88 @@ html:lang(hi) h1,html:lang(hi) h2,html:lang(hi) h3,html:lang(bn) h1,html:lang(bn
 /* 2 celebration */
 .fx-cf{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
 </style>
+<style>
+/* Soft raised controls for a phone page. Raised = can be pressed, pressed-in = trough,
+   solid dark pill = chosen. Cards stay flat. On only while <html> has the class "soft". */
+html.soft{
+  --bg:#e9ecf1; --bg2:#e3e7ed; --surface:#f8f9fb; --surface2:#e9ecf1;
+  --text:#17181b; --text2:#4b4f58; --text3:#565a64; --line:rgba(30,40,60,.13); --accent:#005fc4;
+  --nav:rgba(233,236,241,.82); --shadow:0 0 0 1px rgba(30,40,60,.05),0 8px 24px rgba(60,75,105,.10);
+  --k1:#f7f9fc; --k2:#e4e8ef; --kp:#d5dbe5; --edge:rgba(40,52,78,.16); --hi:#fff; --lo:rgba(92,108,140,.38);
+  --well:#dce1e9; --b1:#0b72e2; --b2:#0059b8; --bp:#004c9e;
+}
+@media (prefers-color-scheme:dark){html.soft:not([data-theme="light"]){
+  --bg:#17191d; --bg2:#121417; --surface:#212429; --surface2:#2b2f35;
+  --text:#f5f5f7; --text2:#b9bdc6; --text3:#a6abb5; --line:rgba(255,255,255,.12); --accent:#6db5ff;
+  --nav:rgba(23,25,29,.82); --shadow:0 0 0 1px rgba(255,255,255,.05),0 10px 24px rgba(0,0,0,.28);
+  --k1:#343941; --k2:#25292f; --kp:#121417; --edge:rgba(255,255,255,.17); --hi:rgba(255,255,255,.09); --lo:rgba(0,0,0,.62);
+  --well:#0f1114; --b1:#0b72e2; --b2:#0059b8; --bp:#004c9e;
+}}
+html.soft[data-theme="dark"],html.soft #app .phero.darkhero{
+  --bg:#17191d; --bg2:#121417; --surface:#212429; --surface2:#2b2f35;
+  --text:#f5f5f7; --text2:#b9bdc6; --text3:#a6abb5; --line:rgba(255,255,255,.12); --accent:#6db5ff;
+  --nav:rgba(23,25,29,.82); --shadow:0 0 0 1px rgba(255,255,255,.05),0 10px 24px rgba(0,0,0,.28);
+  --k1:#343941; --k2:#25292f; --kp:#121417; --edge:rgba(255,255,255,.17); --hi:rgba(255,255,255,.09); --lo:rgba(0,0,0,.62);
+  --well:#0f1114; --b1:#0b72e2; --b2:#0059b8; --bp:#004c9e;
+}
+/* dark: the beige glow behind small text is toned down so the text stays readable */
+@media (prefers-color-scheme:dark){
+html.soft:not([data-theme="light"]) #app .phero:not(.darkhero){background:radial-gradient(110% 80% at 50% 0%,color-mix(in srgb,var(--c1) 13%,transparent),transparent 72%)}
+html.soft:not([data-theme="light"]) #app .ok{color:#17181b}
+}
+html.soft[data-theme="dark"] #app .phero:not(.darkhero){background:radial-gradient(110% 80% at 50% 0%,color-mix(in srgb,var(--c1) 13%,transparent),transparent 72%)}
+html.soft[data-theme="dark"] #app .ok{color:#17181b}
+/* raised */
+html.soft #app :is(.crumbs a,.chip.sw,.btn,.pnav .ctl,.opt){
+  color:var(--text); border:1px solid var(--edge); background:var(--k2) linear-gradient(160deg,var(--k1),var(--k2));
+  box-shadow:-5px -5px 11px var(--hi),5px 7px 14px var(--lo),inset 0 1px 0 var(--hi);
+  transition:box-shadow .16s ease,transform .16s ease,background-color .16s ease,color .2s ease .1s;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation; -webkit-user-select:none; user-select:none
+}
+/* pressed: darker, smaller and sunk, so it does not rest on the shadow alone */
+html.soft #app :is(.crumbs a,.chip.sw,.btn,.pnav .ctl,.opt:not([disabled])):active{
+  background:var(--kp); transform:scale(.965); box-shadow:inset 3px 4px 8px var(--lo),inset -2px -2px 5px var(--hi)
+}
+html.soft #app .crumbs a{padding:0 16px 0 12px; border-radius:999px; font-weight:600}
+html.soft[dir="rtl"] #app .crumbs a{padding:0 12px 0 16px}
+html.soft #app .btn{min-height:52px; padding:0 26px; font-size:17px}
+html.soft #app .row{gap:16px}
+html.soft #app .btn:not(.quiet):not(.ghost){color:#fff; border-color:var(--b2); background:var(--b2) linear-gradient(175deg,var(--b1),var(--b2));
+  box-shadow:-5px -5px 11px var(--hi),5px 8px 16px rgba(0,72,155,.40),inset 0 1px 0 rgba(255,255,255,.32)}
+html.soft #app .btn:not(.quiet):not(.ghost):active{background:var(--bp); box-shadow:inset 3px 4px 9px rgba(0,20,60,.55)}
+html.soft #app .pnav .ctl{width:52px; height:52px; padding:0; font-size:26px}
+html.soft #app .opts{gap:14px}
+html.soft #app .opt{min-height:56px; font-weight:600; border-radius:18px}
+html.soft #app .opt[disabled]{box-shadow:none; background:var(--surface)}
+html.soft #app .opt.right{border:2px solid var(--good); background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+html.soft #app .opt.wrong{border:2px solid var(--bad); background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+/* colours: the chosen one is a solid pill that slides from the last choice */
+html.soft #app .phero .colors{gap:12px 11px; isolation:isolate}
+html.soft #app .chip.sw{position:relative; min-height:44px; padding:0 15px; font-size:14px; font-weight:600; border-radius:999px}
+html.soft #app .chip.sw i{width:18px; height:18px; box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px rgba(20,28,45,.42)}
+html.soft #app .chip.sw[aria-pressed="true"],html.soft #app .seg button[aria-selected="true"]{color:var(--bg); background:none; border-color:transparent; box-shadow:none; transform:none}
+html.soft #app .chip.sw[aria-pressed="true"]::before,html.soft #app .seg button[aria-selected="true"]::before{
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:999px; background:var(--text);
+  box-shadow:-3px -3px 8px var(--hi),4px 6px 13px var(--lo),inset 0 1px 0 rgba(255,255,255,.28)}
+html.soft #app .chip.sw[aria-pressed="true"]::before{inset:-1px}
+/* tabs: a pressed-in trough with the same sliding pill */
+html.soft #app .seg{padding:6px; gap:2px; background:var(--well); box-shadow:inset 3px 4px 9px var(--lo),inset -3px -3px 7px var(--hi),0 0 0 1px var(--edge)}
+html.soft #app .seg button{position:relative; min-height:44px; color:var(--text2); transition:color .2s ease .1s; -webkit-tap-highlight-color:transparent}
+html.soft #app .seg button:not([aria-selected="true"]):active{background:var(--kp); color:var(--text)}
+html.soft #app .pcard{background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 14%,var(--surface)),var(--surface)); box-shadow:0 0 0 1px var(--line),0 3px 8px rgba(60,75,105,.10)}
+/* rival cards: photos on their own line at full width, and a raised round key opens and closes */
+html.soft #app .vs.full summary{display:block}
+html.soft #app .vs.full summary h3{align-items:center}
+html.soft #app .vs.full summary h3:after{width:38px; height:38px; display:grid; place-items:center; border-radius:50%; color:var(--text); font-size:16px; line-height:1;
+  border:1px solid var(--edge); background:var(--k2) linear-gradient(160deg,var(--k1),var(--k2)); box-shadow:-3px -3px 7px var(--hi),3px 5px 10px var(--lo)}
+html.soft #app .vs.full details[open] summary h3:after{background:var(--kp); box-shadow:none}
+html.soft #app .vs.full summary:active h3:after{background:var(--kp); box-shadow:inset 2px 3px 6px var(--lo)}
+html.soft #app :is(.crumbs a,.chip.sw,.btn,.pnav .ctl,.opt,.seg button):focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+html.soft #app .seg button:focus-visible{outline-offset:-3px}
+@media (max-width:374px){html.soft #app .chip.sw{padding:0 12px}html.soft #app .btn{padding:0 20px}}
+@media (prefers-reduced-motion:reduce){html.soft #app *{transition:none!important}}
+@media (forced-colors:active){html.soft #app [aria-pressed="true"],html.soft #app [aria-selected="true"]{outline:3px solid Highlight}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="cxSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3a3f8f"/><stop offset=".35" stop-color="#c65f86"/><stop offset=".62" stop-color="#ffb26b"/></linearGradient></defs><symbol id="cxScene" viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#cxSky)"/><circle cx="26" cy="27" r="7.5" fill="#fff3d6"/><circle cx="26" cy="27" r="12" fill="#fff3d6" opacity=".18"/><path d="M0 66 14 55l10 7 15-13 13 12 17-14 14 12 17-9v50H0z" fill="#8b4a62"/><path d="M0 74q18-10 38-3t34-3 28 0v40H0z" fill="#5a2f52"/><g fill="#2b1a3c"><path d="M8 100V68h9v32zM19 100V61h8v39zM30 100V71h11v29zM78 100V63h8v37zM88 100V72h10v28z"/><path d="M57 100V44l6-9 6 9v56z"/><path d="M44 100V77h12v23z"/></g><path d="M60 46h6l-3-5.500z" fill="#ffcf6b"/><path d="M62.700 36.500h.6v-2.600h-.6z" fill="#1b1028"/><g fill="#ffd98a"><path d="M10 71h1.400v2H10zM13.500 71h1.400v2h-1.400zM10 77h1.400v2H10zM21 65h1.400v2H21zM24 70h1.400v2H24zM21 76h1.400v2H21zM32 75h1.400v2H32zM37 80h1.400v2H37zM80 67h1.400v2H80zM83 73h1.400v2H83zM90 76h1.400v2H90zM94 82h1.400v2H94zM46 81h1.400v2H46zM52 86h1.400v2H52z"/><path d="M59.500 50h1.200v3h-1.200zM62.400 50h1.200v3h-1.200zM65.300 50h1.200v3h-1.200zM59.500 57h1.200v3h-1.200zM65.300 57h1.200v3h-1.200zM62.400 64h1.200v3h-1.200z"/></g><g transform="translate(63 33.900)"><path d="M-1.300-.1C-1.700-1.700-1.200-3.200.1-3.500c.2-.7 1.300-.7 1.500 0l.55.32-.55.18c.1 1.300-.2 2.300-.9 2.900z" fill="#6d4326"/><path d="M.55-2.900c.75.3.8 1.600.1 2.500C.1-.6 0-2.200.55-2.900z" fill="#fff1dc"/><path d="M-1.300-.1C-1.700-1.600-1.100-2.700-.2-3c.3 1 0 2.100-.5 2.900l-.75 1.150z" fill="#3e2415"/><circle cx="1.050" cy="-3.450" r=".17" fill="#120a06"/><path d="M1.600-3.500l.6.330-.45.250z" fill="#ffc233"/><path d="M.05-.1l.1.300M.55-.1l.1.300" stroke="#ffc233" stroke-width=".18"/></g></symbol></svg>
@@ -1410,6 +1492,27 @@ html:lang(hi) h1,html:lang(hi) h2,html:lang(hi) h3,html:lang(bn) h1,html:lang(bn
 </header>
 <main id="app" tabindex="-1"></main>
 <footer><div class="wrap" id="foot"></div></footer>
+<script>
+/* ================= soft raised controls on the phone pages ================= */
+/* Slides the "chosen" pill from the old choice to the new one, and keeps the chosen tab in view.
+   Nothing here changes which choice is made; without it the pill simply jumps. */
+{
+  const SEL="[data-sw],.seg [data-tab]",ON='[aria-pressed="true"],[aria-selected="true"]',root=document.documentElement;
+  const still=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* on for phone pages only: route() calls this on every page change. The phone's status bar takes the page colour */
+  const tc=[...document.querySelectorAll('meta[name="theme-color"]')].map((m,i)=>[m,m.content,["#e9ecf1","#17191d"][i]]);
+  window.IA_SOFT=on=>{root.classList.toggle("soft",on);tc.forEach(([m,a,b])=>{m.content=on?b:a})};
+  let from=null;
+  document.addEventListener("click",e=>{from=null;const b=root.classList.contains("soft")&&e.target.closest(SEL);
+    if(b){const o=[...b.parentElement.children].find(x=>x.matches(ON));if(o&&o!==b)from=o.getBoundingClientRect()}},true);
+  document.addEventListener("click",e=>{const b=e.target.closest(SEL);if(!b||!root.classList.contains("soft")||!b.matches(ON))return;
+    const a=from,c=b.getBoundingClientRect(),edge=b.matches("[data-sw]")?-1:0;from=null;
+    if(a&&b.animate&&!still())try{b.animate([{inset:`${a.top-c.top+edge}px ${c.right-a.right+edge}px ${c.bottom-a.bottom+edge}px ${a.left-c.left+edge}px`},{inset:edge+"px"}],{duration:420,easing:"cubic-bezier(.3,1.25,.45,1)",pseudoElement:"::before"})}catch(x){}
+    const g=b.closest(".seg");if(g){const r=g.getBoundingClientRect();g.scrollBy({left:c.left+c.width/2-r.left-r.width/2,behavior:still()?"auto":"smooth"})}
+  });
+  document.addEventListener("touchstart",()=>{},{passive:true}); /* iPhone shows :active only with a touch listener */
+}
+</script>
 <script>
 {
 let L,F;
@@ -2916,6 +3019,7 @@ function route(){
   html=render();
   let note="";
   if(missN&&!["en","ar"].includes(S.lang)){const nm=(LANGS.find(x=>x[0]===S.lang)||[])[1];note=`<p class="fbnote" lang="${HTML_LANG[S.lang]||S.lang}" dir="${rtl()?"rtl":"ltr"}">${F(["This page isn't ready in {0} yet, so it's showing in English.","هذه الصفحة غير جاهزة بـ{0} بعد، فهي معروضة بالإنجليزي."],nm)}</p>`;S.tl="en";S.fb=true;eager=4;html=render()}
+  IA_SOFT(!!p);
   g3stop();g3mute();gmStop();
   app.innerHTML=`<div class="view"${S.fb?' lang="en" dir="ltr"':''}>${note}${html}</div>`;
   if(changed){window.scrollTo(0,0);const cc=r==="accessories"&&prevR==="controller"&&app.querySelector(".acc-ctl");if(cc){cc.classList.add("in");cc.scrollIntoView({block:"center"})}}
