@@ -1501,6 +1501,7 @@ html :is(#app :is(.sk-back,.bdg a,.say-t .chip,.ch-chains .chip,.ch-tabs .chip,.
 html :is(#app :is(.sk-back,.bdg a,.say-t .chip,.ch-chains .chip,.ch-tabs .chip,.lnk),.subnav .pill,.show-x):active{background:var(--kp); transform:scale(.965); box-shadow:inset 2px 3px 6px var(--lo),inset -2px -2px 4px var(--hi)}
 .subnav{gap:8px; padding-top:5px; margin-top:-5px}
 html .subnav .pill{font-weight:600}
+@media (min-width:760px){.subnav{gap:6px}html .subnav .pill{padding:0 11px}}
 /* chosen: one solid dark key */
 html :is(#app :is(.say-t .chip,.ch-chains .chip,.ch-tabs .chip)[aria-pressed="true"],.subnav .pill[aria-current="page"]){color:var(--bg); border-color:var(--text); background:var(--text); box-shadow:-2px -2px 5px var(--hi),2px 4px 8px var(--lo),inset 0 1px 0 rgba(255,255,255,.28)}
 html #app .seg :is(button,a):not([aria-selected="true"]){color:var(--kt)}
