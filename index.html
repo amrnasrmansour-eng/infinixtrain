@@ -1333,6 +1333,16 @@ html:lang(hi) h1,html:lang(hi) h2,html:lang(hi) h3,html:lang(bn) h1,html:lang(bn
 .bd .nm b{display:block;font-size:16px;overflow-wrap:anywhere}.bd .nm small{color:var(--text2);font-size:13px}
 .bd .br{height:8px;border-radius:999px;background:var(--surface2);overflow:hidden}.bd .br i{display:block;height:100%;border-radius:999px;background:var(--accent)}
 .bd .vl{font-weight:700;font-size:17px;text-align:end;font-variant-numeric:tabular-nums}
+/* the Android app bar on the home page */
+.apk{display:flex;align-items:center;gap:10px;max-width:640px;margin:12px auto 0;padding:10px 12px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);text-align:start}
+#apk{padding:0 16px}#apk:empty{display:none}
+.apk img{width:44px;height:44px;border-radius:11px;flex:none}.apk>div{flex:1;min-width:0}
+.apk b{display:block;font-size:15px;line-height:1.35}.apk span{display:block;font-size:13px;line-height:1.4;color:var(--text2)}
+#app .apk .btn,html.soft #app .apk .btn{flex:none;min-height:44px;padding:0 14px;font-size:15px}
+.apk-x{flex:none;width:44px;height:44px;margin-inline:-8px -10px;border:0;background:none;color:var(--text2);cursor:pointer;display:grid;place-items:center;border-radius:12px}
+.apk-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.apk-x:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.apk.open{align-items:flex-start}.apk ol{margin:6px 0 4px;padding-inline-start:20px;font-size:14px;line-height:1.6}.apk>div>a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600}
+@media (max-width:359px){.apk{gap:9px;padding:10px}.apk img{width:38px;height:38px}#app .apk .btn,html.soft #app .apk .btn{padding:0 12px}}
 .a2{display:flex;gap:16px;align-items:flex-start;margin-top:16px}.a2 img{width:52px;height:52px;border-radius:13px;flex:0 0 auto}.a2 h3{font-size:18px}.a2 p{font-size:15px}.a2 .row{justify-content:flex-start;margin-top:14px;gap:8px}
 
 /* one game per phone */
@@ -2980,7 +2990,7 @@ const goTxt=t=>go.replace('%s',t);
 /* ---------- home ---------- */
 function home(){
   const P=id=>PHONES.find(p=>p.id===id);
-  return `<section class="homehero"><div class="wrap">
+  return `<div id="apk">${apkBar()}</div><section class="homehero"><div class="wrap">
     <p class="eyebrow">${L(["Infinix Academy KSA","أكاديمية إنفينكس السعودية"])}</p>
     <h1 class="display">${L(["Know more. Sell more.","اعرف أكثر. بِع أكثر."])}</h1>
     <p class="lede">${L(["Everything an Infinix promoter needs in one place: the right specs, what to say, how to answer objections, and a quick quiz.","كل ما يحتاجه مروّج إنفينكس في مكان واحد: المواصفات الصحيحة، وجمل البيع، والرد على الاعتراضات، واختبار سريع."])}</p>
@@ -3252,7 +3262,7 @@ function reveal(){
   if(!io) io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   els.forEach(e=>io.observe(e));
 }
-const LV="18";
+const LV="19";
 function needLang(l,cb){if(["en","ar"].includes(l)||(window.IA_TR||{})[l]){cb();return}const sc=document.createElement("script");sc.src=`lang/${l}.js?v=${LV}`;sc.onerror=()=>cb();sc.onload=()=>{const z=(window.IA_TRZ||{})[l];if(typeof z!=="string"||!window.DecompressionStream){cb();return}const u=Uint8Array.from(atob(z),c=>c.charCodeAt(0));new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(t=>{window.IA_TR=window.IA_TR||{};window.IA_TR[l]=JSON.parse(t)}).catch(()=>{}).finally(()=>cb())};document.head.appendChild(sc)}
 function applyLang(l){S.lang=l;S.tl=l;document.documentElement.lang=HTML_LANG[l]||l;document.documentElement.dir=rtl()?"rtl":"ltr"}
 function setLang(l){
@@ -3887,10 +3897,29 @@ function homeTop(){const n=weekN(),g=chLog()[n];
   <a class="card h2c rv" href="#challenge"><span class="pill-new">${B(weekName(n,S.tl))}</span><h2 class="title">${T("chal")}</h2><p>${g?F(["Done: {0} of 5. New questions on Sunday.","خلّصته: {0} من 5. أسئلة جديدة يوم الأحد."],g.s):L(["Five new questions. Two minutes, then send your score to the group.","5 أسئلة جديدة. دقيقتين، وترسل نتيجتك للجروب."])}</p>${goTxt(g?L(["See your result","شوف نتيجتك"]):L(["Start the challenge","ابدأ التحدي"]))}</a>
   <div class="card h2c rv"><h2 class="title">${T("sayn")}</h2><p>${L(["Customer in front of you? Type what they said and get the answer.","العميل قدامك؟ اكتب كلامه ويطلع لك الرد."])}</p>${sayForm(true)}</div></div>
   <div id="a2">${a2Card()}</div></div></section>`}
+/* ---------- the Android app: its newest version and file are written here and nowhere else.
+   A browser on Android gets "download the app" on the home page. The app itself (window.AcademyApp) gets "there is a new version" when it is older than APK.v.
+   iPhone and computers get nothing. To take it all away: delete this block, ${apkBar()} in home() and .apk in the styles. ---------- */
+const APK={v:"1.1",f:"app/Academy-KSA-1.1.apk"};
+/* version 1.0 of the app had no way to tell its number */
+const appV=()=>{try{return /^App (\d+(\.\d+)*)/.exec(AcademyApp.about())[1]}catch(e){return "1.0"}};
+const older=(a,b)=>{a=a.split(".");b=b.split(".");for(let i=0;i<Math.max(a.length,b.length);i++){const d=(+a[i]||0)-(+b[i]||0);if(d)return d<0}return false};
+/* Android 7 and up, the oldest the app installs on */
+const isAnd=()=>{const m=/Android(?: (\d+))?/.exec(navigator.userAgent);return !!m&&(+m[1]||99)>=7&&!isIOS()&&!/Windows/.test(navigator.userAgent)};
+const apkWant=()=>window.AcademyApp?(older(appV(),APK.v)&&store.get("ia-apkup")!==APK.v?"up":""):isAnd()&&!isApp()&&(S.apk||!store.get("ia-apk"))?"get":"";
+function apkBar(){const w=apkWant();if(!w)return "";
+  /* the app opens its own site inside itself, where a file can't download: the http address sends it to the phone's browser, which then uses https */
+  const go=w==="up"?`href="http://infinixtrain.lol/${APK.f}"`:`href="${APK.f}" download`;
+  const x=`<button class="apk-x" type="button" data-apk="no" aria-label="${L(["Not now","مو الحين"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`,ic=`<img src="icons/icon-192.png?v=1" width="44" height="44" alt="">`;
+  if(S.apk)return `<aside class="apk open">${ic}<div role="status"><b>${L(["When the file has downloaded:","بعد ما ينزل الملف:"])}</b><ol><li>${L(["Open it from your phone's notifications.","افتحه من إشعارات جوالك."])}</li><li>${L(["If your phone asks for permission to install, allow it.","إذا جوالك طلب إذن التثبيت، اسمح له."])}</li><li>${L(["Then open Academy KSA from your apps.","بعدها افتح Academy KSA من تطبيقاتك."])}</li></ol><a ${go}>${L(["Download it again","نزّله مرة ثانية"])}</a></div>${x}</aside>`;
+  return `<aside class="apk">${ic}<div><b>${w==="up"?L(["New app version","فيه نسخة جديدة من التطبيق"]):L(["Get the Android app","الموقع صار له تطبيق أندرويد"])}</b><span>${w==="up"?L(["Your points stay","نقاطك تبقى مثل ما هي"]):L(["Under 1 MB","أقل من 1 ميجا"])}</span></div><a class="btn" data-apk="go" ${go}>${L(["Download","حمّل"])}</a>${x}</aside>`}
+app.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-apk]");if(!b)return;const w=apkWant(),box=$("#apk");
+  if(b.dataset.apk==="go"){S.apk=1;if(w==="get")store.set("ia-apk","1");setTimeout(()=>{if(box)box.innerHTML=apkBar()},300);return}
+  S.apk=0;store.set(w==="up"?"ia-apkup":"ia-apk",w==="up"?APK.v:"1");if(box)box.innerHTML=""});
 let bip=null;
 const isApp=()=>!!((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone);
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-function a2Card(){if(isApp()||store.get("ia-a2"))return "";const ios=isIOS(),and=/Android/.test(navigator.userAgent);if(!ios&&!and&&!bip)return "";
+function a2Card(){if(isApp()||isAnd()||store.get("ia-a2"))return "";const ios=isIOS(),and=/Android/.test(navigator.userAgent);if(!ios&&!and&&!bip)return "";
   return `<div class="card a2"><img src="icons/icon-192.png?v=1" width="52" height="52" alt=""><div><h3>${L(["Put the site on your home screen","حط الموقع على شاشة جوالك"])}</h3><p>${bip?L(["One tap, and it opens like an app. Nothing to download from a store.","ضغطة وحدة، ويفتح مثل التطبيق. بدون متجر."]):ios?L(["Open the site in Safari, tap Share, then «Add to Home Screen».","افتح الموقع في Safari، اضغط مشاركة، وبعدها «إضافة إلى الشاشة الرئيسية»."]):L(["Open the browser menu ⋮ and choose «Add to Home screen».","افتح قائمة المتصفح ⋮ واختر «إضافة إلى الشاشة الرئيسية»."])}</p>
   <div class="row">${bip?`<button class="btn" type="button" data-a2="add">${L(["Add it now","أضفه الآن"])}</button>`:""}<button class="btn quiet" type="button" data-a2="no">${L(["Not now","مو الحين"])}</button></div></div></div>`}
 const a2Draw=()=>{const e=$("#a2");if(e)e.innerHTML=a2Card()};
