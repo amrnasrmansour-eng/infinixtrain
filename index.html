@@ -726,11 +726,30 @@ img.render.lp{filter:drop-shadow(0 20px 24px rgba(0,0,0,.2))}
 .v-tap .sp.a{left:14px;top:20px;animation-delay:.8s}.v-tap .sp.b{left:26px;top:40px;animation-delay:.95s}.v-tap .sp.c{left:10px;top:52px;animation-delay:1.1s}
 @keyframes spark{0%,35%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.3)}80%,100%{opacity:0;transform:scale(.6)}}
 .v-tap b{font-size:13px}
-.v-os{display:flex;flex-direction:column;align-items:center;gap:8px}.v-os .apps{display:grid;grid-template-columns:repeat(3,18px);gap:6px}
-.v-os .apps i{width:18px;height:18px;border-radius:5px;background:#3ddc84;animation:pop 2.4s ease-in-out infinite}
-.v-os .apps i:nth-child(2){animation-delay:.2s;background:#0a84ff}.v-os .apps i:nth-child(3){animation-delay:.4s;background:#ff9f0a}.v-os .apps i:nth-child(4){animation-delay:.6s;background:#bf5af2}.v-os .apps i:nth-child(5){animation-delay:.8s;background:#ff375f}.v-os .apps i:nth-child(6){animation-delay:1s;background:#64d2ff}
-@keyframes pop{0%,100%{transform:scale(1)}20%{transform:scale(1.25)}}
-.v-os b{font-size:13px}
+/* the version badge (specs, "Software") */
+.v-av{--g:74px;--a:#2fd38a;--b:#0fb5a6;--d:#06231f;display:flex;align-items:center;justify-content:center;gap:10px;max-width:100%}
+.v-av.av15{--a:#5b9dff;--b:#7a6bff;--d:#0b1636}.v-av.av14{--a:#ffb02e;--b:#ff6b3d;--d:#2c1406}.v-av.avw{--a:#4cc2ff;--b:#2f6bff;--d:#071d38}
+.sv-art>.v-av{transform:none}
+@container (max-width:158px){.v-av{--g:64px;gap:8px}}@container (max-width:136px){.v-av{--g:56px;gap:6px}}
+.av-g{position:relative;width:var(--g);height:var(--g);flex:none}
+.av-g svg{position:absolute;inset:0;width:100%;height:100%}
+.av-g path{fill:none;stroke-width:5}.av-g .t{stroke:color-mix(in srgb,var(--text) 13%,transparent)}
+.av-g .r{stroke:var(--a);stroke-linecap:round;stroke-dasharray:100 100;animation:avRing 6.5s ease-in-out infinite}
+.av-m{position:absolute;inset:12%;border-radius:32%;background:var(--d);overflow:hidden;isolation:isolate;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.28)}
+.av-m i{position:absolute;width:130%;height:130%;left:-15%;top:-15%;background:radial-gradient(circle at 26% 24%,var(--a),transparent 46%);opacity:.95;animation:avTurn 13s linear infinite}
+.av-m i+i{background:radial-gradient(circle at 78% 74%,var(--b),transparent 50%);animation-duration:9s;animation-direction:reverse}
+.av-m b{position:relative;z-index:1;font-size:calc(var(--g)*.43);line-height:1;font-weight:800;letter-spacing:-.035em;color:#fff;font-variant-numeric:tabular-nums;direction:ltr;text-shadow:0 1px 5px rgba(0,0,0,.35);animation:avNum 6.5s ease-in-out infinite}
+.av-m u{position:absolute;z-index:2;inset:-20% auto -20% 0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-190%) skewX(-18deg);animation:avShine 6.5s ease-in-out infinite}
+.av-t{flex:none;display:grid;gap:5px;justify-items:start}
+.av-t b{font-size:16px;line-height:1.1;font-weight:700;direction:ltr}
+.av-t em{font-style:normal;font-size:11px;font-weight:700;line-height:18px;padding:0 6px;border-radius:6px;direction:ltr;white-space:nowrap;color:var(--text);background:color-mix(in srgb,var(--a) 30%,transparent);animation:avTag 6.5s ease-out infinite}
+@container (max-width:158px){.av-t b{font-size:15px}}@container (max-width:136px){.av-t b{font-size:14px}.av-t em{font-size:10px;line-height:16px;padding:0 5px}}
+@keyframes avRing{0%{stroke-dashoffset:100;opacity:0}3%{opacity:1}34%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes avTurn{to{transform:rotate(360deg)}}
+@keyframes avNum{0%,26%{transform:scale(.84);opacity:.6}37%{transform:scale(1.13);opacity:1}44%,93%{transform:none;opacity:1}100%{transform:scale(.84);opacity:.6}}
+@keyframes avShine{0%,37%{transform:translateX(-190%) skewX(-18deg)}56%,100%{transform:translateX(340%) skewX(-18deg)}}
+@keyframes avTag{0%,36%{transform:none}42%{transform:scale(1.12)}50%,100%{transform:none}}
+.v-av.avw .av-t b{font-size:14px}@container (max-width:158px){.v-av.avw .av-t b{font-size:13px}}
 .v-sat{position:relative;width:140px;height:96px}
 .v-sat .orb{position:absolute;left:10px;top:-36px;width:120px;height:72px;border-radius:50%;border:1px dashed var(--text2);animation:orb 6s linear infinite}
 .v-sat .sat{position:absolute;left:50%;bottom:-6px;width:16px;height:8px;margin-left:-8px;background:#8e8e93;box-shadow:-10px 0 0 -1px #0a84ff,10px 0 0 -1px #0a84ff}
@@ -1739,6 +1758,7 @@ const PHONES = [
   stats:[["90W",["wired, plus 30W wireless","سلكي، و30 واط لاسلكي"]],["144Hz",["1.5K AMOLED, 6.78″","شاشة 1.5K AMOLED مقاس 6.78″"]],["6500",["mAh battery","مللي أمبير بطارية"]],["50MP",["main camera with OIS","كاميرا رئيسية بمثبّت OIS"]]],
   specs:[
     [["Chip","المعالج"],"Snapdragon 7s Gen 4"],
+    [["Software","النظام"],"Android 16 + XOS 16"],
     [["Display","الشاشة"],"6.78″ 1.5K AMOLED · 144Hz · 4500 nits peak"],
     [["Rear camera","الكاميرا الخلفية"],"50MP OIS + 8MP ultra-wide"],
     [["Front camera","الكاميرا الأمامية"],"13MP"],
@@ -1749,7 +1769,7 @@ const PHONES = [
     [["Back panel","الواجهة الخلفية"],["Active Matrix Display (288 LEDs)","شاشة Active Matrix خلفية (288 LED)"]],
     [["Sound","الصوت"],["JBL-tuned dual speakers","سماعتان مضبوطتان من JBL"]],
     [["Build","التصميم"],"IP64 · 7.45mm · 201.7g"],
-    [["Software","النظام"],["Android 16 + XOS 16 · One-Tap button","Android 16 + XOS 16 · زر One-Tap"]]
+    [["AI","الذكاء الاصطناعي"],["One-Tap button","زر One-Tap"]]
   ],
   scripts:[
     {who:["Always busy","العميل المشغول دائماً"], say:["Your day is full, so let me show you the charging. It does 90W with a cable and 30W wirelessly, so a short top-up on your desk goes a long way.","يومك مزدحم، فخلّني أوريك الشحن. يشحن 90 واط بالكيبل و30 واط لاسلكي، فشحنة قصيرة على المكتب تكفيك مشوار طويل."]},
@@ -1804,6 +1824,7 @@ const PHONES = [
   stats:[["200MP",["OIS main camera","كاميرا رئيسية بمثبّت OIS"]],["3.5×",["optical periscope zoom","تقريب بصري بعدسة بيريسكوب"]],["7000",["mAh battery","مللي أمبير بطارية"]],["100W",["wired, plus 50W wireless","سلكي، و50 واط لاسلكي"]]],
   specs:[
     [["Chip","المعالج"],"Dimensity 8400 Ultimate"],
+    [["Software","النظام"],"Android 16 + XOS 16"],
     [["Display","الشاشة"],"6.78″ 1.5K AMOLED · 144Hz · 4500 nits peak"],
     [["Rear camera","الكاميرا الخلفية"],["200MP OIS + 50MP periscope (3.5× optical, up to 100× digital) + 8MP ultra-wide","200MP OIS + 50MP بيريسكوب (3.5× بصري، حتى 100× رقمي) + 8MP واسعة"]],
     [["Front camera","الكاميرا الأمامية"],"32MP"],
@@ -1855,6 +1876,7 @@ const PHONES = [
   stats:[["7.2mm",["thin, 190g","نحيف، 190 جرام"]],["120Hz",["curved AMOLED","شاشة AMOLED منحنية"]],["6150",["mAh battery with 45W","مللي أمبير بطارية مع شحن 45 واط"]],["5G",["Dimensity 7100","معالج Dimensity 7100"]]],
   specs:[
     [["Chip","المعالج"],"Dimensity 7100 5G"],
+    [["Software","النظام"],"Android 16 + XOS 16"],
     [["Display","الشاشة"],["6.78″ 3D-curved AMOLED · 120Hz with eye care","6.78″ AMOLED منحنية ثلاثية الأبعاد · 120 هرتز مع حماية للعين"]],
     [["Rear camera","الكاميرا الخلفية"],["50MP with Live Photo","50MP مع Live Photo"]],
     [["Front camera","الكاميرا الأمامية"],"13MP"],
@@ -1864,7 +1886,7 @@ const PHONES = [
     [["SIM","الشريحة"],["2 nano SIM · eSIM (Saudi version)","2 nano SIM · eSIM (النسخة السعودية)"]],
     [["Lighting","الإضاءة"],["Active Halo RGB lighting","إضاءة Active Halo RGB"]],
     [["Build","التصميم"],"IP65 · 7.2mm · 190g"],
-    [["Software","النظام"],["Android 16 + XOS 16 with One-Tap AI","Android 16 + XOS 16 مع One-Tap AI"]],
+    [["AI","الذكاء الاصطناعي"],["One-Tap AI","One-Tap AI"]],
     [["Updates","التحديثات"],["3 years of OS updates · 5 years of security updates","تحديثات نظام 3 سنوات · تحديثات أمان 5 سنوات"]]
   ],
   scripts:[
@@ -1911,6 +1933,7 @@ const PHONES = [
   stats:[["8400",["Dimensity Ultimate chip","معالج Dimensity Ultimate"]],["144Hz",["1.5K AMOLED","شاشة 1.5K AMOLED"]],["6500",["mAh battery","مللي أمبير بطارية"]],["GT",["shoulder triggers","أزرار كتف للألعاب"]]],
   specs:[
     [["Chip","المعالج"],"Dimensity 8400 Ultimate"],
+    [["Software","النظام"],"Android 16 + XOS 16"],
     [["Display","الشاشة"],"6.78″ 1.5K AMOLED · 144Hz · 4500 nits peak"],
     [["Gaming","الألعاب"],["Games up to 144 FPS · GT shoulder triggers · RGB lighting · liquid cooling","ألعاب لحد 144 فريم · أزرار كتف GT · إضاءة RGB · تبريد سائل"]],
     [["Battery","البطارية"],"6500mAh"],
@@ -1918,8 +1941,7 @@ const PHONES = [
     [["Rear camera","الكاميرا الخلفية"],"50MP OIS + 8MP ultra-wide"],
     [["Front camera","الكاميرا الأمامية"],"13MP"],
     [["Memory","الذاكرة"],"12GB + 256GB · 12GB + 512GB"],
-    [["Build","التصميم"],"IP64 · 8.15mm · 198g"],
-    [["Software","النظام"],"Android 16"]
+    [["Build","التصميم"],"IP64 · 8.15mm · 198g"]
   ],
   scripts:[
     {who:["Competitive gamer","لاعب تنافسي"], say:["Press these: GT shoulder triggers work like a controller, so you aim and shoot with more fingers. With Dimensity 8400 Ultimate and 144Hz, games run at up to 144 FPS.","جرّب هالأزرار: أزرار الكتف GT تشتغل مثل يد التحكم، فتصوّب وتطلق بأصابع أكثر. ومع Dimensity 8400 Ultimate وشاشة 144 هرتز الألعاب تشتغل لحد 144 فريم."]},
@@ -1964,6 +1986,7 @@ const PHONES = [
   stats:[["256GB",["storage with 6GB RAM","تخزين مع رام 6 جيجا"]],["6000",["mAh with 45W","مللي أمبير مع 45 واط"]],["IP65",["and 1.5m drop tested","ومختبر للسقوط من 1.5 متر"]],["7.5mm",["slim body","جسم نحيف"]]],
   specs:[
     [["Chip","المعالج"],"Helio G100 Ultimate"],
+    [["Software","النظام"],"Android 16 + XOS 16"],
     [["Display","الشاشة"],"6.78″ HD+ · 120Hz · 700 nits"],
     [["Rear camera","الكاميرا الخلفية"],"50MP"],
     [["Front camera","الكاميرا الأمامية"],"8MP"],
@@ -2017,6 +2040,7 @@ const PHONES = [
   stats:[["120Hz",["smooth 6.78″ screen","شاشة 6.78″ سلسة"]],["5200",["mAh battery","مللي أمبير بطارية"]],["IP64",["and 1.5m drop tested","ومختبر للسقوط من 1.5 متر"]],["128GB",["storage option","خيار تخزين"]]],
   specs:[
     [["Chip","المعالج"],"Helio G81 Ultimate"],
+    [["Software","النظام"],"Android 16 + XOS 16"],
     [["Display","الشاشة"],"6.78″ HD+ · 120Hz · 700 nits"],
     [["Rear camera","الكاميرا الخلفية"],"8MP"],
     [["Front camera","الكاميرا الأمامية"],"8MP"],
@@ -2064,6 +2088,7 @@ const PHONES = [
   stats:[["120Hz",["6.67″ screen","شاشة 6.67″"]],["5000",["mAh battery","مللي أمبير بطارية"]],["IP64",["and 1.5m drop tested","ومختبر للسقوط من 1.5 متر"]],["Ultra",["Link no-signal calls","Link مكالمات بدون شبكة"]]],
   specs:[
     [["Chip","المعالج"],"Unisoc T7250"],
+    [["Software","النظام"],"Android 15 + XOS 15.1"],
     [["Display","الشاشة"],"6.67″ HD+ · 120Hz · 700 nits"],
     [["Cameras","الكاميرات"],["8MP rear · 8MP front","خلفية 8MP · أمامية 8MP"]],
     [["Battery","البطارية"],"5000mAh · 15W"],
@@ -2103,6 +2128,7 @@ const PHONES = [
   stats:[["200%",["volume boost","تعزيز الصوت"]],["5000",["mAh battery","مللي أمبير بطارية"]],["120Hz",["6.75″ screen","شاشة 6.75″"]],["IP64",["dust and splash","ضد الغبار والرذاذ"]]],
   specs:[
     [["Chip","المعالج"],"Unisoc T7250"],
+    [["Software","النظام"],"Android 16 + XOS 16.3"],
     [["Display","الشاشة"],"6.75″ HD+ · 120Hz · 700 nits"],
     [["Cameras","الكاميرات"],["8MP rear · 5MP front","خلفية 8MP · أمامية 5MP"]],
     [["Memory","الذاكرة"],"4GB + 64GB · 8GB + 128GB"],
@@ -2149,6 +2175,7 @@ const XPAD = [
    specs:[
     [["Display","الشاشة"],["11″ FHD+ 1920×1200 IPS · 60Hz · 440 nits · 120Hz touch · 25kHz PWM dimming · TÜV Rheinland low blue light","11″ FHD+ 1920×1200 IPS · 60Hz · 440 nits · لمس 120Hz · تعتيم PWM بتردد 25kHz · شهادة TÜV Rheinland لتقليل الضوء الأزرق"]],
     [["Chip","المعالج"],["MediaTek Helio G80 · octa-core up to 2.0GHz · Mali-G52","MediaTek Helio G80 · ثماني النواة حتى 2.0GHz · Mali-G52"]],
+    [["Software","النظام"],"Android 15 + XOS"],
     [["Memory","الذاكرة"],["4GB + 128GB (up to 8GB RAM) · 6GB + 128GB (up to 12GB) · 8GB + 128GB (up to 16GB) · 8GB + 256GB (up to 16GB) · LPDDR4X + eMMC","4GB + 128GB (رام حتى 8 جيجا) · 6GB + 128GB (حتى 12) · 8GB + 128GB (حتى 16) · 8GB + 256GB (حتى 16) · LPDDR4X + eMMC"]],
     [["Storage card","كرت الذاكرة"],["microSD up to 1TB","microSD حتى 1 تيرابايت"]],
     [["Battery","البطارية"],"7200mAh"],
@@ -2158,8 +2185,7 @@ const XPAD = [
     [["Connectivity","الاتصال"],["4G LTE (nano SIM, calls and data) · Wi-Fi a/b/g/n/ac · Bluetooth 5.2 · FM radio · 3.5mm jack","4G LTE (شريحة نانو، مكالمات وإنترنت) · واي فاي a/b/g/n/ac · بلوتوث 5.2 · راديو FM · منفذ سماعة 3.5"]],
     [["Learning","التعليم"],["Learning Center (120,000+ free educational resources, preschool to Grade 12, 20+ subjects) · Hi Tutor · EduDesk (14 learning game types, 6,000+ videos) · Google Kids Space, Classroom, Play Books, YouTube Kids","Learning Center (أكثر من 120 ألف مورد تعليمي مجاني، من الروضة للثانوي، أكثر من 20 مادة) · Hi Tutor · EduDesk (14 نوع ألعاب تعليمية وأكثر من 6,000 فيديو) · Google Kids Space وClassroom وPlay Books وYouTube Kids"]],
     [["AI tools","أدوات الذكاء الاصطناعي"],["Folax: Photo to Solution · Smart Search · Ask Anything · AI Image Generation · Image to Document","Folax: حل المسائل بالصورة · البحث الذكي · اسأل أي شي · إنشاء الصور بالذكاء الاصطناعي · تحويل الصورة لملف"]],
-    [["Build","التصميم"],["7.9mm · 498g · IP52","7.9mm · 498g · IP52"]],
-    [["Software","النظام"],"Android 15 + XOS"]
+    [["Build","التصميم"],["7.9mm · 498g · IP52","7.9mm · 498g · IP52"]]
    ],
    feat:[
     ["eye","",["Eye care","راحة العين"],["TÜV Rheinland low blue light, so long study sessions are easier on the eyes.","شهادة TÜV Rheinland لتقليل الضوء الأزرق، فالمذاكرة الطويلة أريح للعين."]],
@@ -2204,14 +2230,14 @@ const XPAD = [
    specs:[
     [["Display","الشاشة"],["11″ FHD+ 1920×1200 · 90Hz · TÜV low blue light and flicker free","11″ FHD+ 1920×1200 · 90Hz · شهادة TÜV لتقليل الضوء الأزرق وبدون وميض"]],
     [["Chip","المعالج"],"MediaTek Helio G88"],
+    [["Software","النظام"],"Android 16 + XOS"],
     [["Memory","الذاكرة"],["4GB + 128GB · 6GB + 128GB · extended RAM up to 12GB","4GB + 128GB · 6GB + 128GB · رام إضافية حتى 12 جيجا"]],
     [["Storage card","كرت الذاكرة"],["microSD up to 1TB","microSD حتى 1 تيرابايت"]],
     [["Battery","البطارية"],"7200mAh"],
     [["Charging","الشحن"],["18W · 10W reverse charging","18W · شحن عكسي 10W"]],
     [["Cameras","الكاميرات"],["8MP front camera","كاميرا أمامية 8MP"]],
     [["Connectivity","الاتصال"],["4G LTE (nano SIM) · Wi-Fi","4G LTE (شريحة نانو) · واي فاي"]],
-    [["Build","التصميم"],"IP52"],
-    [["Software","النظام"],"Android 16 + XOS"]
+    [["Build","التصميم"],"IP52"]
    ],
    feat:[
     ["hz","11″ · 90Hz",["90Hz screen","شاشة 90 هرتز"],["90 frames a second, so reading and scrolling feel smoother.","90 صورة في الثانية، فالقراءة والتمرير أنعم."]],
@@ -2255,6 +2281,7 @@ const XPAD = [
    specs:[
     [["Display","الشاشة"],["11″ 2.5K · 90Hz · eye care","11″ 2.5K · 90Hz · مريحة للعين"]],
     [["Chip","المعالج"],["MediaTek Helio G200 Ultimate (6nm)","MediaTek Helio G200 Ultimate (6 نانو)"]],
+    [["Software","النظام"],"Android 16 + XOS 16.3"],
     [["Memory","الذاكرة"],["4GB + 128GB · 6GB + 128GB · 8GB + 128GB · 8GB + 256GB · extended RAM up to 16GB · UFS 2.2 · microSD up to 2TB","4GB + 128GB · 6GB + 128GB · 8GB + 128GB · 8GB + 256GB · رام إضافية حتى 16 جيجا · UFS 2.2 · microSD حتى 2 تيرابايت"]],
     [["Battery","البطارية"],"8200mAh"],
     [["Charging","الشحن"],["18W · bypass charging","18W · شحن مباشر (Bypass)"]],
@@ -2263,8 +2290,7 @@ const XPAD = [
     [["Connectivity","الاتصال"],["4G LTE (nano SIM + microSD) · Wi-Fi a/b/g/n/ac · Bluetooth 5.3 · OTG","4G LTE (شريحة نانو + microSD) · واي فاي a/b/g/n/ac · بلوتوث 5.3 · OTG"]],
     [["AI tools","أدوات الذكاء الاصطناعي"],["AI Notes · Snap for Answers · AI Writing · Folax · AI Magic Voice 2.0 (6GB RAM or more)","AI Notes · Snap for Answers · AI Writing · Folax · AI Magic Voice 2.0 (رام 6 جيجا أو أكثر)"]],
     [["Build","التصميم"],["6.6mm · 476g · FMDA metal · Bauhaus design · drop tested from 1.4m · 100,000 button presses · −40°C to 70°C climate test","6.6mm · 476g · معدن FMDA · تصميم باوهاوس · مختبر للسقوط من 1.4 متر · 100,000 ضغطة أزرار · اختبار حرارة من −40 لـ70 درجة"]],
-    [["Pen and keyboard","القلم والكيبورد"],["Availability depends on the market","توفرهم حسب السوق"]],
-    [["Software","النظام"],"Android 16 + XOS 16.3"]
+    [["Pen and keyboard","القلم والكيبورد"],["Availability depends on the market","توفرهم حسب السوق"]]
    ],
    feat:[
     ["thin","6.6mm · 476g",["Thin and light","نحيف وخفيف"],["6.6mm and 476 grams: easy to carry to class or the office.","6.6 ملم و476 جرام: سهل تشيله للجامعة أو الدوام."]],
@@ -2309,6 +2335,7 @@ const XPAD = [
    specs:[
     [["Display","الشاشة"],["13.2″ 2.4K (2400×1600) IPS · 3:2 · 60Hz · 400–450 nits · 88.1% screen ratio · Panda MN228 glass · 31kHz PWM · TÜV low blue light (hardware) and flicker free","13.2″ 2.4K (2400×1600) IPS · 3:2 · 60Hz · 400–450 nits · الشاشة 88.1% من الواجهة · زجاج Panda MN228 · تعتيم PWM بتردد 31kHz · شهادة TÜV لتقليل الضوء الأزرق (من العتاد) وبدون وميض"]],
     [["Chip","المعالج"],["Snapdragon 685 (6nm) · 4×2.8GHz + 4×1.9GHz · Adreno 610","Snapdragon 685 (6 نانو) · 4×2.8GHz + 4×1.9GHz · Adreno 610"]],
+    [["Software","النظام"],"Android 15"],
     [["Memory","الذاكرة"],["8GB + 256GB · extended RAM up to 16GB","8GB + 256GB · رام إضافية حتى 16 جيجا"]],
     [["Battery","البطارية"],"8000mAh"],
     [["Charging","الشحن"],["18W · 7.5W reverse","18W · شحن عكسي 7.5W"]],
@@ -2319,8 +2346,7 @@ const XPAD = [
     [["Family","العائلة"],["Learning Center with 120,000+ educational resources from preschool to Grade 12 · parental controls for screen time, downloads and eye care","Learning Center فيه أكثر من 120 ألف مورد تعليمي من الروضة للثانوي · رقابة أبوية على وقت الشاشة والتحميل وحماية العين"]],
     [["AI tools","أدوات الذكاء الاصطناعي"],["Folax · AI Smart Screen Recognition (two-finger long press: copy text, translate, summarize)","Folax · التعرّف الذكي على الشاشة (ضغطة مطوّلة بإصبعين: نسخ النص، ترجمة، تلخيص)"]],
     [["Build","التصميم"],["6.19mm · 588g · metal unibody","6.19mm · 588g · جسم معدني"]],
-    [["Pen and keyboard","القلم والكيبورد"],["Supports X Keyboard 20 (detachable, 110 hours, shortcut keys) and X Pencil 20 (4096 pressure levels, palm rejection)","يدعم X Keyboard 20 (ينفصل، 110 ساعات، أزرار اختصار) وX Pencil 20 (4096 مستوى ضغط، تجاهل كف اليد)"]],
-    [["Software","النظام"],"Android 15"]
+    [["Pen and keyboard","القلم والكيبورد"],["Supports X Keyboard 20 (detachable, 110 hours, shortcut keys) and X Pencil 20 (4096 pressure levels, palm rejection)","يدعم X Keyboard 20 (ينفصل، 110 ساعات، أزرار اختصار) وX Pencil 20 (4096 مستوى ضغط، تجاهل كف اليد)"]]
    ],
    feat:[
     ["ratio","",["3:2 screen for work","شاشة 3:2 للشغل"],["A taller page than 16:9, so you see more of a document and scroll less.","صفحة أطول من 16:9، فتشوف أكثر من الملف وتمرّر أقل."]],
@@ -2365,6 +2391,7 @@ const XPAD = [
    specs:[
     [["Display","الشاشة"],["13″ 2.8K (2880×1840) IPS LTPS · 144Hz · 240Hz touch (120Hz instant) · 700 nits · 96% NTSC · 89.5% screen ratio · Corning Gorilla Glass 3","13″ 2.8K (2880×1840) IPS LTPS · 144Hz · لمس 240Hz (120Hz لحظي) · 700 nits · 96% NTSC · الشاشة 89.5% من الواجهة · زجاج Corning Gorilla Glass 3"]],
     [["Chip","المعالج"],["Snapdragon 888 (5nm) · octa-core up to 3.0GHz · Adreno 660","Snapdragon 888 (5 نانو) · ثماني النواة حتى 3.0GHz · Adreno 660"]],
+    [["Software","النظام"],["Android 14 · Folax voice assistant","Android 14 · مساعد Folax الصوتي"]],
     [["Cooling","التبريد"],["VC liquid cooling","تبريد سائل VC"]],
     [["Memory","الذاكرة"],["8GB + 256GB · LPDDR5 + UFS 3.1 · extended RAM up to 16GB","8GB + 256GB · LPDDR5 + UFS 3.1 · رام إضافية حتى 16 جيجا"]],
     [["Game frame rates","فريمات الألعاب"],["Standoff 2 up to 144 FPS · Honor of Kings 120 · Mobile Legends 120 · PUBG 90 (depends on game settings)","Standoff 2 لحد 144 فريم · Honor of Kings ‏120 · Mobile Legends ‏120 · PUBG ‏90 (حسب إعدادات اللعبة)"]],
@@ -2374,8 +2401,7 @@ const XPAD = [
     [["Cameras","الكاميرات"],["Rear 13MP AF with flash · front 9MP · 1080p video","خلفية 13MP AF مع فلاش · أمامية 9MP · فيديو 1080p"]],
     [["Wireless","الاتصال اللاسلكي"],["Wi-Fi 6 only (no SIM) · Bluetooth 5.3 · OTG","واي فاي 6 فقط (بدون شريحة) · بلوتوث 5.3 · OTG"]],
     [["Build","التصميم"],["6.5mm · 655g · all-metal","6.5mm · 655g · معدن بالكامل"]],
-    [["Pen and keyboard","القلم والكيبورد"],["Keyboard and stylus support, sold separately","يدعم الكيبورد والقلم، يباعون منفصل"]],
-    [["Software","النظام"],["Android 14 · Folax voice assistant","Android 14 · مساعد Folax الصوتي"]]
+    [["Pen and keyboard","القلم والكيبورد"],["Keyboard and stylus support, sold separately","يدعم الكيبورد والقلم، يباعون منفصل"]]
    ],
    feat:[
     ["hz","13″ · 144Hz",["144Hz gaming screen","شاشة ألعاب 144 هرتز"],["144 frames a second on 13 inches, with 240Hz touch for quick taps.","144 صورة في الثانية على 13 بوصة، ولمس 240 هرتز للضغطات السريعة."]],
@@ -2542,7 +2568,8 @@ const LAPTOPS = [
     [["Phone link","الربط مع الجوال"],["Flash Link PC 4.0 with Infinix phones on XOS 10 or newer","Flash Link PC 4.0 مع جوالات إنفينكس بنظام XOS 10 أو أحدث"]],
     [["Ports","المنافذ"],["HDMI 1.4 · 2× USB 3.2 · USB-C full function · USB-C data · USB 2.0 · headphone jack · Kensington lock","HDMI 1.4 · منفذين USB 3.2 · USB-C كامل · USB-C بيانات · USB 2.0 · سماعة · قفل Kensington"]],
     [["Build","التصميم"],["1.2kg · 314.2 × 219.7 × 17.4mm · opens to 180° · US military grade 810H","1.2kg · 314.2 × 219.7 × 17.4mm · ينفتح لحد 180° · معيار عسكري أمريكي 810H"]],
-    [["Keyboard","الكيبورد"],["Backlit keyboard, 2 brightness levels","كيبورد بإضاءة، مستويين"]]
+    [["Keyboard","الكيبورد"],["Backlit keyboard, 2 brightness levels","كيبورد بإضاءة، مستويين"]],
+    [["Software","النظام"],"Windows 11 Home"]
    ],
    feat:[
     ["hinge","",["Opens to 180°","ينفتح لحد 180°"],["Lay the screen flat to share it with someone across the table.","افرد الشاشة بالكامل وشاركها مع اللي قدامك على الطاولة."]],
@@ -3225,7 +3252,7 @@ function reveal(){
   if(!io) io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   els.forEach(e=>io.observe(e));
 }
-const LV="17";
+const LV="18";
 function needLang(l,cb){if(["en","ar"].includes(l)||(window.IA_TR||{})[l]){cb();return}const sc=document.createElement("script");sc.src=`lang/${l}.js?v=${LV}`;sc.onerror=()=>cb();sc.onload=()=>{const z=(window.IA_TRZ||{})[l];if(typeof z!=="string"||!window.DecompressionStream){cb();return}const u=Uint8Array.from(atob(z),c=>c.charCodeAt(0));new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(t=>{window.IA_TR=window.IA_TR||{};window.IA_TR[l]=JSON.parse(t)}).catch(()=>{}).finally(()=>cb())};document.head.appendChild(sc)}
 function applyLang(l){S.lang=l;S.tl=l;document.documentElement.lang=HTML_LANG[l]||l;document.documentElement.dir=rtl()?"rtl":"ltr"}
 function setLang(l){
@@ -3406,13 +3433,13 @@ function rvImg(n,h){const r=RVIMG[n];if(!r)return `<span class="rv-ghost" style=
 /* ---------- animated specs, feature cards and full compare ---------- */
 const INF={
  note60pro:{esim:1,chip:"Snapdragon 7s Gen 4",size:6.78,panel:"1.5K AMOLED",hz:144,nits:4500,rear:"50MP OIS + 8MP ultra-wide",front:13,mah:6500,wired:90,wl:30,rev:"7.5W wired · 5W wireless",mem:"8+256GB · 12+256GB",ram:12,st:256,ip:"IP64",fp:"In-display",os:"Android 16 + XOS 16",net:"5G",thick:7.45,wt:201.7},
- note60ultra:{esim:1,chip:"Dimensity 8400 Ultimate",size:6.78,panel:"1.5K AMOLED",hz:144,nits:4500,rear:"200MP OIS + 50MP periscope + 8MP ultra-wide",front:32,mah:7000,wired:100,wl:50,rev:"10W wired · 10W wireless",mem:"12+512GB",ram:12,st:512,ip:"IP64",fp:"In-display",os:"Android 16 + XOS",net:"5G",thick:7.9,wt:220},
+ note60ultra:{esim:1,chip:"Dimensity 8400 Ultimate",size:6.78,panel:"1.5K AMOLED",hz:144,nits:4500,rear:"200MP OIS + 50MP periscope + 8MP ultra-wide",front:32,mah:7000,wired:100,wl:50,rev:"10W wired · 10W wireless",mem:"12+512GB",ram:12,st:512,ip:"IP64",fp:"In-display",os:"Android 16 + XOS 16",net:"5G",thick:7.9,wt:220},
  noteedge:{esim:1,chip:"Dimensity 7100",size:6.78,panel:"3D-curved AMOLED",hz:120,nits:4500,rear:"50MP",front:13,mah:6150,wired:45,wl:0,rev:"10W reverse",mem:"8+256GB",ram:8,st:256,ip:"IP65",fp:"In-display",os:"Android 16 + XOS 16",net:"5G",thick:7.2,wt:190},
- gt50pro:{chip:"Dimensity 8400 Ultimate",size:6.78,panel:"1.5K AMOLED",hz:144,nits:4500,rear:"50MP OIS + 8MP ultra-wide",front:13,mah:6500,wired:45,wl:30,rev:"10W wired · 5W wireless",mem:"12+256GB · 12+512GB",ram:12,st:512,ip:"IP64",fp:"In-display",os:"Android 16",net:"5G",thick:8.15,wt:198},
- hot70:{chip:"Helio G100 Ultimate",size:6.78,panel:"IPS LCD HD+",hz:120,nits:700,rear:"50MP",front:8,mah:6000,wired:45,wl:0,rev:"10W reverse wired",mem:"6+256GB (+6GB extended)",ram:6,st:256,ip:"IP65",fp:"Side-mounted",os:"Android 16 + XOS",net:"4G",thick:7.5,wt:195},
- smart20:{chip:"Helio G81 Ultimate",size:6.78,panel:"IPS LCD HD+",hz:120,nits:700,rear:"8MP",front:8,mah:5200,wired:15,wl:0,rev:"5W reverse wired",mem:"4+64GB · 4+128GB",ram:4,st:128,ip:"IP64",fp:"Side-mounted",os:"Android 16 + XOS",net:"4G",thick:7.7,wt:185},
- smart20hd:{chip:"Unisoc T7250",size:6.67,panel:"IPS LCD HD+",hz:120,nits:700,rear:"8MP",front:8,mah:5000,wired:15,wl:0,mem:"3+64GB",ram:3,st:64,ip:"IP64",fp:"Side-mounted",os:"Android 15 + XOS",net:"4G",thick:8.25,wt:185},
- smart20e:{chip:"Unisoc T7250",size:6.75,panel:"IPS LCD HD+",hz:120,nits:700,rear:"8MP",front:5,mah:5000,wired:10,wl:0,mem:"4+64GB · 8+128GB",ram:8,st:128,ip:"IP64",fp:"Side-mounted",os:"Android 16 + XOS 16",net:"4G",thick:8.2}
+ gt50pro:{chip:"Dimensity 8400 Ultimate",size:6.78,panel:"1.5K AMOLED",hz:144,nits:4500,rear:"50MP OIS + 8MP ultra-wide",front:13,mah:6500,wired:45,wl:30,rev:"10W wired · 5W wireless",mem:"12+256GB · 12+512GB",ram:12,st:512,ip:"IP64",fp:"In-display",os:"Android 16 + XOS 16",net:"5G",thick:8.15,wt:198},
+ hot70:{chip:"Helio G100 Ultimate",size:6.78,panel:"IPS LCD HD+",hz:120,nits:700,rear:"50MP",front:8,mah:6000,wired:45,wl:0,rev:"10W reverse wired",mem:"6+256GB (+6GB extended)",ram:6,st:256,ip:"IP65",fp:"Side-mounted",os:"Android 16 + XOS 16",net:"4G",thick:7.5,wt:195},
+ smart20:{chip:"Helio G81 Ultimate",size:6.78,panel:"IPS LCD HD+",hz:120,nits:700,rear:"8MP",front:8,mah:5200,wired:15,wl:0,rev:"5W reverse wired",mem:"4+64GB · 4+128GB",ram:4,st:128,ip:"IP64",fp:"Side-mounted",os:"Android 16 + XOS 16",net:"4G",thick:7.7,wt:185},
+ smart20hd:{chip:"Unisoc T7250",size:6.67,panel:"IPS LCD HD+",hz:120,nits:700,rear:"8MP",front:8,mah:5000,wired:15,wl:0,mem:"3+64GB",ram:3,st:64,ip:"IP64",fp:"Side-mounted",os:"Android 15 + XOS 15.1",net:"4G",thick:8.25,wt:185},
+ smart20e:{chip:"Unisoc T7250",size:6.75,panel:"IPS LCD HD+",hz:120,nits:700,rear:"8MP",front:5,mah:5000,wired:10,wl:0,mem:"4+64GB · 8+128GB",ram:8,st:128,ip:"IP64",fp:"Side-mounted",os:"Android 16 + XOS 16.3",net:"4G",thick:8.2}
 };
 const RVS={"Honor 600": {"size": 6.57, "hz": 120, "panel": "AMOLED", "nits": 8000, "chip": "Snapdragon 7 Gen 4", "rear": "200MP + 12MP", "front": 50, "mah": 7000, "wired": 80, "wl": 0, "rev": "27W reverse wired", "ram": 12, "st": 256, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16", "thick": 7.8, "wt": 190, "net": "5G", "esim": 1, "mv": "8+256GB · 12+256GB"}, "Redmi Note 17 Pro 5G": {"size": 6.83, "hz": 120, "panel": "AMOLED", "nits": 3500, "chip": "Snapdragon 6s Gen 4", "rear": "50MP + 8MP", "front": 16, "mah": 8340, "wired": 67, "wl": 0, "rev": "22.5W reverse wired", "ram": 12, "st": 256, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16 + HyperOS 3", "thick": 8.6, "wt": 223, "net": "5G", "esim": 1}, "Tecno Camon 50 Ultra": {"size": 6.78, "hz": 144, "panel": "AMOLED", "nits": 1302, "chip": "Dimensity 7400 Ultimate", "rear": "50MP + 50MP + 8MP", "front": 50, "mah": 6160, "wired": 45, "wl": 0, "rev": 0, "ram": 12, "st": 256, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16", "thick": 7.75, "wt": 178, "esim": 0, "mv": "8+256GB · 12+256GB", "nm": 1}, "Galaxy A57 5G": {"size": 6.7, "hz": 120, "panel": "Super AMOLED+", "nits": 1900, "chip": "Exynos 1680", "rear": "50MP + 12MP + 5MP", "front": 12, "mah": 5000, "wired": 45, "wl": 0, "rev": 0, "ram": 8, "st": 256, "ip": "IP68", "fp": "In-display (optical)", "os": "Android 16 + One UI 8.5", "thick": 6.9, "wt": 179, "net": "5G", "esim": 1, "mv": "8+128GB · 8+256GB"}, "POCO X8 Pro": {"size": 6.59, "hz": 120, "panel": "AMOLED", "nits": 3500, "chip": "Dimensity 8500 Ultra", "rear": "50MP + 8MP", "front": 20, "mah": 6500, "wired": 100, "wl": 0, "rev": "27W reverse wired", "ram": 12, "st": 512, "ip": "IP68", "fp": "In-display (optical)", "os": "Android 16 + HyperOS 3", "thick": 8.4, "wt": 201.5, "esim": 0, "mv": "8+512GB · 12+512GB"}, "OPPO Reno 15 F 5G": {"size": 6.57, "hz": 120, "panel": "AMOLED", "nits": 1400, "chip": "Snapdragon 6 Gen 1", "rear": "50MP + 8MP + 2MP", "front": 50, "mah": 7000, "wired": 80, "wl": 0, "rev": "Reverse wired", "ram": 12, "st": 256, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16", "thick": 8.1, "wt": 195, "net": "5G", "esim": 0}, "OPPO Reno 15 F": {"size": 6.57, "hz": 120, "panel": "AMOLED", "nits": 1400, "chip": "Snapdragon 6 Gen 1", "rear": "50MP + 8MP + 2MP", "front": 50, "mah": 7000, "wired": 80, "wl": 0, "rev": "Reverse wired", "ram": 12, "st": 512, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16", "thick": 8.1, "wt": 195, "esim": 0}, "vivo V70 FE": {"size": 6.83, "hz": 120, "panel": "AMOLED", "nits": 1900, "chip": "Dimensity 7360 Turbo", "rear": "200MP + 8MP", "front": 32, "mah": 7000, "wired": 90, "wl": 0, "rev": "Reverse wired", "ram": 12, "st": 256, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16", "thick": 7.6, "wt": 200, "esim": 1, "mv": "8+256GB · 12+256GB"}, "Motorola edge 70 fusion": {"size": 6.78, "hz": 144, "panel": "AMOLED", "nits": 5200, "chip": "Snapdragon 7s Gen 3", "rear": "50MP + 13MP", "front": 32, "mah": 5200, "wired": 68, "wl": 0, "rev": 0, "ram": 12, "st": 256, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16", "thick": 7.2, "wt": 177, "esim": 2}, "Galaxy A37 5G": {"size": 6.7, "hz": 120, "panel": "Super AMOLED", "nits": 1900, "chip": "Exynos 1480", "rear": "50MP + 8MP + 5MP", "front": 12, "mah": 5000, "wired": 45, "wl": 0, "rev": 0, "ram": 8, "st": 256, "ip": "IP68", "fp": "In-display (optical)", "os": "Android 16 + One UI 9", "thick": 7.4, "wt": 196, "net": "5G", "esim": 1, "mv": "8+128GB · 8+256GB"}, "POCO M8 Pro": {"size": 6.83, "hz": 120, "panel": "AMOLED", "nits": 3200, "chip": "Snapdragon 7s Gen 4", "rear": "50MP + 8MP", "front": 32, "mah": 6500, "wired": 100, "wl": 0, "rev": "22.5W reverse wired", "ram": 12, "st": 512, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 15 + HyperOS 2", "thick": 8.3, "wt": 206, "esim": 0, "mv": "8+256GB · 12+512GB"}, "Honor 600 Lite": {"size": 6.6, "hz": 120, "panel": "AMOLED", "nits": 6500, "chip": "Dimensity 7100 Elite", "rear": "108MP + 5MP", "front": 16, "mah": 6520, "wired": 45, "wl": 0, "rev": "6W reverse wired", "ram": 8, "st": 256, "ip": "IP66", "fp": "In-display (optical)", "os": "Android 16", "thick": 7.3, "wt": 180, "esim": 0, "mv": "8+128GB · 8+256GB"}, "OPPO A7 Pro 5G": {"size": 6.57, "hz": 120, "panel": "AMOLED", "nits": 1400, "chip": "Dimensity 6360 Max", "rear": "50MP", "front": 50, "mah": 8000, "wired": 45, "wl": 0, "rev": "10W reverse wired", "ram": 6, "st": 256, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16", "thick": 8.8, "wt": 205, "net": "5G", "esim": 0, "mv": "6+128GB · 6+256GB"}, "Motorola moto g87 5G": {"size": 6.78, "hz": 120, "panel": "AMOLED", "nits": 5000, "chip": "Dimensity 6400", "rear": "200MP + 8MP", "front": 32, "mah": 5200, "wired": 30, "wl": 0, "rev": 0, "ram": 12, "st": 256, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16", "thick": 7.3, "wt": 183, "net": "5G", "esim": 1}, "Tecno POVA 8 5G": {"size": 6.76, "hz": 144, "panel": "IPS LCD", "nits": 991, "chip": "Dimensity 7100", "rear": "50MP", "front": 13, "mah": 8000, "wired": 45, "wl": 0, "ram": 8, "st": 256, "ip": "IP64", "fp": "Side-mounted", "os": "Android 16", "thick": 8.8, "wt": 225, "net": "5G", "esim": 0, "nm": 1}, "Tecno POVA Curve 2 5G": {"size": 6.78, "hz": 144, "panel": "AMOLED", "nits": 4500, "chip": "Dimensity 7100", "rear": "50MP + 2MP", "front": 13, "mah": 8000, "wired": 45, "wl": 0, "rev": 0, "ram": 12, "st": 256, "ip": "IP64", "fp": "In-display (optical)", "os": "Android 16", "thick": 7.4, "wt": 195, "net": "5G", "esim": 0}, "nubia Neo 5 5G": {"size": 6.8, "hz": 120, "panel": "IPS LCD", "nits": 1000, "chip": "Unisoc T9300", "rear": "50MP", "front": 16, "mah": 6050, "wired": 45, "wl": 0, "rev": 0, "ram": 8, "st": 256, "ip": "IP64", "fp": "Side-mounted", "os": "Android 16", "net": "5G", "esim": 2, "thick": 8.48, "wt": 210}, "Honor 600 Pro": {"size": 6.57, "hz": 120, "panel": "AMOLED", "nits": 8000, "chip": "Snapdragon 8 Elite", "rear": "200MP + 50MP + 12MP", "front": 50, "mah": 7000, "wired": 80, "wl": 50, "rev": "27W reverse wired", "ram": 12, "st": 512, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16", "thick": 7.8, "net": "5G", "wt": 195, "esim": 1}, "Xiaomi 17T Pro": {"size": 6.83, "hz": 144, "panel": "AMOLED", "nits": 3500, "chip": "Dimensity 9500", "rear": "50MP + 50MP + 12MP", "front": 32, "mah": 7000, "wired": 100, "wl": 50, "ram": 12, "st": 512, "ip": "IP68", "fp": "In-display (optical)", "os": "Android 16 + HyperOS 3", "thick": 8.3, "wt": 219, "net": "5G", "esim": 1}, "Galaxy S26 FE": {"size": 6.7, "hz": 120, "panel": "Dynamic AMOLED 2X", "nits": 1900, "chip": "Exynos 2500", "rear": "50MP + 8MP + 12MP", "front": 12, "mah": 4900, "wired": 45, "wl": 15, "ram": 8, "st": 256, "ip": "IP68", "fp": "In-display (optical)", "os": "Android 17 + One UI 9", "thick": 7.4, "wt": 193, "net": "5G", "esim": 1}, "vivo X300 FE": {"size": 6.31, "hz": 120, "panel": "LTPO AMOLED", "nits": 5000, "chip": "Snapdragon 8 Gen 5", "rear": "50MP + 50MP + 8MP", "front": 50, "mah": 6500, "wired": 90, "wl": 40, "rev": "Reverse wired", "ram": 12, "st": 256, "ip": "IP68/IP69", "fp": "In-display (ultrasonic)", "os": "Android 16", "thick": 8.2, "wt": 190.2, "esim": 1}, "Motorola edge 70 Pro": {"size": 6.78, "hz": 144, "panel": "AMOLED", "nits": 5200, "chip": "Dimensity 8500 Extreme", "rear": "50MP + 50MP + 50MP", "front": 50, "mah": 6500, "wired": 90, "wl": 15, "rev": "5W reverse wired", "ram": 12, "st": 512, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16", "thick": 7.2, "wt": 183, "esim": 2}, "Redmi Note 17 5G": {"size": 6.99, "hz": 120, "panel": "AMOLED", "nits": 1800, "chip": "Snapdragon 4 Gen 4", "rear": "50MP", "front": 16, "mah": 7700, "wired": 45, "wl": 0, "rev": "22.5W reverse wired", "ram": 8, "st": 256, "ip": "IP65", "fp": "In-display (optical)", "os": "Android 16 + HyperOS 3", "thick": 8.5, "wt": 225, "net": "5G", "esim": 0}, "Honor X7e Plus 5G": {"size": 6.87, "hz": 120, "panel": "TFT LCD", "nits": 1020, "chip": "Snapdragon 4 Gen 4", "rear": "50MP + AF lens", "front": 5, "mah": 8100, "wired": 45, "wl": 0, "rev": "7.5W reverse wired", "ram": 8, "st": 256, "ip": "IP68/IP69K", "fp": "Side-mounted", "os": "Android 16, MagicOS 10", "thick": 8.3, "wt": 216.5, "net": "5G", "esim": 0, "mv": "6+128GB · 8+256GB"}, "Galaxy A27 5G": {"size": 6.7, "hz": 120, "panel": "Super AMOLED", "nits": 800, "chip": "Snapdragon 6 Gen 3", "rear": "50MP + 5MP + 2MP", "front": 12, "mah": 5000, "wired": 25, "wl": 0, "rev": 0, "ram": 8, "st": 256, "ip": "IP64", "fp": "Side-mounted", "os": "Android 16 + One UI 9", "thick": 7.8, "wt": 200, "net": "5G", "esim": 0, "mv": "6+128GB · 8+256GB", "nm": 1}, "OPPO A6 5G": {"size": 6.75, "hz": 120, "panel": "IPS LCD", "nits": 1125, "chip": "Dimensity 6300", "rear": "50MP", "front": 8, "mah": 7000, "wired": 45, "wl": 0, "rev": "5W reverse wired", "ram": 8, "st": 256, "ip": "IP68/IP69", "fp": "Side-mounted", "os": "Android 15", "thick": 8.6, "wt": 216, "net": "5G", "esim": 0}, "Xiaomi 17T": {"size": 6.59, "hz": 120, "panel": "AMOLED", "nits": 3500, "chip": "Dimensity 8500 Ultra", "rear": "50MP + 50MP + 12MP", "front": 32, "mah": 6500, "wired": 67, "wl": 0, "ram": 12, "st": 512, "ip": "IP68", "fp": "In-display (optical)", "os": "Android 16 + HyperOS 3", "thick": 8.2, "wt": 200, "net": "5G", "mv": "12+256GB · 12+512GB"}, "OPPO Reno16 5G": {"size": 6.32, "hz": 120, "panel": "AMOLED", "nits": 3600, "chip": "Snapdragon 7 Gen 4", "rear": "50MP + 50MP + 50MP", "front": 50, "mah": 6700, "wired": 80, "wl": 0, "ram": 12, "st": 256, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16", "thick": 8.2, "wt": 182, "net": "5G", "mv": "8+256GB · 12+256GB"}, "Redmi Note 17 Pro Max 5G": {"size": 6.83, "hz": 120, "panel": "AMOLED", "nits": 3500, "chip": "Snapdragon 6 Gen 5", "rear": "50MP + 8MP", "front": 32, "mah": 10000, "wired": 100, "wl": 0, "rev": "27W reverse wired", "ram": 8, "st": 512, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16 + HyperOS 3", "thick": 8.6, "wt": 229.5, "net": "5G", "mv": "12+256GB · 8+512GB"}, "Honor X9e Pro 5G": {"size": 6.8, "hz": 120, "panel": "AMOLED", "nits": 10000, "chip": "Snapdragon 6 Gen 5", "rear": "108MP OIS + 5MP UW", "front": 16, "mah": 11000, "wired": 80, "wl": 0, "rev": "27W reverse wired", "ram": 12, "st": 256, "ip": "IP68/IP69K", "fp": "In-display (optical)", "os": "Android 16, MagicOS 10", "thick": 8.1, "wt": 203, "net": "5G", "mv": "8+256GB · 12+256GB"}, "OPPO Reno 15": {"size": 6.59, "hz": 120, "panel": "AMOLED", "nits": 1200, "chip": "Snapdragon 7 Gen 4", "rear": "50MP OIS + 50MP telephoto + 8MP UW", "front": 50, "mah": 6500, "wired": 80, "wl": 0, "rev": "Reverse wired", "ram": 12, "st": 512, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16, ColorOS 16", "thick": 7.8, "wt": 197}, "vivo V80 Lite": {"size": 6.83, "hz": 120, "panel": "AMOLED", "nits": 1000, "chip": "Dimensity 7300e", "rear": "50MP", "front": 32, "mah": 10000, "wired": 44, "wl": 0, "ram": 8, "st": 256, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16", "thick": 8.6, "wt": 224}, "vivo V70": {"size": 6.59, "hz": 120, "panel": "AMOLED", "nits": 5000, "chip": "Snapdragon 7 Gen 4", "rear": "50MP + 50MP + 8MP", "front": 50, "mah": 6500, "wired": 90, "wl": 0, "rev": "Reverse wired", "ram": 8, "st": 256, "ip": "IP68/IP69", "fp": "In-display (ultrasonic)", "os": "Android 16", "thick": 7.4, "wt": 187}, "Tecno POVA 8 Pro 5G BX": {"size": 6.78, "hz": 144, "panel": "AMOLED", "nits": 4500, "chip": "Dimensity 7400 Ultimate", "rear": "50MP + 8MP", "front": 13, "mah": 6500, "wired": 45, "wl": 0, "ram": 12, "st": 256, "ip": "IP68/IP69", "fp": "In-display (optical)", "os": "Android 16", "thick": 7.4, "wt": 189, "net": "5G"}, "Redmi 17 5G": {"size": 6.9, "hz": 120, "panel": "IPS LCD", "nits": 825, "chip": "Snapdragon 4 Gen 5", "rear": "50MP", "front": 8, "mah": 7500, "wired": 45, "wl": 0, "rev": "22.5W reverse wired", "ram": 6, "st": 256, "ip": "IP64", "fp": "Side-mounted", "os": "Android 16 + HyperOS 3", "thick": 8.8, "wt": 232, "net": "5G", "mv": "4+128GB · 6+256GB"}, "Honor X7e 4G": {"size": 6.61, "hz": 120, "panel": "TFT LCD", "nits": 1010, "chip": "Helio G81 Ultra", "rear": "50MP", "front": 5, "mah": 7500, "wired": 45, "wl": 0, "rev": "7.5W reverse wired", "ram": 6, "st": 256, "ip": "IP64", "fp": "Side-mounted", "os": "Android 16", "thick": 8.3, "wt": 200, "net": "4G", "mv": "6+128GB · 6+256GB"}, "Tecno SPARK 50 5G": {"size": 6.78, "hz": 120, "panel": "IPS LCD", "chip": "Dimensity 6400", "rear": "50MP", "front": 8, "mah": 6500, "wired": 45, "wl": 0, "ram": 8, "st": 256, "ip": "IP64", "fp": "Side-mounted", "os": "Android 16", "thick": 8.2, "wt": 210, "net": "5G", "mv": "4+128GB · 8+256GB"}, "Galaxy A18 4G": {"size": 6.7, "hz": 90, "panel": "Super AMOLED", "nits": 775, "chip": "Exynos 1610", "rear": "50MP + 5MP + 2MP", "front": 13, "mah": 5000, "wired": 25, "wl": 0, "ram": 4, "st": 128, "ip": "IP64", "fp": "Side-mounted", "os": "Android 17 + One UI 9", "thick": 7.7, "wt": 196, "net": "4G", "nm": 1}, "Galaxy A07 5G": {"size": 6.7, "hz": 120, "panel": "PLS LCD", "nits": 650, "chip": "Dimensity 6300", "rear": "50MP", "front": 8, "mah": 6000, "wired": 25, "wl": 0, "ram": 8, "st": 256, "ip": "IP54", "fp": "Side-mounted", "os": "Android 16 + One UI 8", "thick": 8.2, "wt": 199, "net": "5G", "mv": "6+128GB · 8+256GB"}, "OPPO A6x 5G": {"size": 6.75, "hz": 120, "panel": "IPS LCD", "nits": 1125, "chip": "Dimensity 6300", "rear": "50MP", "front": 5, "mah": 6500, "wl": 0, "rev": "Reverse wired", "ram": 4, "st": 128, "ip": "IP64", "fp": "Side-mounted", "os": "Android 15, ColorOS 15", "thick": 8.6, "wt": 212, "net": "5G"}, "OPPO A6t 5G": {"size": 6.75, "hz": 120, "panel": "IPS LCD", "nits": 1125, "chip": "Dimensity 6300", "rear": "50MP", "front": 5, "mah": 6500, "wl": 0, "rev": "Reverse wired", "ram": 6, "st": 256, "ip": "IP64", "fp": "Side-mounted", "os": "Android 15, ColorOS 15", "thick": 8.6, "wt": 212, "net": "5G"}, "Motorola moto g47 5G": {"size": 6.67, "hz": 120, "panel": "IPS LCD", "nits": 1050, "chip": "Dimensity 6300", "rear": "108MP + 2MP", "front": 8, "mah": 5200, "wired": 20, "wl": 0, "rev": "6W reverse wired", "ram": 8, "st": 128, "ip": "IP64", "fp": "Side-mounted", "os": "Android 16", "thick": 7.9, "wt": 191, "net": "5G"}, "Motorola moto g77 5G": {"size": 6.78, "hz": 120, "panel": "AMOLED", "nits": 5000, "chip": "Dimensity 6400", "rear": "108MP + 8MP", "front": 32, "mah": 5200, "wired": 30, "wl": 0, "rev": 0, "ram": 8, "st": 256, "ip": "IP64", "fp": "Side-mounted", "os": "Android 16", "thick": 7.3, "wt": 182, "net": "5G"}, "Honor PLAY 20A": {"size": 6.9, "hz": 90, "panel": "TFT LCD", "nits": 600, "chip": "Helio G81", "rear": "13MP", "front": 5, "mah": 6000, "wired": 15, "wl": 0, "ram": 4, "st": 128, "fp": "Side-mounted", "os": "Android 16 (Go edition)", "thick": 8.4, "wt": 206.5, "net": "4G", "ip": "IP52", "mv": "4+64GB · 4+128GB"}, "Redmi A7 Pro": {"size": 6.9, "hz": 120, "panel": "IPS LCD", "nits": 800, "chip": "Unisoc T7250", "rear": "13MP", "front": 8, "mah": 6000, "wired": 15, "wl": 0, "ram": 4, "st": 128, "fp": "Side-mounted", "os": "Android 16 + HyperOS 3", "thick": 8.2, "wt": 208, "net": "4G"}, "Tecno Spark Go 3": {"size": 6.74, "hz": 120, "panel": "IPS LCD", "chip": "Unisoc T7250", "rear": "13MP", "front": 8, "mah": 5000, "wired": 15, "wl": 0, "ram": 4, "st": 128, "ip": "IP64", "fp": "Side-mounted", "os": "Android 15", "thick": 8.1, "net": "4G", "mv": "4+64GB · 4+128GB"}, "Galaxy A08 4G": {"size": 6.7, "hz": 90, "panel": "PLS LCD", "chip": "Helio G99", "rear": "50MP", "front": 8, "mah": 6000, "wired": 25, "wl": 0, "ram": 4, "st": 128, "ip": "IP64", "fp": "Side-mounted", "os": "Android 17 + One UI 9", "thick": 8, "wt": 197, "net": "4G", "mv": "4+64GB · 4+128GB"}, "HONOR CHOICE T20 Pro": {"size": 6.78, "panel": "IPS LCD", "rear": "13MP", "front": 5, "mah": 7000, "wired": 15, "wl": 0, "ram": 6, "st": 128, "fp": "Side-mounted", "os": "Android 16", "net": "4G", "hz": 90, "thick": 8.75, "mv": "4+64GB · 6+128GB"}, "Honor X6d 5G": {"size": 6.75, "hz": 90, "panel": "TFT LCD", "nits": 450, "chip": "Dimensity 6300", "rear": "50MP", "front": 5, "mah": 5260, "wired": 15, "wl": 0, "rev": "2.5W reverse wired", "ram": 4, "st": 256, "fp": "Side-mounted", "os": "Android 16", "thick": 7.9, "wt": 186, "net": "5G"}, "OPPO A6C 4G": {"size": 6.75, "hz": 120, "panel": "IPS LCD", "nits": 700, "chip": "Unisoc T7250", "rear": "13MP", "front": 5, "mah": 7000, "wired": 15, "wl": 0, "rev": "Reverse wired", "ram": 4, "st": 128, "ip": "IP64", "fp": "Side-mounted", "os": "Android 15, ColorOS 15", "thick": 8.9, "wt": 215, "net": "4G", "mv": "4+64GB · 4+128GB"}, "ZTE A57": {"size": 6.75, "hz": 120, "panel": "IPS LCD", "nits": 740, "chip": "Unisoc T7250", "rear": "13MP", "front": 8, "mah": 5000, "wl": 0, "ram": 4, "st": 128, "ip": "IP64", "fp": "Side-mounted", "os": "Android 16", "thick": 8, "wt": 193, "wired": 22.5}, "Itel A200": {"size": 6.75, "hz": 120, "panel": "IPS LCD", "chip": "Unisoc T7250", "rear": "13MP", "front": 5, "mah": 5000, "wired": 15, "wl": 0, "ram": 3, "st": 128, "ip": "IP65 (MIL-STD-810H, drop 1.8m)", "os": "Android 15 (Go edition), itel OS 15.1", "thick": 8.3, "fp": "Side-mounted"}, "Itel A100Cs": {"size": 6.6, "hz": 90, "panel": "IPS LCD", "nits": 400, "chip": "Unisoc T7100", "rear": "8MP", "front": 5, "mah": 5000, "wl": 0, "ram": 4, "st": 128, "fp": "Side-mounted", "os": "Android 15 (Go edition), itel OS 15", "thick": 8.5, "wired": 10, "mv": "3+32GB · 4+128GB"}, "Tecno POP 20C": {"size": 6.78, "hz": 120, "panel": "IPS LCD", "chip": "Helio G81", "rear": "13MP", "front": 8, "mah": 5200, "wired": 15, "wl": 0, "ram": 4, "st": 64, "ip": "IP64", "fp": "Side-mounted", "thick": 7.7, "net": "4G", "os": "Android 16"}, "ZTE nubia A37e": {"size": 6.52, "hz": 90, "panel": "IPS LCD", "chip": "Unisoc T7200", "rear": "8MP", "front": 5, "mah": 5000, "wired": 10, "wl": 0, "ram": 3, "st": 64, "os": "Android 16", "thick": 8.3, "wt": 194}, "Itel A300c": {"size": 6.6, "hz": 90, "panel": "IPS LCD", "nits": 480, "chip": "Unisoc T7100", "rear": "8MP", "front": 5, "mah": 6000, "wired": 18, "wl": 0, "ram": 3, "st": 64, "fp": "Side-mounted", "os": "Android 16 (Go edition)", "thick": 8.5, "mv": "3+32GB · 3+64GB"}, "POCO X8": {"size": 6.83, "hz": 120, "panel": "AMOLED", "nits": 3500, "chip": "Snapdragon 6s Gen 4", "rear": "50MP OIS + 2MP", "front": 16, "mah": 8340, "wired": 67, "wl": 0, "rev": "22.5W reverse wired", "ram": 12, "st": 256, "ip": "IP68/IP69K", "fp": "In-display (optical)", "os": "Android 16 + HyperOS 3", "thick": 8.6, "wt": 223, "net": "5G", "esim": 2, "mv": "6+128GB · 8+256GB · 12+256GB"}, "Redmi 17 4G": {"size": 6.9, "hz": 120, "panel": "IPS LCD", "nits": 825, "chip": "Helio G91 Ultra", "rear": "50MP", "front": 8, "mah": 7500, "wired": 45, "wl": 0, "rev": "22.5W reverse wired", "ram": 6, "st": 256, "ip": "IP64", "fp": "Side-mounted", "os": "Android 16 + HyperOS 3", "thick": 8.8, "wt": 232, "net": "4G", "mv": "4+128GB · 4+256GB · 6+128GB · 6+256GB"}, "HONOR CHOICE T10": {"size": 6.75, "hz": 90, "panel": "IPS LCD", "nits": 450, "chip": "Unisoc T615", "rear": "13MP", "front": 5, "mah": 5000, "wired": 10, "wl": 0, "ram": 4, "st": 128, "fp": "Side-mounted", "os": "Android 15 Go", "thick": 8.8, "wt": 192, "net": "4G", "mv": "3+32GB · 4+64GB · 4+128GB"}};
 const n1=(s,re)=>{const m=String(s==null?"":s).match(re);return m?+m[1]:0};
@@ -3440,7 +3467,9 @@ const V={
  build:t=>{const ip=(String(t).match(/IP\d\dK?/)||[""])[0],drop=/drop|السقوط/i.test(t),mm=n1(t,/(\d+(?:\.\d+)?)\s*mm/),pf=/Pininfarina/.test(t);
    return `<div class="v-bld">${ip?`<span class="shield"><b>${B(ip)}</b><i class="dr a"></i><i class="dr b"></i><i class="ds"></i></span>`:""}${drop?`<span class="fall"><i class="ph"></i><em>${B("1.5m")}</em></span>`:mm?`<span class="thin"><i></i><b>${B(mm+"mm")}</b></span>`:""}${pf?`<em class="pf">Pininfarina</em>`:""}</div>`},
  ai:t=>`<div class="v-tap"><span class="ph"><i class="key"></i></span><i class="sp a"></i><i class="sp b"></i><i class="sp c"></i>${/Android/.test(t)?`<b>${B((String(t).match(/Android \d+/)||[""])[0])}</b>`:""}</div>`,
- os:t=>`<div class="v-os"><span class="apps">${"<i></i>".repeat(6)}</span><b>${B((String(t).match(/Android \d+/)||[t])[0])}</b></div>`,
+ /* the version badge: the ring fills like an update, then the number lights up. "Android 16 + XOS 16.3" or "Windows 11 Home" */
+ os:t=>{const m=String(t).match(/(Android|Windows) (\d+)/);if(!m)return"";const x=(String(t).match(/XOS [\d.]+|Home/)||[""])[0];
+   return `<div class="v-av ${m[1]==="Android"?"av"+m[2]:"avw"}"><span class="av-g"><svg viewBox="0 0 100 100"><path class="t" d="M50 4H66A30 30 0 0 1 96 34V66A30 30 0 0 1 66 96H34A30 30 0 0 1 4 66V34A30 30 0 0 1 34 4Z"/><path class="r" pathLength="100" d="M50 4H66A30 30 0 0 1 96 34V66A30 30 0 0 1 66 96H34A30 30 0 0 1 4 66V34A30 30 0 0 1 34 4H50"/></svg><span class="av-m"><i></i><i></i><b>${m[2]}</b><u></u></span></span><span class="av-t"><b>${m[1]}</b>${x?`<em>${x}</em>`:""}</span></div>`},
  sat:()=>`<div class="v-sat"><span class="orb"><i class="sat"></i></span><i class="beam"></i><span class="ph"></span></div>`,
  net:t=>`<div class="v-net"><span class="bars"><i></i><i></i><i></i><i></i></span><b>${B(/5G/.test(t)?"5G":"4G")}</b>${/Wi-?Fi/i.test(t)?`<span class="wifi"><i></i><i></i><i></i></span>`:""}</div>`,
  halo:()=>`<div class="v-halo"><span class="ring"></span><span class="core"></span></div>`,
@@ -3457,10 +3486,10 @@ const V={
  rev:t=>`<div class="v-chg big"><span class="rev"><i class="ph"></i><i class="dot"></i><i class="dot"></i><i class="bud"></i></span><b>${B(t)}</b></div>`,
  ois:t=>`<div class="vf ois"><div class="scene"><i class="sun"></i><i class="hill"></i></div><span class="fb"></span><em>${B(t)}</em></div>`
 };
-function specKind(lbl,t){return({"Chip":"chip","Processor":"chip","Display":"display","Rear camera":"lens","Front camera":"front","Cameras":"cams","Video":"video","Battery":"batt","Charging":"charge","Memory":"mem","Back panel":"matrix","Sound":"sound","Build":"build","Software":/One-Tap/.test(t)?"ai":"os","AI":"ai","Satellite":"sat","Connectivity":"net","Lighting":"halo","Updates":"upd","Gaming":"game","No-signal calls":"link","Touch":"rain","SIM":"esim"})[lbl]}
+function specKind(lbl,t){return({"Chip":"chip","Processor":"chip","Display":"display","Rear camera":"lens","Front camera":"front","Cameras":"cams","Video":"video","Battery":"batt","Charging":"charge","Memory":"mem","Back panel":"matrix","Sound":"sound","Build":"build","Software":"os","AI":"ai","Satellite":"sat","Connectivity":"net","Lighting":"halo","Updates":"upd","Gaming":"game","No-signal calls":"link","Touch":"rain","SIM":"esim"})[lbl]}
 const landArt=(a,p)=>p&&(p.kind==="tablet"||p.kind==="laptop")&&a?String(a).replace('class="v-scr','class="v-scr land'):a;
 function specGrid(p){return `<dl class="svgrid">${p.specs.map(s=>{const en=Array.isArray(s[1])?s[1][0]:s[1],k=specKind(s[0][0],en),da=typeof devSpecArt==="function"?devSpecArt(p,s[0][0],en):null,art=da!=null?da:k?V[k](k==="upd"?L(s[1]):en):"";
-  const art2=landArt(art,p);return `<div class="sv rv anim">${art2?`<div class="sv-art" aria-hidden="true">${art2}</div>`:""}<dt>${L(s[0])}</dt><dd>${BX(L(s[1]))}</dd></div>`+(((EXPL[p.id]||{})[s[0][0]]||[]).map(k=>featCard(p,k,1)).join(""))}).join("")}</dl>`}
+  const art2=landArt(art,p);return `<div class="sv rv anim">${art2?`<div class="sv-art" aria-hidden="true">${art2}</div>`:""}<dt>${L(s[0])}</dt><dd>${BX(L(s[1])).replace(/(Android \d+ \+ XOS) (?=\d)/,"$1\u00a0")}</dd></div>`+(((EXPL[p.id]||{})[s[0][0]]||[]).map(k=>featCard(p,k,1)).join(""))}).join("")}</dl>`}
 const EXPL={note60ultra:{"Rear camera":["zoom","ois"]},note60pro:{"Rear camera":["ois"]},gt50pro:{"Gaming":["cool"]}};
 
 /* feature cards: each phone's own features, from its own specs */
