@@ -352,6 +352,8 @@ details.card .body{padding:0 24px 22px}
 
 footer{padding:48px 0 60px;color:var(--text3);font-size:13px;border-top:1px solid var(--line);margin-top:40px}
 footer p{margin:4px 0}
+/* the signature is one white picture used as a stencil, so it takes the colour of the text in light and dark. The name is already in the line under it, so screen readers skip it. */
+.sign{display:block;width:148px;aspect-ratio:720/279;margin:0 0 16px;margin-inline-start:-3px;background:var(--text2);-webkit-mask:url(img/amr-nasr-sign.webp) center/contain no-repeat;mask:url(img/amr-nasr-sign.webp) center/contain no-repeat}
 
 @media (max-width:520px){
   .wrap{padding:0 16px}
@@ -3559,7 +3561,7 @@ Object.assign(UI,{
   footOn:["Your answers, scores and badges stay on this device. When you send your challenge result, the store you picked and your score go to the store ranking, with a random code that stops repeats. We also count which pages get opened, with no personal details.","إجاباتك ونقاطك وشاراتك تبقى على هذا الجهاز. وإذا أرسلت نتيجة التحدي ينضاف المتجر اللي اخترته ونتيجتك لترتيب المتاجر، ومعهم رمز عشوائي يمنع التكرار. ونعدّ الصفحات اللي تنفتح، بدون أي بيانات شخصية."]
 });
 const CFG={sheet:""};
-const foot=()=>{$("#foot").innerHTML=`<p>${T("footer1")}</p><p>${T("footer2")}</p><p>${T(online()?"footOn":"footOff")}</p>`};
+const foot=()=>{$("#foot").innerHTML=`<i class="sign" aria-hidden="true"></i><p>${T("footer1")}</p><p>${T("footer2")}</p><p>${T(online()?"footOn":"footOff")}</p>`};
 const online=()=>/^https:\/\//.test(CFG.sheet);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const jget=(k,d)=>{try{const v=JSON.parse(store.get(k)||"null");return v==null?d:v}catch(e){return d}},jset=(k,v)=>store.set(k,JSON.stringify(v));
@@ -3868,7 +3870,7 @@ try{(function(){
 /* ================= the win badge: opens after a game at 65 of 100 (silver) or 90 (gold), and when the week's challenge is finished =================
    It opens again for the same game only when silver turns to gold. Saved on this phone only. The badge and its picture are made in games/win.js. If that file is missing, the results stay as they are. */
 const WB={m:null};
-const wbMod=()=>WB.m||(WB.m=import("./games/win.js?v=1").catch(e=>{WB.m=null;throw e}));
+const wbMod=()=>WB.m||(WB.m=import("./games/win.js?v=2").catch(e=>{WB.m=null;throw e}));
 const wbLvl=(p,max)=>p>=max*.9?2:p>=max*.65?1:0,wbLog=()=>jget("ia-win",{});
 /* enamel: the colour of the game, except where gold would vanish on it */
 const WBC={hot70:"#1f78ad",note60pro:"#363b55",smart20hd:"#c4460f"};

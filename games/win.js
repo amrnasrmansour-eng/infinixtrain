@@ -95,10 +95,10 @@ function flat(o,px){const c=document.createElement("canvas");c.width=c.height=px
   path(0);x.fillStyle=G();x.fill();path(.15);x.fillStyle=o.color;x.fill();const {cv}=relief(o),e=document.createElement("canvas");e.width=e.height=Z;const y=e.getContext("2d");y.drawImage(cv,0,0);y.globalCompositeOperation="source-in";const l=y.createLinearGradient(0,60,0,460);l.addColorStop(0,M[2]);l.addColorStop(1,M[1]);y.fillStyle=l;y.fillRect(0,0,Z,Z);const w=2*k*.92;x.drawImage(e,(px-w)/2,(px-w)/2,w,w);return c}
 export function still(o,px=256,ax=.13,ay=-.3){const c=document.createElement("canvas");c.width=c.height=px;const r=gl3(c,o),out=document.createElement("canvas");out.width=out.height=px;if(!r)return flat(o,px);r.draw(ax,ay,{sweep:-.75});out.getContext("2d").drawImage(c,0,0);r.end();return out}
 
-/* ---------- the picture to send: no name on it, only the game or the week and the score ---------- */
+/* ---------- the picture to send: no promoter's name on it, only the game or the week, the score and Amr Nasr's signature ---------- */
 const mixc=(h,k)=>"rgb("+rgb(h).map(v=>Math.round(v*255*k)).join(",")+")";
-export async function card(o){const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),f=o.font||"sans-serif",M=MT[o.gold?"gold":"silver"];
-  const ic=new Image();if(!o.plain)ic.src="icons/icon-192.png?v=1";await Promise.race([ic.decode().catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
+export async function card(o){const W=1080,H=1440,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),f=o.font||"sans-serif",M=MT[o.gold?"gold":"silver"];
+  const ic=new Image(),sg=new Image();if(!o.plain){ic.src="icons/icon-192.png?v=1";sg.src="img/amr-nasr-sign.webp"}await Promise.race([Promise.all([ic,sg].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,1500))]);
   x.fillStyle="#0b0d12";x.fillRect(0,0,W,H);let g=x.createRadialGradient(W/2,500,60,W/2,500,860);g.addColorStop(0,mixc(o.color,.62));g.addColorStop(.55,mixc(o.color,.2));g.addColorStop(1,"rgba(11,13,18,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
   x.save();x.translate(W/2,500);x.fillStyle="rgba(255,255,255,.045)";for(let i=0;i<18;i++){x.rotate(TAU/18);x.beginPath();x.moveTo(0,0);x.lineTo(-70,-1100);x.lineTo(70,-1100);x.closePath();x.fill()}x.restore();
   g=x.createRadialGradient(W/2,890,10,W/2,890,330);g.addColorStop(0,"rgba(0,0,0,.6)");g.addColorStop(1,"rgba(0,0,0,0)");x.save();x.translate(0,890*.86);x.scale(1,.14);x.translate(0,0);x.fillStyle=g;x.fillRect(0,400,W,1000);x.restore();
@@ -106,7 +106,9 @@ export async function card(o){const W=1080,H=1350,c=document.createElement("canv
   x.textAlign="center";x.textBaseline="alphabetic";x.direction=o.rtl?"rtl":"ltr";
   const put=(t,y,s,w,col)=>{do{x.font=`${w} ${s}px ${f}`;s-=2}while(x.measureText(t).width>W-120&&s>26);x.fillStyle=col;x.fillText(t,W/2,y)};
   put(o.cardTitle||o.title,1040,74,800,"#fff");put(o.sub,1120,44,600,M[2]);if(o.note)put(o.note,1180,36,500,"rgba(255,255,255,.78)");
-  x.direction="ltr";x.font=`600 34px ${f}`;const t="Infinix Academy KSA  ·  infinixtrain.lol",w=x.measureText(t).width,q=ic.naturalWidth?66:0;if(q)x.drawImage(ic,W/2-(w+q)/2,1246,48,48);x.fillStyle="rgba(255,255,255,.86)";x.textAlign="left";x.fillText(t,W/2-(w+q)/2+q,1282);
+  /* the signature, like the one at the foot of a certificate */
+  if(sg.naturalWidth){x.globalAlpha=.94;o.note?x.drawImage(sg,W/2-145,1218,290,112):x.drawImage(sg,W/2-160,1186,320,124);x.globalAlpha=1}
+  x.direction="ltr";x.font=`600 34px ${f}`;const t="Infinix Academy KSA  ·  infinixtrain.lol",w=x.measureText(t).width,q=ic.naturalWidth?66:0;if(q)x.drawImage(ic,W/2-(w+q)/2,1354,48,48);x.fillStyle="rgba(255,255,255,.86)";x.textAlign="left";x.fillText(t,W/2-(w+q)/2+q,1390);
   try{return await new Promise(r=>c.toBlob(r,"image/jpeg",.92))}catch(e){if(o.plain)throw e;return card({...o,plain:true})}}
 
 /* ---------- full screen ---------- */
