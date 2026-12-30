@@ -3123,7 +3123,7 @@ function reveal(){
   if(!io) io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   els.forEach(e=>io.observe(e));
 }
-const LV="15";
+const LV="16";
 function needLang(l,cb){if(["en","ar"].includes(l)||(window.IA_TR||{})[l]){cb();return}const sc=document.createElement("script");sc.src=`lang/${l}.js?v=${LV}`;sc.onerror=()=>cb();sc.onload=()=>{const z=(window.IA_TRZ||{})[l];if(typeof z!=="string"||!window.DecompressionStream){cb();return}const u=Uint8Array.from(atob(z),c=>c.charCodeAt(0));new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(t=>{window.IA_TR=window.IA_TR||{};window.IA_TR[l]=JSON.parse(t)}).catch(()=>{}).finally(()=>cb())};document.head.appendChild(sc)}
 function applyLang(l){S.lang=l;S.tl=l;document.documentElement.lang=HTML_LANG[l]||l;document.documentElement.dir=rtl()?"rtl":"ltr"}
 function setLang(l){
@@ -3881,12 +3881,12 @@ try{(function(){
 /* ================= the win badge: opens after a game at 65 of 100 (silver) or 90 (gold), and when the week's challenge is finished =================
    It opens again for the same game only when silver turns to gold. Saved on this phone only. The badge and its picture are made in games/win.js. If that file is missing, the results stay as they are. */
 const WB={m:null};
-const wbMod=()=>WB.m||(WB.m=import("./games/win.js?v=2").catch(e=>{WB.m=null;throw e}));
+const wbMod=()=>WB.m||(WB.m=import("./games/win.js?v=3").catch(e=>{WB.m=null;throw e}));
 const wbLvl=(p,max)=>p>=max*.9?2:p>=max*.65?1:0,wbLog=()=>jget("ia-win",{});
 /* enamel: the colour of the game, except where gold would vanish on it */
 const WBC={hot70:"#1f78ad",note60pro:"#363b55",smart20hd:"#c4460f"};
 const wbIso=v=>"\u2068"+v+"\u2069";
-function wbWords(){return {send:L(["Send the badge picture","أرسل صورة الوسام"]),go:L(["Continue","كمّل"]),turn:L(["Turn it with your finger","حرّكه بأصبعك"]),hold:L(["Press and hold the picture and save it, then send it to the group.","اضغط مطوّلاً على الصورة واحفظها، وبعدها أرسلها للجروب."]),save:L(["Save the picture","احفظ الصورة"])}}
+function wbWords(){return {send:L(["Send the badge picture","أرسل صورة الوسام"]),go:L(["Continue","كمّل"]),turn:L(["Turn it with your finger","حرّكه بأصبعك"]),hold:L(["Press and hold the picture and save it, then send it to the group.","اضغط مطوّلاً على الصورة واحفظها، وبعدها أرسلها للجروب."]),save:L(["Save the picture","احفظ الصورة"]),pc:L(["Save the picture, then send it to the group.","احفظ الصورة، وبعدها أرسلها للجروب."])}}
 /* what the badge of a game, or of this week, says now */
 function wbData(id){const base={words:wbWords(),rtl:rtl(),calm:reduce(),font:getComputedStyle(document.body).fontFamily};
   if(id==="week"){const n=weekN(),g=chLog()[n];if(!g)return null;const k=streak(n);

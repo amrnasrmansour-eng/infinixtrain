@@ -1,6 +1,6 @@
 /* Infinix Academy KSA: the win badge. One solid badge in WebGL, drawn by our own code with no library. Loaded only when a game or the weekly challenge opens. Nothing leaves the phone.
    open(o)  shows the badge full screen. still(o,px)  gives a picture of it. card(o)  gives the picture to send.
-   o={kind:"game"|"week", id, gold, color:"#rrggbb", stars:n, title, cardTitle, sub, note, words:{send,go,turn,hold,save}, rtl, calm, tone, font} */
+   o={kind:"game"|"week", id, gold, color:"#rrggbb", stars:n, title, cardTitle, sub, note, words:{send,go,turn,hold,save,pc}, rtl, calm, tone, font} */
 const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rad=d=>d*Math.PI/180;
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 
@@ -88,16 +88,23 @@ function gl3(cv,o){let g=null;try{const q={alpha:true,antialias:true,premultipli
     const U=n=>g.getUniformLocation(p,n),uR=U("R"),uS=U("S"),uW=U("W"),uF=U("F");g.uniform3fv(U("C"),rgb(o.color));MT[o.gold?"gold":"silver"].forEach((c,i)=>g.uniform3fv(U("A"+i),rgb(c)));
     g.enable(g.DEPTH_TEST);g.enable(g.CULL_FACE);g.clearColor(0,0,0,0);
     return {draw(ax,ay,{s=1,z=0,sweep=-9,flash=0}={}){g.viewport(0,0,cv.width,cv.height);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.uniformMatrix3fv(uR,false,rot(ax,ay,z));g.uniform2f(uS,.86*s,0);g.uniform1f(uW,sweep);g.uniform1f(uF,flash);g.drawElements(g.TRIANGLES,m.ix.length,g.UNSIGNED_SHORT,0)},
+      /* the drawing as plain pixels, or null when the graphics card gave nothing back */
+      read(){const w=cv.width,h=cv.height,a=new Uint8Array(w*h*4);g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,a);if(g.isContextLost())return null;const m=new ImageData(w,h),d=m.data;let lit=0;
+        for(let y=0;y<h;y++)for(let i=(h-1-y)*w*4,j=y*w*4,e=i+w*4;i<e;i+=4,j+=4){const q=a[i+3];if(!q)continue;const k=255/q;d[j]=a[i]*k;d[j+1]=a[i+1]*k;d[j+2]=a[i+2]*k;d[j+3]=q;if(q>200&&Math.max(a[i],a[i+1],a[i+2])>40)lit++}
+        return lit>w*h*.2?m:null},
       end(){const e=g.getExtension("WEBGL_lose_context");if(e)e.loseContext()},lost:()=>g.isContextLost()}}
   catch(e){console.warn("badge without 3D:",e);return null}}
-/* phones with no WebGL get the same badge, flat */
-function flat(o,px){const c=document.createElement("canvas");c.width=c.height=px;const x=c.getContext("2d"),k=px/2*.86,O=outline(o.kind),M=MT[o.gold?"gold":"silver"],path=d=>{x.beginPath();O.forEach(q=>x.lineTo(px/2+(q[0]-q[2]*d)*k,px/2-(q[1]-q[3]*d)*k));x.closePath()},G=()=>{const l=x.createLinearGradient(px*.2,px*.1,px*.8,px*.9);[[0,M[2]],[.35,M[1]],[.6,M[2]],[1,M[0]]].forEach(s=>l.addColorStop(...s));return l};
+/* the same badge, flat, for a device with no WebGL or whose graphics card gave nothing back */
+function flat(o,px){const c=document.createElement("canvas");c.width=c.height=px;const x=c.getContext("2d",{willReadFrequently:true}),k=px/2*.86,O=outline(o.kind),M=MT[o.gold?"gold":"silver"],path=d=>{x.beginPath();O.forEach(q=>x.lineTo(px/2+(q[0]-q[2]*d)*k,px/2-(q[1]-q[3]*d)*k));x.closePath()},G=()=>{const l=x.createLinearGradient(px*.2,px*.1,px*.8,px*.9);[[0,M[2]],[.35,M[1]],[.6,M[2]],[1,M[0]]].forEach(s=>l.addColorStop(...s));return l};
   path(0);x.fillStyle=G();x.fill();path(.15);x.fillStyle=o.color;x.fill();const {cv}=relief(o),e=document.createElement("canvas");e.width=e.height=Z;const y=e.getContext("2d");y.drawImage(cv,0,0);y.globalCompositeOperation="source-in";const l=y.createLinearGradient(0,60,0,460);l.addColorStop(0,M[2]);l.addColorStop(1,M[1]);y.fillStyle=l;y.fillRect(0,0,Z,Z);const w=2*k*.92;x.drawImage(e,(px-w)/2,(px-w)/2,w,w);return c}
-export function still(o,px=256,ax=.13,ay=-.3){const c=document.createElement("canvas");c.width=c.height=px;const r=gl3(c,o),out=document.createElement("canvas");out.width=out.height=px;if(!r)return flat(o,px);r.draw(ax,ay,{sweep:-.75});out.getContext("2d").drawImage(c,0,0);r.end();return out}
+/* never an empty picture: the pixels are read and checked before the drawing is let go, then a second try, then the flat badge */
+export function still(o,px=256,ax=.13,ay=-.3){for(let i=0;i<2;i++){const c=document.createElement("canvas");c.width=c.height=px;const r=gl3(c,o);if(!r)break;let m=null;try{r.draw(ax,ay,{sweep:-.75});m=r.read()}catch(e){console.warn("badge copy:",e)}r.end();
+  if(m){const out=document.createElement("canvas");out.width=out.height=px;out.getContext("2d",{willReadFrequently:true}).putImageData(m,0,0);return out}}
+  return flat(o,px)}
 
 /* ---------- the picture to send: no promoter's name on it, only the game or the week, the score and Amr Nasr's signature ---------- */
 const mixc=(h,k)=>"rgb("+rgb(h).map(v=>Math.round(v*255*k)).join(",")+")";
-export async function card(o){const W=1080,H=1440,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),f=o.font||"sans-serif",M=MT[o.gold?"gold":"silver"];
+export async function card(o){const W=1080,H=1440,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true}),f=o.font||"sans-serif",M=MT[o.gold?"gold":"silver"];
   const ic=new Image(),sg=new Image();if(!o.plain){ic.src="icons/icon-192.png?v=1";sg.src="img/amr-nasr-sign.webp"}await Promise.race([Promise.all([ic,sg].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,1500))]);
   x.fillStyle="#0b0d12";x.fillRect(0,0,W,H);let g=x.createRadialGradient(W/2,500,60,W/2,500,860);g.addColorStop(0,mixc(o.color,.62));g.addColorStop(.55,mixc(o.color,.2));g.addColorStop(1,"rgba(11,13,18,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
   x.save();x.translate(W/2,500);x.fillStyle="rgba(255,255,255,.045)";for(let i=0;i<18;i++){x.rotate(TAU/18);x.beginPath();x.moveTo(0,0);x.lineTo(-70,-1100);x.lineTo(70,-1100);x.closePath();x.fill()}x.restore();
@@ -131,10 +138,11 @@ export function open(o){close();
   if(!document.getElementById("wbcss")){const s=document.createElement("style");s.id="wbcss";s.textContent=CSS;document.head.append(s)}
   const w=o.words,M=MT[o.gold?"gold":"silver"],el=document.createElement("div");el.className="wb";el.dir=o.rtl?"rtl":"ltr";el.style.setProperty("--wc",o.color);el.style.setProperty("--wm",M[2]);el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","wbh");
   el.innerHTML=`<canvas class="wb-fx" aria-hidden="true"></canvas><canvas class="wb-b" tabindex="0" role="img"></canvas><div class="wb-t"><h2 id="wbh" tabindex="-1"></h2><p class="wb-s"></p><p class="wb-n"></p></div><div class="wb-p"><img alt=""><p></p></div><div class="wb-a"><button type="button" class="wb-g wb-m"></button><button type="button" class="wb-g wb-d" hidden></button><button type="button" class="wb-k"></button></div>`;
-  const q=s=>el.querySelector(s),cv=q(".wb-b"),fx=q(".wb-fx");q("h2").textContent=o.title;q(".wb-s").textContent=o.sub;q(".wb-n").textContent=o.note||(o.calm?"":w.turn);q(".wb-m").textContent=w.send;q(".wb-k").textContent=w.go;q(".wb-d").textContent=w.save;q(".wb-p p").textContent=w.hold;cv.setAttribute("aria-label",o.title+". "+(o.calm?"":w.turn));
+  const q=s=>el.querySelector(s),pc=matchMedia("(hover:hover) and (pointer:fine)").matches,fx=q(".wb-fx");q("h2").textContent=o.title;q(".wb-s").textContent=o.sub;q(".wb-n").textContent=o.note||(o.calm?"":w.turn);q(".wb-m").textContent=w.send;q(".wb-k").textContent=w.go;q(".wb-d").textContent=w.save;q(".wb-p p").textContent=pc&&w.pc||w.hold;let cv=q(".wb-b");cv.setAttribute("aria-label",o.title+". "+(o.calm?"":w.turn));
   const from=document.activeElement,back=[...document.body.children].filter(e=>e!==el&&!e.inert&&!/^(SCRIPT|STYLE)$/.test(e.tagName));document.body.append(el);back.forEach(e=>e.inert=true);
   const D=Math.min(2,devicePixelRatio||1),px=Math.round(Math.min(cv.clientWidth||320,440)*D);cv.width=cv.height=px;let r=gl3(cv,o);
-  if(!r){const n=cv.cloneNode();n.width=n.height=px;n.getContext("2d").drawImage(flat(o,px),0,0);cv.replaceWith(n);n.style.cursor="auto";n.removeAttribute("tabindex");n.setAttribute("aria-label",o.title);if(!o.note)q(".wb-n").textContent=""}
+  const plain=()=>{const n=cv.cloneNode();n.width=n.height=px;n.getContext("2d").drawImage(flat(o,px),0,0);cv.replaceWith(n);cv=n;n.style.cursor="auto";n.removeAttribute("tabindex");n.setAttribute("aria-label",o.title);if(!o.note)q(".wb-n").textContent=""};
+  if(!r)plain();else cv.addEventListener("webglcontextlost",()=>{if(!dead&&r){r=null;drag=null;plain()}});
   let raf=0,dead=false,t0=0,last=0,ax=0,ay=0,vx=0,vy=0,drag=null,rest=0,hit=false;const P=[],X=fx.getContext("2d");let fw=0,fh=0,ox=0,oy=0,R=0;
   const HOME=[.12,-.26],LAND=.95;
   function burst(){fw=fx.clientWidth;fh=fx.clientHeight;const k=Math.min(1.5,D);fx.width=fw*k;fx.height=fh*k;X.scale(k,k);const b=cv.getBoundingClientRect();ox=b.left+b.width/2;oy=b.top+b.height/2;R=b.width*.4;const c=o.gold?["#fff3c4","#f3c04b","#dc982b","#ffdf8a"]:["#ffffff","#cfd6e0","#99a3b1","#eef2f7"];
@@ -160,9 +168,9 @@ export function open(o){close();
     cv.addEventListener("keydown",e=>{const d={ArrowLeft:[0,-3],ArrowRight:[0,3],ArrowUp:[-3,0],ArrowDown:[3,0]}[e.key];if(!d||!hit)return;e.preventDefault();vx+=d[0];vy+=d[1];rest=0;kick()})}
   /* the picture is made early, because an iPhone opens the share sheet only straight from the tap */
   let file=null,url="";const made=new Promise(z=>setTimeout(z,o.calm?60:1500)).then(()=>dead?null:card(o)).then(b=>{if(b&&!dead){file=new File([b],"infinix-badge.jpg",{type:"image/jpeg"});url=URL.createObjectURL(b);q(".wb-p img").src=url;q(".wb-p img").alt=o.title+". "+o.sub}}).catch(e=>console.warn("badge picture:",e));
-  const pic=()=>{el.classList.add("pic");el.scrollTop=0;if(o.save||window.IA_SAVE)q(".wb-d").hidden=false;q(".wb-k").focus({preventScroll:true})};
-  q(".wb-m").addEventListener("click",()=>{if(file){let can=false;try{can=!!navigator.canShare&&navigator.canShare({files:[file]})}catch(e){}if(can){navigator.share({files:[file]}).catch(e=>{if(e&&e.name!=="AbortError")pic()});return}pic()}else made.then(()=>file&&!dead&&pic())});
-  q(".wb-d").addEventListener("click",()=>{const s=o.save||window.IA_SAVE;if(s&&file)s(file)});
+  const pic=()=>{el.classList.add("pic");el.scrollTop=0;const d=q(".wb-d");if(pc||o.save||window.IA_SAVE)d.hidden=false;(pc?d:q(".wb-k")).focus({preventScroll:true})};
+  q(".wb-m").addEventListener("click",()=>{if(file){let can=false;if(!pc)try{can=!!navigator.canShare&&navigator.canShare({files:[file]})}catch(e){}if(can){navigator.share({files:[file]}).catch(e=>{if(e&&e.name!=="AbortError")pic()});return}pic()}else made.then(()=>file&&!dead&&pic())});
+  q(".wb-d").addEventListener("click",()=>{const s=o.save||window.IA_SAVE;if(!file)return;if(s)return s(file);const a=document.createElement("a");a.href=url;a.download=file.name;el.append(a);a.click();a.remove()});
   const key=e=>{if(e.key==="Escape"){e.preventDefault();end()}else if(e.key==="Tab"){const f=[...el.querySelectorAll("button,canvas[tabindex]")].filter(b=>!b.hidden&&b.offsetParent),i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}};
   function end(){if(dead)return;dead=true;live=null;cancelAnimationFrame(raf);removeEventListener("keydown",key,true);removeEventListener("hashchange",end);back.forEach(e=>e.inert=false);el.classList.remove("on");if(r)setTimeout(r.end,300);if(url)setTimeout(()=>URL.revokeObjectURL(url),4000);setTimeout(()=>el.remove(),o.calm?0:220);if(from&&from.isConnected)from.focus({preventScroll:true});if(o.done)o.done()}
   live=end;q(".wb-k").addEventListener("click",end);addEventListener("keydown",key,true);addEventListener("hashchange",end);
