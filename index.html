@@ -1511,6 +1511,12 @@ html :is(#app :is(.sk-back,.bdg a,.say-t .chip,.ch-chains .chip,.ch-tabs .chip,.
 .subnav{gap:8px; padding-top:5px; margin-top:-5px}
 html .subnav .pill{font-weight:600}
 @media (min-width:760px){.subnav{gap:6px}html .subnav .pill{padding:0 11px}}
+/* the top menu on a computer (with a mouse): a finger can slide the row, a mouse can't, so there every button has to show. The buttons come a little closer where that is enough, English gets a wider bar, and a narrow window gets a second row. Phones and tablets keep the sliding row. */
+@media (min-width:760px) and (hover:hover) and (pointer:fine){.subnav{flex-wrap:wrap; overflow:visible; row-gap:8px} .seg{top:calc(var(--toph,99px) + 5px)} .grouptitle[id]{scroll-margin-top:calc(var(--toph,99px) + 13px)}}
+@media (min-width:900px) and (max-width:1039px) and (hover:hover) and (pointer:fine){html:not(:lang(en)) .subnav{column-gap:4px}html:not(:lang(en)) .subnav .pill{padding:0 7px}}
+@media (min-width:1040px) and (hover:hover) and (pointer:fine){html:lang(bn) .subnav{column-gap:5px}html:lang(bn) .subnav .pill{padding:0 10px}}
+@media (min-width:1120px) and (hover:hover) and (pointer:fine){html:lang(en) :is(.top .bar,.subnav){max-width:1180px}html:lang(en) .subnav{column-gap:4px}html:lang(en) .subnav .pill{padding:0 8px}}
+@media (min-width:1200px) and (hover:hover) and (pointer:fine){html:lang(en) .subnav{column-gap:5px}html:lang(en) .subnav .pill{padding:0 10px}}
 /* chosen: one solid dark key */
 html :is(#app :is(.say-t .chip,.ch-chains .chip,.ch-tabs .chip)[aria-pressed="true"],.subnav .pill[aria-current="page"]){color:var(--bg); border-color:var(--text); background:var(--text); box-shadow:-2px -2px 5px var(--hi),2px 4px 8px var(--lo),inset 0 1px 0 rgba(255,255,255,.28)}
 html #app .seg :is(button,a):not([aria-selected="true"]){color:var(--kt)}
@@ -3194,6 +3200,8 @@ const PLACE={m:{},u:{},k:"",n:0,y:0,back:null,from:""};
     const prev=PLACE.u[PLACE.from];e.preventDefault();const h=PLACE.h;history.back();
     setTimeout(()=>{if(PLACE.h===h){want=prev||null;location.hash=a.getAttribute("href")}},600)});
 }
+/* the top bar can have two rows in a narrow window on a computer; what sticks under it reads its height from here */
+if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--toph",document.querySelector(".top").offsetHeight+"px")).observe(document.querySelector(".top"));
 /* phone pages: the tabs fold to one row while they stick, and a tapped tab always shows its own start */
 {
   const Q=()=>app.querySelector(".fxp .seg"),line=()=>document.querySelector(".top").offsetHeight+4,ONE=56;
