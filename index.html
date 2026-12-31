@@ -27,7 +27,14 @@
   const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   const saved=()=>{const t=get(KEY);return t==="light"||t==="dark"?t:null},savedLook=()=>get(LK)==="glass";
   const glass=()=>root.dataset.look==="glass",now=()=>root.dataset.theme||(dark.matches?"dark":"light");
-  const paint=()=>{const g=glass(),t=g?now():root.dataset.theme;if(bar)bar.remove();bar=null;if(!t)return;const d=t==="dark";bar=own[d?1:0].cloneNode();bar.media="all";if(g)bar.content=d?"#161a37":"#cbcce2";own[0].before(bar)};
+  /* Safari on iOS 26 does not read theme-color: it takes the strip behind the clock from the background of a fixed element at the top edge, and keeps the first colour it read.
+     So a thin, almost clear line in the right colour sits there, and a new one replaces it at every change. iPhone and iPad only. */
+  const ios=!!(window.CSS&&CSS.supports("-webkit-touch-callout","none"));let line=null;
+  const strip=()=>{if(!ios)return;if(!document.body){addEventListener("DOMContentLoaded",strip,{once:true});return}
+    if(line)line.remove();line=document.createElement("div");line.setAttribute("aria-hidden","true");
+    line.style.cssText="position:fixed;top:0;left:0;right:0;height:12px;z-index:51;opacity:.12;pointer-events:none;background-color:"+(bar||own[now()==="dark"?1:0]).content;document.body.append(line)};
+  const paint=()=>{meta();strip()};
+  const meta=()=>{const g=glass(),t=g?now():root.dataset.theme;if(bar)bar.remove();bar=null;if(!t)return;const d=t==="dark";bar=own[d?1:0].cloneNode();bar.media="all";if(g)bar.content=d?"#161a37":"#cbcce2";own[0].before(bar)};
   const wear=(t,g)=>{if((root.dataset.theme||null)===t&&glass()===g)return;root.classList.add("flip");if(t)root.dataset.theme=t;else delete root.dataset.theme;if(g)root.dataset.look="glass";else delete root.dataset.look;paint();seen();requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove("flip")))};
   const again=()=>wear(saved(),savedLook());
   window.IA_LOOK={paint,now,glass,flip(){const t=now()==="dark"?"light":"dark";put(KEY,t);wear(t,glass())},onchange(f){seen=f},
@@ -37,10 +44,10 @@
         const r=key.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,m=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));root.classList.add("opens");busy=true;
         const v=document.startViewTransition(f);v.ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${m}px at ${x}px ${y}px)`]},{duration:560,easing:"cubic-bezier(.32,.72,0,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});const end=()=>{busy=false;root.classList.remove("opens")};v.finished.then(end,end)};
       if(!g)return go();busy=true;const i=new Image();i.src=`img/glass-${now()==="dark"?"night":"dawn"}-${innerWidth<760?"phone":"pane"}.webp?v=1`;Promise.race([i.decode(),new Promise(r=>setTimeout(r,500))]).catch(()=>{}).then(go)}};
-  again();
-  dark.addEventListener&&dark.addEventListener("change",()=>{if(glass())paint();seen()});
+  again();strip();
+  dark.addEventListener&&dark.addEventListener("change",()=>{if(glass())paint();else strip();seen()});
   addEventListener("storage",e=>{if(e.key===KEY||e.key===LK||e.key===null)again()}); /* the site open in a second tab */
-  addEventListener("pageshow",e=>{if(e.persisted)again()});
+  addEventListener("pageshow",e=>{if(e.persisted){again();strip()}});
 }
 </script>
 <style>
