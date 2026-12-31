@@ -1803,6 +1803,16 @@ html.soft[dir="rtl"] #app .svgrid dd bdi{display:inline-block;max-width:100%}
 }
 @media (max-width:340px){html.soft #app .bigstats .mi{display:none}}
 </style>
+<style>
+/* ================= NOTE 60 Pro in black: what is special about the Pininfarina edition ================= */
+.pfe{margin-bottom:12px}
+.pfe .body{display:grid;gap:14px}
+.pfe .body p{font-size:16px;line-height:1.6;margin:0}
+.pfe .body p b{color:var(--text)}
+.pfe .body p+p{margin-top:8px}
+.pfe img{display:block;width:100%;max-width:450px;height:auto;border-radius:14px}
+@media (min-width:700px){.pfe .body{grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:center}}
+</style>
 </head>
 <body>
 <script>
@@ -3261,9 +3271,16 @@ function phonePage(p){
   <div id="panel" role="tabpanel">${panel(p)}</div></div>
   ${vids(p.id)}</div></div>`;
 }
+/* NOTE 60 Pro in black is the Pininfarina edition: one closed card over the specs, and its own thickness and memory */
+const isPf=p=>p.id==="note60pro"&&colKey(p)==="black";
+const pfSpecs=p=>isPf(p)?{...p,specs:p.specs.map(s=>s[0][0]==="Build"?[s[0],s[1].replace("7.45mm","7.36mm")]:s[0][0]==="Memory"?[s[0],"8GB + 256GB"]:s)}:p;
+const pfCard=p=>isPf(p)?`<details class="card pfe" id="pfe"><summary><span class="t"><h3>${L(["What's special about the Pininfarina edition?","وش المميز في إصدار بينينفارينا؟"])}</h3></span><span class="plus">${ICON.plus}</span></summary><div class="body"><img src="img/pf-box.webp" width="450" height="296" loading="lazy" decoding="async" alt="${L(["The Pininfarina edition box: case, wireless charger, charger, cable and SIM pin","علبة إصدار بينينفارينا: كفر، وشاحن لاسلكي، وشاحن، وكيبل، ودبوس شريحة"])}"><div><p><b>${L(["The look:","الشكل:"])}</b> ${L(["a back with a carbon-fibre look, and red accents.","ظهر يشبه الكاربون فايبر، ولمسات حمراء."])}</p><p><b>${L(["In its box:","في علبته:"])}</b> ${L(["a wireless charger, a wired charger and cable, a case with a magnetic ring, and a SIM pin shaped like a car.","شاحن لاسلكي، وشاحن سلكي مع كيبله، وكفر بحلقة مغناطيسية، ودبوس شريحة على شكل سيارة."])}</p><div class="tryit"><b>${T("sayThis")}</b>${L(["The design is by Pininfarina, the Italian studio known for luxury car design, and there's a wireless charger in the box.","التصميم من Pininfarina، الاستوديو الإيطالي المعروف بتصميم السيارات الفاخرة، ومعه شاحن لاسلكي في العلبة."])}</div></div></div></details>`:"";
+function pfSwap(p){const g=$("#panel .svgrid"),c=$("#pfe");if(p.id!=="note60pro"||S.tab!=="specs"||!g||isPf(p)===!!c)return;
+  if(c)c.remove();else $("#panel").insertAdjacentHTML("afterbegin",pfCard(p));
+  const n=document.createElement("div");n.innerHTML=specGrid(pfSpecs(p));const o=[...g.children];[...n.firstChild.children].forEach((x,i)=>{if(o[i]&&x.textContent!==o[i].textContent){x.classList.add("in");o[i].replaceWith(x)}})}
 function panel(p){
   const t=S.tab;
-  if(t==="specs") return `${specGrid(p)}<p class="mini">${L(["Specs are for the version sold in Saudi Arabia. Check the box if anything differs.","المواصفات حسب النسخة المباعة في السعودية. تأكد من العلبة عند أي اختلاف."])}</p>`;
+  if(t==="specs") return `${pfCard(p)}${specGrid(pfSpecs(p))}<p class="mini">${L(["Specs are for the version sold in Saudi Arabia. Check the box if anything differs.","المواصفات حسب النسخة المباعة في السعودية. تأكد من العلبة عند أي اختلاف."])}</p>`;
   if(t==="scripts") return `<div class="grid two">${p.scripts.map(s=>`<article class="card rv"><div class="who"><span class="dot">${ICON.user}</span><h3>${L(s.who)}</h3></div><p class="say">${L(s.say)}</p></article>`).join("")}</div>`;
   if(t==="objections") return `<div class="grid two">${p.objections.map(o=>`<article class="card rv"><span class="small">${T("customerSays")}</span><p class="q">«${L(o.q)}»</p><span class="small">${T("youSay")}</span>${o.a.map(a=>`<p class="ans">${L(a)}</p>`).join("")}</article>`).join("")}</div>`;
   if(t==="fabe") return `<div class="grid two">${p.fabe.map(f=>`<article class="card fabe rv">${["feature","advantage","benefit","evidence"].map((k,i)=>`<div><span class="k">${T(k)}</span><p>${L(f[i])}</p></div>`).join("")}</article>`).join("")}</div>`;
@@ -3475,7 +3492,7 @@ function reveal(){
   if(!io) io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   els.forEach(e=>io.observe(e));
 }
-const LV="22";
+const LV="23";
 function needLang(l,cb){if(["en","ar"].includes(l)||(window.IA_TR||{})[l]){cb();return}const sc=document.createElement("script");sc.src=`lang/${l}.js?v=${LV}`;sc.onerror=()=>cb();sc.onload=()=>{const z=(window.IA_TRZ||{})[l];if(typeof z!=="string"||!window.DecompressionStream){cb();return}const u=Uint8Array.from(atob(z),c=>c.charCodeAt(0));new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(t=>{window.IA_TR=window.IA_TR||{};window.IA_TR[l]=JSON.parse(t)}).catch(()=>{}).finally(()=>cb())};document.head.appendChild(sc)}
 function applyLang(l){S.lang=l;S.tl=l;document.documentElement.lang=HTML_LANG[l]||l;document.documentElement.dir=rtl()?"rtl":"ltr"}
 function setLang(l){
@@ -3497,7 +3514,7 @@ app.addEventListener("click",e=>{
   const sb=e.target.closest("[data-sw]");
   if(sb){const id=sb.dataset.sw,i=+sb.dataset.i,d=[...PHONES,...XPAD,...LAPTOPS].find(x=>x.id===id);if(!d)return;S.col[id]=i;const k=d.colors[i][2],c=CD[id+"-"+k],im=app.querySelector(`[data-hero="${id}"]`);
     if(im&&c){if(im.classList.contains("ph")){const h=+im.getAttribute("height");im.setAttribute("width",Math.round(h*c[0]/c[1]))}else{const w=+im.getAttribute("width");im.setAttribute("height",Math.round(w*c[1]/c[0]))}im.style.visibility="";im.src=`img/col-${id}-${k}.webp`;const st=im.closest(".p3d");if(st)st.style.setProperty("--m",`url('img/col-${id}-${k}.webp')`);if(im.animate&&!reduce())im.animate([{opacity:.25,transform:"scale(.96)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.2,.8,.2,1)"});im.alt=`${d.name} ${L(d.colors[i])}`}
-    sb.parentElement.querySelectorAll("[data-sw]").forEach(b=>b.setAttribute("aria-pressed",b===sb));app.querySelectorAll(".phero .colnow span").forEach((x,n)=>x.classList.toggle("on",n===i));return}
+    sb.parentElement.querySelectorAll("[data-sw]").forEach(b=>b.setAttribute("aria-pressed",b===sb));app.querySelectorAll(".phero .colnow span").forEach((x,n)=>x.classList.toggle("on",n===i));if(!d.kind)pfSwap(d);return}
   const tb=e.target.closest("[data-tab]");
   if(tb){S.tab=tb.dataset.tab;const p=anyDev(curRoute);if(p){document.querySelectorAll(".seg [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===S.tab));$("#panel").innerHTML=panel(p);reveal();PLACE.top()}return}
   const q=e.target.closest("[data-q]");
