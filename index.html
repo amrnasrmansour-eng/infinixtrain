@@ -16,21 +16,31 @@
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)">
 <script>
-/* ================= light or dark, chosen by hand =================
+/* ================= light or dark, and the glass look, chosen by hand =================
    No choice = the phone's own setting, as always. A tap on the sun or the moon in the top bar is saved as "ia-theme" on this phone and wins over the phone's setting.
+   The palette key puts the glass look on or takes it off, saved as "ia-look"; without it the site is in its usual look. Glass has a light and a dark side too.
    It runs before anything is drawn, so the page never opens in the other colours first. The phone's top strip follows the choice through one more theme-color line,
    which goes in as a new element each time: the Android app reads the strip again only when that list changes. */
 {
-  const KEY="ia-theme",root=document.documentElement,dark=matchMedia("(prefers-color-scheme: dark)"),own=[...document.querySelectorAll('meta[name="theme-color"]')];
-  let bar=null,seen=()=>{};
-  const saved=()=>{let t=null;try{t=localStorage.getItem(KEY)}catch(e){}return t==="light"||t==="dark"?t:null};
-  const paint=()=>{const t=root.dataset.theme;if(bar)bar.remove();bar=null;if(!t)return;bar=own[t==="dark"?1:0].cloneNode();bar.media="all";own[0].before(bar)};
-  const wear=t=>{if((root.dataset.theme||null)===t)return;root.classList.add("flip");if(t)root.dataset.theme=t;else delete root.dataset.theme;paint();seen();requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove("flip")))};
-  window.IA_LOOK={paint,now:()=>root.dataset.theme||(dark.matches?"dark":"light"),flip(){const t=this.now()==="dark"?"light":"dark";try{localStorage.setItem(KEY,t)}catch(e){}wear(t)},onchange(f){seen=f}};
-  wear(saved());
-  dark.addEventListener&&dark.addEventListener("change",()=>seen());
-  addEventListener("storage",e=>{if(e.key===KEY||e.key===null)wear(saved())}); /* the site open in a second tab */
-  addEventListener("pageshow",e=>{if(e.persisted)wear(saved())});
+  const KEY="ia-theme",LK="ia-look",root=document.documentElement,dark=matchMedia("(prefers-color-scheme: dark)"),own=[...document.querySelectorAll('meta[name="theme-color"]')];
+  let bar=null,seen=()=>{},busy=false;
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const saved=()=>{const t=get(KEY);return t==="light"||t==="dark"?t:null},savedLook=()=>get(LK)==="glass";
+  const glass=()=>root.dataset.look==="glass",now=()=>root.dataset.theme||(dark.matches?"dark":"light");
+  const paint=()=>{const g=glass(),t=g?now():root.dataset.theme;if(bar)bar.remove();bar=null;if(!t)return;const d=t==="dark";bar=own[d?1:0].cloneNode();bar.media="all";if(g)bar.content=d?"#161a37":"#cbcce2";own[0].before(bar)};
+  const wear=(t,g)=>{if((root.dataset.theme||null)===t&&glass()===g)return;root.classList.add("flip");if(t)root.dataset.theme=t;else delete root.dataset.theme;if(g)root.dataset.look="glass";else delete root.dataset.look;paint();seen();requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove("flip")))};
+  const again=()=>wear(saved(),savedLook());
+  window.IA_LOOK={paint,now,glass,flip(){const t=now()==="dark"?"light":"dark";put(KEY,t);wear(t,glass())},onchange(f){seen=f},
+    /* the glass look on or off: its picture first (6 KB on a phone), then the new look opens as a circle from the key, where the browser can and motion is welcome */
+    dress(key){if(busy)return;const g=!glass();put(LK,g?"glass":"plain");const go=()=>{busy=false;const f=()=>wear(root.dataset.theme||null,g);
+        if(!document.startViewTransition||!key||matchMedia("(prefers-reduced-motion: reduce)").matches||document.querySelector("#game,.gm,.gmhost"))return f();
+        const r=key.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,m=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));root.classList.add("opens");busy=true;
+        const v=document.startViewTransition(f);v.ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${m}px at ${x}px ${y}px)`]},{duration:560,easing:"cubic-bezier(.32,.72,0,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});const end=()=>{busy=false;root.classList.remove("opens")};v.finished.then(end,end)};
+      if(!g)return go();busy=true;const i=new Image();i.src=`img/glass-${now()==="dark"?"night":"dawn"}-${innerWidth<760?"phone":"pane"}.webp?v=1`;Promise.race([i.decode(),new Promise(r=>setTimeout(r,500))]).catch(()=>{}).then(go)}};
+  again();
+  dark.addEventListener&&dark.addEventListener("change",()=>{if(glass())paint();seen()});
+  addEventListener("storage",e=>{if(e.key===KEY||e.key===LK||e.key===null)again()}); /* the site open in a second tab */
+  addEventListener("pageshow",e=>{if(e.persisted)again()});
 }
 </script>
 <style>
@@ -1631,6 +1641,126 @@ html #app .gopt.right{border:2px solid #3fb950; background:#16321f} html #app .g
 .sv.ex .sv-art>:is(.v-scr,.v-zoom,.v-cool){position:absolute;left:50%;top:50%;translate:-50% -50%}
 @container (max-width:140px){.sv-art>.v-cx{transform:scale(.86)}}
 </style>
+<style>
+/* the key of the glass look: in the top bar where there is room for it, and on phones first in the row of sections, since the bar is full there */
+.dress{color:var(--text)}
+.bar .dress{display:none}
+.subnav .dress{scroll-margin-inline:20px}
+@media (min-width:480px){.bar .dress{display:inline-flex}.subnav .dress{display:none}}
+html.opens::view-transition-old(root),html.opens::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* ================= the glass look =================
+   A second dress over the same pages, on only while <html> has data-look="glass" (chosen with the palette key, see look-head).
+   It changes the material: colours, panes, edges and what is behind them. Sizes, order and words stay as they are.
+   Light = dunes at dawn, dark = the same dunes at night, so the sun and moon key goes on working.
+   The blur is already in the pictures (img/glass-*); the only live blur is the top bar, as in the usual look. Games keep their own dark board. */
+html[data-look="glass"]{
+  --bg:#ead7cb; --bg2:transparent; --surface:rgba(255,255,255,.5); --surface2:rgba(255,255,255,.42); --solid:#f7eee8;
+  --text:#17161c; --text2:#322d3a; --text3:#38333f; --line:rgba(66,44,62,.17);
+  --accent:#063e8a; --good:#0c5529; --bad:#96140a; --warn:#6e3900;
+  --k1:rgba(255,255,255,.74); --k2:rgba(255,255,255,.5); --kp:rgba(66,44,62,.16); --edge:rgba(255,255,255,.62); --well:rgba(66,44,62,.13);
+  --hi:rgba(255,255,255,0); --lo:rgba(70,38,40,.2); --kt:#322d3a; --b1:#2b7be0; --b2:#0a5cc8; --bp:#084a9f;
+  --sky:#c9c9e0; --veil:rgba(255,250,247,.72); --stick:#efe2da; --field:rgba(255,255,255,.56); --best:rgba(120,176,250,.5); --onbest:#063a80; --tone:22%; --draw:#0a5cc8; --drawg:#1a7f37;
+  --rim:inset 0 0 0 .5px rgba(255,255,255,.6),inset 1px 1.25px .5px rgba(255,255,255,.95),inset -1px -1px .5px rgba(255,255,255,.5);
+  --rim2:inset 0 0 0 .5px rgba(255,255,255,.35),inset 1px 1px .5px rgba(255,255,255,.7);
+  --lift:0 1px 2px rgba(70,38,40,.07),0 12px 28px -14px rgba(70,38,40,.3);
+  --shadow:var(--rim),var(--lift);
+  --pic:url(img/glass-dawn-phone.webp?v=1),linear-gradient(#cdcde2,#ecdcd2 38%,#e2c6b3);
+  --wide:url(img/glass-dawn.webp?v=1); --pane:url(img/glass-dawn-pane.webp?v=1),linear-gradient(#cdcde2,#ecdcd2 38%,#eccfbc);
+}
+@media (prefers-color-scheme:dark){html[data-look="glass"]:not([data-theme="light"]){
+  --bg:#1a1f3f; --bg2:transparent; --surface:rgba(150,170,235,.115); --surface2:rgba(160,178,238,.095); --solid:#262c4e;
+  --text:#f6f6fa; --text2:#d3d8e9; --text3:#ccd2e5; --line:rgba(200,212,255,.18);
+  --accent:#b6d7ff; --good:#79dd8d; --bad:#ffa294; --warn:#f7bd68;
+  --k1:rgba(190,205,255,.25); --k2:rgba(170,188,245,.15); --kp:rgba(4,8,26,.42); --edge:rgba(214,224,255,.27); --well:rgba(4,8,26,.36);
+  --hi:rgba(255,255,255,0); --lo:rgba(2,4,18,.42); --kt:#d3d8e9; --b1:#2b7be0; --b2:#0a5cc8; --bp:#084a9f;
+  --sky:#171c3a; --veil:rgba(28,34,66,.74); --stick:#242a4b; --field:rgba(4,8,26,.34); --best:rgba(70,140,250,.42); --onbest:#cfe4ff; --tone:11%; --draw:#2f7fe6; --drawg:#2a9142;
+  --rim:inset 0 0 0 .5px rgba(214,224,255,.2),inset 1px 1.25px .5px rgba(226,234,255,.42),inset -1px -1px .5px rgba(214,224,255,.17);
+  --rim2:inset 0 0 0 .5px rgba(214,224,255,.14),inset 1px 1px .5px rgba(226,234,255,.24);
+  --lift:0 1px 2px rgba(2,4,18,.2),0 14px 30px -14px rgba(2,4,18,.6);
+  --pic:url(img/glass-night-phone.webp?v=1),linear-gradient(#171b38,#3a3050 36%,#1c2145);
+  --wide:url(img/glass-night.webp?v=1); --pane:url(img/glass-night-pane.webp?v=1),linear-gradient(#171b38,#3a3050 36%,#1c2145);
+}}
+html[data-look="glass"][data-theme="dark"]{
+  --bg:#1a1f3f; --bg2:transparent; --surface:rgba(150,170,235,.115); --surface2:rgba(160,178,238,.095); --solid:#262c4e;
+  --text:#f6f6fa; --text2:#d3d8e9; --text3:#ccd2e5; --line:rgba(200,212,255,.18);
+  --accent:#b6d7ff; --good:#79dd8d; --bad:#ffa294; --warn:#f7bd68;
+  --k1:rgba(190,205,255,.25); --k2:rgba(170,188,245,.15); --kp:rgba(4,8,26,.42); --edge:rgba(214,224,255,.27); --well:rgba(4,8,26,.36);
+  --hi:rgba(255,255,255,0); --lo:rgba(2,4,18,.42); --kt:#d3d8e9; --b1:#2b7be0; --b2:#0a5cc8; --bp:#084a9f;
+  --sky:#171c3a; --veil:rgba(28,34,66,.74); --stick:#242a4b; --field:rgba(4,8,26,.34); --best:rgba(70,140,250,.42); --onbest:#cfe4ff; --tone:11%; --draw:#2f7fe6; --drawg:#2a9142;
+  --rim:inset 0 0 0 .5px rgba(214,224,255,.2),inset 1px 1.25px .5px rgba(226,234,255,.42),inset -1px -1px .5px rgba(214,224,255,.17);
+  --rim2:inset 0 0 0 .5px rgba(214,224,255,.14),inset 1px 1px .5px rgba(226,234,255,.24);
+  --lift:0 1px 2px rgba(2,4,18,.2),0 14px 30px -14px rgba(2,4,18,.6);
+  --pic:url(img/glass-night-phone.webp?v=1),linear-gradient(#171b38,#3a3050 36%,#1c2145);
+  --wide:url(img/glass-night.webp?v=1); --pane:url(img/glass-night-pane.webp?v=1),linear-gradient(#171b38,#3a3050 36%,#1c2145);
+}
+/* what is behind the panes: one flat picture that stays put while the page moves. lvh, so an iPhone's bar coming and going does not resize it */
+html[data-look="glass"] body::before{content:"";position:fixed;z-index:-1;top:0;left:0;right:0;height:100vh;height:100lvh;pointer-events:none;background:var(--pic);background-size:cover;background-position:center}
+@media (min-width:760px){html[data-look="glass"] body::before{background-image:var(--pane)}}
+/* a wide window: the page lies on one large pane, and the dunes are sharp on both sides of it */
+@media (min-width:1180px){
+  html[data-look="glass"]{--half:566px}html[data-look="glass"]:lang(en){--half:606px}
+  html[data-look="glass"]::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:var(--bg) var(--wide) center/cover}
+  html[data-look="glass"] body::before{clip-path:inset(0 calc(50% - var(--half)))}
+  html[data-look="glass"]::after{content:"";position:fixed;z-index:-1;inset:0 calc(50% - var(--half));pointer-events:none;box-shadow:inset 1px 0 0 rgba(255,255,255,.55),inset -1px 0 0 rgba(255,255,255,.55),inset 9px 0 12px -7px rgba(255,255,255,.4),inset -9px 0 12px -7px rgba(255,255,255,.4),0 0 40px rgba(20,14,40,.22)}
+}
+
+/* the top bar: a floating pane with the one live blur */
+html[data-look="glass"] .top{background:linear-gradient(var(--sky),transparent) 0 0/100% calc(env(safe-area-inset-top) + 4px) no-repeat;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-look="glass"] .top::before{content:"";position:absolute;z-index:-1;inset:calc(env(safe-area-inset-top) + 3px) max(7px,50% - 548px) 0;border-radius:26px;background:var(--veil);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);box-shadow:var(--rim),0 8px 24px -10px rgba(40,20,40,.35)}
+html[data-look="glass"]:lang(en) .top::before{inset-inline:max(7px,50% - 594px)}
+@media (max-width:759px){html[data-look="glass"] .subnav{clip-path:inset(0 7px 0 round 0 0 26px 26px)}}
+html[data-look="glass"] footer{border-top-color:var(--line)}
+
+/* keys */
+html[data-look="glass"] :is(#app :is(.crumbs a,.chip.sw,.btn.quiet,.btn.ghost,.pnav .ctl,.sk-back,.bdg a,.say-t .chip,.ch-chains .chip,.ch-tabs .chip,.lnk,.cmp-pick select,.plus,.opt:not([disabled])),.langpick,.mode,.subnav .pill){background:linear-gradient(170deg,var(--k1),var(--k2));border-color:var(--edge);box-shadow:var(--rim2),0 3px 9px -3px var(--lo)}
+html[data-look="glass"] :is(#app :is(.crumbs a,.chip.sw,.btn.quiet,.btn.ghost,.pnav .ctl,.sk-back,.bdg a,.say-t .chip,.ch-chains .chip,.ch-tabs .chip,.lnk,.opt:not([disabled])),.mode,.subnav .pill):active{background:var(--kp);box-shadow:inset 0 1px 4px var(--lo)}
+/* chosen, or the main action: blue glass */
+html[data-look="glass"] :is(#app :is(.say-t .chip,.ch-chains .chip,.ch-tabs .chip)[aria-pressed="true"],.subnav .pill[aria-current="page"]),
+html[data-look="glass"] #app :is(.btn:not(.quiet):not(.ghost):not(.wa),.sk-door .go,.acc-ctl-go){color:#fff;border-color:rgba(255,255,255,.34);background:linear-gradient(180deg,#1f69cc,#0a5cc8 62%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22),inset 1px 1.25px .5px rgba(255,255,255,.55),0 8px 18px -8px rgba(8,50,130,.6)}
+html[data-look="glass"] #app :is(.chip.sw[aria-pressed="true"],.seg :is(button,a)[aria-selected="true"]){color:#fff;background:none;box-shadow:none}
+html[data-look="glass"] #app :is(.chip.sw[aria-pressed="true"],.seg :is(button,a)[aria-selected="true"])::before{background:linear-gradient(180deg,#1f69cc,#0a5cc8 62%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22),inset 1px 1.25px .5px rgba(255,255,255,.55),0 6px 14px -5px rgba(8,50,130,.55)}
+html[data-look="glass"] #app .btn:not(.quiet):not(.ghost):active{background:var(--bp);box-shadow:inset 0 2px 7px rgba(0,16,54,.5)}
+html[data-look="glass"] #app .btn.wa{border-color:rgba(255,255,255,.3);box-shadow:inset 1px 1.25px .5px rgba(255,255,255,.5),0 8px 18px -8px rgba(6,80,42,.55)}
+html[data-look="glass"] #app .btn[disabled]{box-shadow:none}
+html[data-look="glass"] #app .bdg a.on{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--k2))}
+/* the tabs that stay under the bar while the page moves: thick glass, no second live blur */
+html[data-look="glass"] #app .seg{background:var(--stick);box-shadow:inset 0 1px 3px var(--lo),var(--rim2),0 6px 16px -10px var(--lo)}
+@media (max-width:759px){html[data-look="glass"] #app .fxp .seg:not(.stuck){background:var(--well)}}
+
+/* panes inside panes stay clear; the drawings keep a solid face so nothing shows through them */
+html[data-look="glass"] :is(.sk-art,.sk-hero,.sv-art,.mo-art,.bigstats .mi,.d-eye,[class^="d-"])>*{--surface:var(--solid)}
+html[data-look="glass"] :is(.sk-art,.sk-hero)>*{--accent:var(--draw);--good:var(--drawg)}
+html[data-look="glass"] :is(.dip-goals li b){background:linear-gradient(180deg,#1f69cc,#0a5cc8 62%)}
+html[data-look="glass"] .sk-art{background:var(--surface2)}
+html[data-look="glass"] .bigstats{background:transparent}
+html[data-look="glass"] .bigstats div{box-shadow:0 0 0 .5px var(--line)}
+html[data-look="glass"] .sv{box-shadow:var(--rim2),0 6px 16px -12px var(--lo)}
+html[data-look="glass"] :is(.stat,.dip-stats div,.chips2 span,.hz){box-shadow:var(--rim2)}
+html[data-look="glass"] .ch-beam>.ch-q{background:var(--solid)}
+html[data-look="glass"] .ftab td.w:not(.them){background:var(--best)}html[data-look="glass"] .win{background:color-mix(in srgb,var(--best) 48%,var(--surface2))}html[data-look="glass"] .win b{color:var(--onbest)}
+html[data-look="glass"] table.fam tbody th{background:var(--stick)}
+html[data-look="glass"] .vid figcaption{background:var(--stick)}
+html[data-look="glass"] :is(.progress,.dbar,.bd .br){background:var(--well)}
+html[data-look="glass"] #app .inp{background:var(--field);box-shadow:inset 0 1px 3px var(--lo)}
+html[data-look="glass"] #app .phero:not(.darkhero){background:radial-gradient(min(92%,560px) 78% at 50% 0%,color-mix(in srgb,var(--c1) 26%,transparent),transparent 74%)}
+html[data-look="glass"] #app .pcard{background:linear-gradient(160deg,color-mix(in srgb,var(--c1) var(--tone),var(--surface)),var(--surface));box-shadow:var(--shadow)}
+html[data-look="glass"] .spot{background:linear-gradient(135deg,color-mix(in srgb,var(--c1) var(--tone),var(--surface)),var(--surface))}
+html[data-look="glass"] .acc-ctl .kv span{background:rgba(255,255,255,.12);color:#dcdce2}
+/* the dark parts are smoked glass */
+html[data-look="glass"] #app .phero.darkhero{--surface:rgba(255,255,255,.08);--surface2:rgba(255,255,255,.08);--text:#f6f6fa;--text2:#cbd0e2;--accent:#9cc8ff;--k1:rgba(255,255,255,.22);--k2:rgba(255,255,255,.1);--kp:rgba(0,0,0,.4);--edge:rgba(255,255,255,.26);--lo:rgba(0,0,0,.5);--line:rgba(255,255,255,.16);--rim2:inset 0 0 0 .5px rgba(255,255,255,.14),inset 1px 1px .5px rgba(255,255,255,.28);background:rgba(11,13,18,.88);clip-path:inset(6px 7px 0 round 28px)}
+@media (min-width:1180px){html[data-look="glass"] #app .phero.darkhero{clip-path:inset(6px max(20px,50% - 548px) 0 round 34px)}}
+
+/* someone who asks the phone for less transparency or more contrast gets the same shapes in solid colour */
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  html[data-look="glass"]{--surface:#fff!important;--surface2:#f3e9e2!important;--k1:#fff!important;--k2:#f6eee9!important;--well:#dccdc4!important;--veil:#f3e8e1!important;--text2:#2c2733!important;--text3:#2c2733!important;--edge:rgba(66,44,62,.5)!important;--pic:none!important;--pane:none!important;--wide:none!important}
+  html[data-look="glass"][data-theme="dark"]{--surface:#262c4e!important;--surface2:#30375c!important;--k1:#3a426c!important;--k2:#30375c!important;--well:#10142e!important;--veil:#1c2143!important;--text2:#e6e9f5!important;--text3:#e6e9f5!important;--edge:rgba(214,224,255,.6)!important}
+  html[data-look="glass"] .top::before{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media (prefers-reduced-transparency:reduce) and (prefers-color-scheme:dark),(prefers-contrast:more) and (prefers-color-scheme:dark){
+  html[data-look="glass"]:not([data-theme="light"]){--surface:#262c4e!important;--surface2:#30375c!important;--k1:#3a426c!important;--k2:#30375c!important;--well:#10142e!important;--veil:#1c2143!important;--text2:#e6e9f5!important;--text3:#e6e9f5!important;--edge:rgba(214,224,255,.6)!important}
+}
+@media print{html[data-look="glass"]::before,html[data-look="glass"]::after,html[data-look="glass"] body::before{display:none}}
+</style>
 </head>
 <body>
 <script>
@@ -1740,6 +1870,7 @@ html #app .gopt.right{border:2px solid #3fb950; background:#16321f} html #app .g
   <div class="wrap bar">
     <a class="brand" href="#home" aria-label="Infinix Academy home"><img class="mark-img" src="icons/icon.svg?v=2" width="28" height="28" alt="" style="display:block;border-radius:8px"><span id="brandName">Infinix Academy</span><small id="brandSub">KSA</small><span class="sign-top" aria-hidden="true"></span></a>
     <span class="spacer"></span>
+    <button class="ctl mode dress" type="button" data-dress><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2.200-1 1.900-2.200-.4-1.700.6-2.800 2.300-2.800H18c1.900 0 3-1.300 3-3.500C21 7 17 3 12 3z"/><g fill="currentColor" stroke="none"><circle cx="7.300" cy="12.300" r="1.250"/><circle cx="9.200" cy="8.200" r="1.250"/><circle cx="13.600" cy="7" r="1.250"/><circle cx="17.200" cy="10" r="1.250"/></g></svg></button>
     <button class="ctl mode" id="lookBtn" type="button" aria-label="Switch to dark mode"><svg class="lk-m" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.800 10.800z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="lk-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.600v2.200M12 19.200v2.200M2.600 12h2.200M19.200 12h2.200M5.350 5.350l1.550 1.550M17.100 17.100l1.550 1.550M5.350 18.650l1.550-1.550M17.100 6.900l1.550-1.550" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <label class="ctl langpick"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><select id="langSel" aria-label="Language"><option value="en" lang="en">English</option><option value="ar" lang="ar">العربية</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="zh" lang="zh-Hans">中文</option><option value="ur" lang="ur">اردو</option></select></label>
   </div>
@@ -3010,10 +3141,12 @@ function laptopSvg(p,w){const id="l"+(++uid);return `<svg class="render" viewBox
 function padSvg(w){return `<svg class="render" viewBox="0 0 240 150" width="${w}" aria-hidden="true"><defs><linearGradient id="pd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3d44"/><stop offset="1" stop-color="#0d0e10"/></linearGradient></defs><path d="M60 20 H180 Q230 20 236 80 Q240 140 200 140 Q180 140 165 115 H75 Q60 140 40 140 Q0 140 4 80 Q10 20 60 20Z" fill="url(#pd)"/><circle cx="62" cy="72" r="20" fill="#1c1d21" stroke="#e5322d" stroke-width="2"/><circle cx="62" cy="72" r="9" fill="#2a2b30"/><circle cx="150" cy="92" r="16" fill="#1c1d21" stroke="#e5322d" stroke-width="2"/><circle cx="178" cy="58" r="6" fill="#e5322d"/><circle cx="194" cy="72" r="6" fill="#f5f5f7" opacity=".7"/><circle cx="162" cy="72" r="6" fill="#f5f5f7" opacity=".7"/><circle cx="178" cy="86" r="6" fill="#f5f5f7" opacity=".7"/><rect x="96" y="44" width="48" height="30" rx="8" fill="#2a2b30" stroke="rgba(255,255,255,.15)"/></svg>`}
 
 /* ---------- shell ---------- */
-function lookName(){const b=$("#lookBtn");b.title=IA_LOOK.now()==="dark"?L(["Switch to light mode","بدّل للوضع الفاتح"]):L(["Switch to dark mode","بدّل للوضع الغامق"]);b.setAttribute("aria-label",b.title)}
+const DRESS='<button class="ctl mode dress" type="button" data-dress><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2.200-1 1.900-2.200-.4-1.700.6-2.800 2.300-2.800H18c1.900 0 3-1.300 3-3.500C21 7 17 3 12 3z"/><g fill="currentColor" stroke="none"><circle cx="7.300" cy="12.300" r="1.250"/><circle cx="9.200" cy="8.200" r="1.250"/><circle cx="13.600" cy="7" r="1.250"/><circle cx="17.200" cy="10" r="1.250"/></g></svg></button>';
+function lookName(){const b=$("#lookBtn");b.title=IA_LOOK.now()==="dark"?L(["Switch to light mode","بدّل للوضع الفاتح"]):L(["Switch to dark mode","بدّل للوضع الغامق"]);b.setAttribute("aria-label",b.title);
+  const g=IA_LOOK.glass()?L(["Switch to the usual look","ارجع للشكل الأساسي"]):L(["Switch to the glass look","بدّل للشكل الزجاجي"]);document.querySelectorAll("[data-dress]").forEach(k=>{k.title=g;k.setAttribute("aria-label",g)})}
 function nav(cur){
   const items=[["home","home"],["challenge","chal"],["phones","phones"],["say","sayn"],["compare","cmp"],["xpad","xpad"],["laptops","laptops"],["accessories","accessories"],["controller","controller"],["skills","skills"],["play","play"]];
-  $("#subnav").innerHTML=items.map(([r,k])=>`<a class="pill" href="#${r}" ${cur===r?'aria-current="page"':''}>${T(k)}</a>`).join("");
+  $("#subnav").innerHTML=DRESS+items.map(([r,k])=>`<a class="pill" href="#${r}" ${cur===r?'aria-current="page"':''}>${T(k)}</a>`).join("");
   foot();
   const ls=$("#langSel");if(ls){ls.value=S.lang;ls.setAttribute("aria-label",L(["Language","اللغة"]))}
   lookName();
@@ -3300,7 +3433,7 @@ function reveal(){
   if(!io) io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   els.forEach(e=>io.observe(e));
 }
-const LV="20";
+const LV="21";
 function needLang(l,cb){if(["en","ar"].includes(l)||(window.IA_TR||{})[l]){cb();return}const sc=document.createElement("script");sc.src=`lang/${l}.js?v=${LV}`;sc.onerror=()=>cb();sc.onload=()=>{const z=(window.IA_TRZ||{})[l];if(typeof z!=="string"||!window.DecompressionStream){cb();return}const u=Uint8Array.from(atob(z),c=>c.charCodeAt(0));new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(t=>{window.IA_TR=window.IA_TR||{};window.IA_TR[l]=JSON.parse(t)}).catch(()=>{}).finally(()=>cb())};document.head.appendChild(sc)}
 function applyLang(l){S.lang=l;S.tl=l;document.documentElement.lang=HTML_LANG[l]||l;document.documentElement.dir=rtl()?"rtl":"ltr"}
 function setLang(l){
@@ -3311,7 +3444,7 @@ function setLang(l){
 
 /* ---------- events ---------- */
 $("#langSel").addEventListener("change",e=>setLang(e.target.value));
-$("#lookBtn").addEventListener("click",()=>IA_LOOK.flip());IA_LOOK.onchange(lookName);
+$("#lookBtn").addEventListener("click",()=>IA_LOOK.flip());document.querySelector(".top").addEventListener("click",e=>{const k=e.target.closest("[data-dress]");if(k)IA_LOOK.dress(k)});IA_LOOK.onchange(lookName);
 app.addEventListener("click",e=>{
   const sh=e.target.closest("[data-show]");
   if(sh&&sh.dataset.show!=="x"){const p=PHONES.find(x=>x.id===sh.dataset.show);if(p)openShow(p);return}
