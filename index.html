@@ -1823,13 +1823,13 @@ html.soft[dir="rtl"] #app .svgrid dd bdi{display:inline-block;max-width:100%}
 </head>
 <body>
 <script>
-/* ================= the opening: about 3 seconds, the first time only =================
+/* ================= the opening: about 3 seconds, every time the home page is opened =================
    Dark screen, the academy icon lights up, the home line, then Amr Nasr's signature written stroke by stroke, and it opens onto the home page.
    It covers the page and never holds it: the site loads underneath as always. Any touch, click, key or scroll closes it.
    It stays out of the way of links to a phone, game or other page, of going back, of phones set to less motion, and of a slow connection.
-   If any part of it fails it removes itself, and without this script the site is the same. Seen once is saved as "ia-intro" on this phone. */
+   If any part of it fails it removes itself, and without this script the site is the same. Nothing is saved. */
 {
-  const KEY="ia-intro",root=document.documentElement;
+  const root=document.documentElement;
   /* the home line in each language, the same words as on the home page */
   const LINE={en:["Know more."," Sell more."],ar:["اعرف أكثر."," بِع أكثر."],hi:["ज़्यादा जानिए।"," ज़्यादा बेचिए।"],bn:["বেশি জানুন।"," বেশি বিক্রি করুন।"],zh:["懂得更多，","卖得更多。"],ur:["زیادہ جانیں۔"," زیادہ بیچیں۔"]};
   const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -1837,8 +1837,7 @@ html.soft[dir="rtl"] #app .svgrid dd bdi{display:inline-block;max-width:100%}
   const wanted=()=>{
     if(!["","#","#home"].includes(location.hash)||document.visibilityState!=="visible")return false;
     if(matchMedia("(prefers-reduced-motion: reduce)").matches||!Element.prototype.animate)return false;
-    const n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="back_forward")return false;
-    try{if(localStorage.getItem(KEY))return false;localStorage.setItem(KEY+"-t","1");localStorage.removeItem(KEY+"-t");return true}catch(e){return false}};
+    const n=performance.getEntriesByType("navigation")[0];return !(n&&n.type==="back_forward")};
 
   /* how the hand moves over the signature picture (720 x 279). These lines only decide when each point of his own signature appears; they are never drawn */
   const PEN=[
@@ -1888,7 +1887,7 @@ html.soft[dir="rtl"] #app .svgrid dd bdi{display:inline-block;max-width:100%}
     const end=()=>{if(gone)return;gone=true;clearTimeout(safe);box.remove();css.remove();bar.remove();for(const [t,e,f] of ON)t.removeEventListener(e,f,true)};
     const fade=(el,ms,delay)=>el.animate([{opacity:getComputedStyle(el).opacity},{opacity:0}],{duration:ms,delay:delay||0,easing:"ease-out",fill:"both"});
     /* a touch: everything clears at once. By itself: the icon goes to its place in the top bar while the dark lifts */
-    const close=quick=>{if(out||gone)return;out=true;bar.remove();try{localStorage.setItem(KEY,"1")}catch(e){}
+    const close=quick=>{if(out||gone)return;out=true;bar.remove();
       try{
         if(quick===true){fade(box,180).onfinish=end;setTimeout(end,260);return}
         const [bg,ic,tx,sg]=box.children,to=document.querySelector(".top .mark-img"),a=ic.getBoundingClientRect(),b=to&&to.getBoundingClientRect();
@@ -1907,11 +1906,11 @@ html.soft[dir="rtl"] #app .svgrid dd bdi{display:inline-block;max-width:100%}
       for(const [t,e,f] of ON)t.addEventListener(e,f,{capture:true,passive:true});
       const cv=box.lastElementChild,im=new Image();im.onload=()=>{if(gone||out)return;try{draw=writer(im,cv)}catch(e){cv.style.background="url("+im.src+") center/contain no-repeat";draw=p=>{cv.style.clipPath=`inset(0 ${100-p*100}% 0 0)`};draw(0)}if(up)go()};im.src="img/amr-nasr-sign.webp";
       document.head.append(css);document.body.prepend(box);if(document.readyState!=="loading")tint();
-      /* the page took long to get here: open it straight away and leave this for another day */
+      /* the page took long to get here: open it straight away, without this */
       const late=()=>!play.again&&performance.now()>4000;
       /* the unlit icon waits for the page to finish setting up behind it (1.5 seconds at most), so the motion never stutters */
       go=()=>{if(t0||gone||out)return;t0=1;if(late()){end();return}
-        requestAnimationFrame(()=>requestAnimationFrame(n=>{if(gone||out)return;t0=n;try{localStorage.setItem(KEY,"1")}catch(e){}
+        requestAnimationFrame(()=>requestAnimationFrame(n=>{if(gone||out)return;t0=n;
           box.classList.add("go");
           const tick=n=>{if(gone||out)return;const t=n-t0;
             if(draw&&t>=W0&&shown<1){const p=Math.min(1,(t-W0)/(W1-W0));shown=p;draw(p)}
